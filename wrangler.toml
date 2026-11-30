@@ -1,0 +1,19 @@
+# WAYT: 게임(정적 파일, dist/) + 대전 방 서버(Durable Object)를 한 Worker 로 배포한다.
+#   배포: npm run deploy   (tools/build.js 로 dist/ 를 만든 뒤 업로드)
+#   게임 개발: python3 tools/serve.py 8123  +  방 서버: npm run dev (:8787)
+name = "way"
+main = "server/worker.js"
+compatibility_date = "2026-11-01"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[[durable_objects.bindings]]
+name = "ROOMS"
+class_name = "Room"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Room"]

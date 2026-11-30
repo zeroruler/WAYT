@@ -1,0 +1,1563 @@
+{
+  "version": 1,
+  "character": "swimmer",
+  "facing": "right",
+  "layout": "horizontal",
+  "origin": "top-left",
+  "frameNumbering": 1,
+  "units": "px",
+  "animations": {
+    "idle": {
+      "label": "대기",
+      "image": "sprites/idle.png",
+      "frameWidth": 120,
+      "frameHeight": 168,
+      "frameCount": 6,
+      "durationsMs": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ],
+      "timingSource": "reference-gif",
+      "loop": true,
+      "pivot": [
+        60,
+        164
+      ],
+      "bounds": [
+        [
+          7,
+          7,
+          105,
+          157
+        ],
+        [
+          7,
+          12,
+          105,
+          152
+        ],
+        [
+          7,
+          18,
+          105,
+          146
+        ],
+        [
+          8,
+          26,
+          104,
+          138
+        ],
+        [
+          7,
+          18,
+          105,
+          146
+        ],
+        [
+          7,
+          12,
+          105,
+          152
+        ]
+      ]
+    },
+    "walk-forward": {
+      "label": "전진",
+      "image": "sprites/walk-forward.png",
+      "frameWidth": 120,
+      "frameHeight": 168,
+      "frameCount": 4,
+      "durationsMs": [
+        120,
+        120,
+        120,
+        120
+      ],
+      "timingSource": "reference-gif",
+      "loop": true,
+      "pivot": [
+        60,
+        164
+      ],
+      "bounds": [
+        [
+          2,
+          11,
+          116,
+          153
+        ],
+        [
+          12,
+          11,
+          86,
+          153
+        ],
+        [
+          31,
+          11,
+          62,
+          153
+        ],
+        [
+          20,
+          10,
+          75,
+          154
+        ]
+      ]
+    },
+    "walk-backward": {
+      "label": "후퇴",
+      "image": "sprites/walk-backward.png",
+      "frameWidth": 120,
+      "frameHeight": 168,
+      "frameCount": 4,
+      "durationsMs": [
+        120,
+        120,
+        120,
+        120
+      ],
+      "timingSource": "reference-gif",
+      "loop": true,
+      "pivot": [
+        60,
+        164
+      ],
+      "bounds": [
+        [
+          1,
+          10,
+          101,
+          154
+        ],
+        [
+          1,
+          10,
+          116,
+          154
+        ],
+        [
+          20,
+          10,
+          81,
+          154
+        ],
+        [
+          24,
+          10,
+          75,
+          154
+        ]
+      ]
+    },
+    "crouch-walk-forward": {
+      "label": "앉아 전진",
+      "image": "sprites/crouch-walk-forward.png",
+      "frameWidth": 120,
+      "frameHeight": 168,
+      "frameCount": 4,
+      "durationsMs": [
+        130,
+        130,
+        130,
+        130
+      ],
+      "timingSource": "reference-gif",
+      "loop": true,
+      "pivot": [
+        60,
+        164
+      ],
+      "bounds": [
+        [
+          1,
+          66,
+          106,
+          98
+        ],
+        [
+          7,
+          66,
+          102,
+          98
+        ],
+        [
+          1,
+          66,
+          115,
+          98
+        ],
+        [
+          11,
+          66,
+          89,
+          98
+        ]
+      ]
+    },
+    "crouch-walk-backward": {
+      "label": "앉아 후퇴",
+      "image": "sprites/crouch-walk-backward.png",
+      "frameWidth": 120,
+      "frameHeight": 168,
+      "frameCount": 4,
+      "durationsMs": [
+        130,
+        130,
+        130,
+        130
+      ],
+      "timingSource": "reference-gif",
+      "loop": true,
+      "pivot": [
+        60,
+        164
+      ],
+      "bounds": [
+        [
+          20,
+          66,
+          78,
+          98
+        ],
+        [
+          2,
+          66,
+          96,
+          98
+        ],
+        [
+          1,
+          68,
+          108,
+          96
+        ],
+        [
+          19,
+          66,
+          78,
+          98
+        ]
+      ]
+    },
+    "dash-forward": {
+      "label": "전방 대시",
+      "image": "sprites/dash-forward.png",
+      "frameWidth": 208,
+      "frameHeight": 192,
+      "frameCount": 6,
+      "durationsMs": [
+        250,
+        60,
+        40,
+        60,
+        70,
+        350
+      ],
+      "timingSource": "reference-gif",
+      "loop": false,
+      "pivot": [
+        104,
+        188
+      ],
+      "bounds": [
+        [
+          51,
+          31,
+          105,
+          157
+        ],
+        [
+          57,
+          49,
+          92,
+          139
+        ],
+        [
+          29,
+          48,
+          121,
+          140
+        ],
+        [
+          5,
+          64,
+          177,
+          124
+        ],
+        [
+          44,
+          45,
+          118,
+          143
+        ],
+        [
+          51,
+          31,
+          105,
+          157
+        ]
+      ],
+      "referencePreviewOffsetX": [
+        0,
+        0,
+        20,
+        63,
+        83,
+        88
+      ]
+    },
+    "dash-backward": {
+      "label": "후방 대시",
+      "image": "sprites/dash-backward.png",
+      "frameWidth": 208,
+      "frameHeight": 192,
+      "frameCount": 6,
+      "durationsMs": [
+        250,
+        60,
+        40,
+        60,
+        70,
+        350
+      ],
+      "timingSource": "reference-gif",
+      "loop": false,
+      "pivot": [
+        104,
+        188
+      ],
+      "bounds": [
+        [
+          51,
+          31,
+          105,
+          157
+        ],
+        [
+          45,
+          38,
+          115,
+          150
+        ],
+        [
+          26,
+          38,
+          118,
+          150
+        ],
+        [
+          61,
+          26,
+          84,
+          135
+        ],
+        [
+          55,
+          38,
+          126,
+          150
+        ],
+        [
+          51,
+          31,
+          105,
+          157
+        ]
+      ],
+      "referencePreviewOffsetX": [
+        0,
+        0,
+        -20,
+        -63,
+        -83,
+        -88
+      ]
+    },
+    "guard-up": {
+      "label": "가드 올리기",
+      "image": "sprites/guard-up.png",
+      "frameWidth": 120,
+      "frameHeight": 168,
+      "frameCount": 4,
+      "durationsMs": [
+        80,
+        70,
+        70,
+        90
+      ],
+      "timingSource": "author",
+      "loop": false,
+      "pivot": [
+        60,
+        164
+      ],
+      "bounds": [
+        [
+          7,
+          7,
+          105,
+          157
+        ],
+        [
+          7,
+          7,
+          105,
+          157
+        ],
+        [
+          7,
+          7,
+          105,
+          157
+        ],
+        [
+          7,
+          9,
+          105,
+          155
+        ]
+      ]
+    },
+    "guard-down": {
+      "label": "가드 내리기",
+      "image": "sprites/guard-down.png",
+      "frameWidth": 120,
+      "frameHeight": 168,
+      "frameCount": 4,
+      "durationsMs": [
+        90,
+        90,
+        90,
+        80
+      ],
+      "timingSource": "author",
+      "loop": false,
+      "pivot": [
+        60,
+        164
+      ],
+      "bounds": [
+        [
+          7,
+          9,
+          105,
+          155
+        ],
+        [
+          7,
+          7,
+          105,
+          157
+        ],
+        [
+          7,
+          7,
+          105,
+          157
+        ],
+        [
+          7,
+          7,
+          105,
+          157
+        ]
+      ]
+    },
+    "crouch": {
+      "label": "앉기",
+      "image": "sprites/crouch.png",
+      "frameWidth": 120,
+      "frameHeight": 168,
+      "frameCount": 4,
+      "durationsMs": [
+        80,
+        70,
+        80,
+        90
+      ],
+      "timingSource": "author",
+      "loop": false,
+      "pivot": [
+        60,
+        164
+      ],
+      "bounds": [
+        [
+          7,
+          7,
+          105,
+          157
+        ],
+        [
+          7,
+          19,
+          105,
+          145
+        ],
+        [
+          7,
+          38,
+          105,
+          126
+        ],
+        [
+          7,
+          66,
+          105,
+          98
+        ]
+      ]
+    },
+    "stand-up": {
+      "label": "일어서기",
+      "image": "sprites/stand-up.png",
+      "frameWidth": 120,
+      "frameHeight": 168,
+      "frameCount": 4,
+      "durationsMs": [
+        90,
+        90,
+        80,
+        80
+      ],
+      "timingSource": "author",
+      "loop": false,
+      "pivot": [
+        60,
+        164
+      ],
+      "bounds": [
+        [
+          7,
+          66,
+          105,
+          98
+        ],
+        [
+          7,
+          38,
+          105,
+          126
+        ],
+        [
+          7,
+          19,
+          105,
+          145
+        ],
+        [
+          7,
+          7,
+          105,
+          157
+        ]
+      ]
+    },
+    "jump": {
+      "label": "점프",
+      "image": "sprites/jump.png",
+      "frameWidth": 120,
+      "frameHeight": 256,
+      "frameCount": 11,
+      "durationsMs": [
+        140,
+        80,
+        40,
+        50,
+        50,
+        80,
+        50,
+        50,
+        40,
+        80,
+        350
+      ],
+      "timingSource": "reference-gif",
+      "loop": false,
+      "pivot": [
+        60,
+        252
+      ],
+      "bounds": [
+        [
+          7,
+          95,
+          105,
+          157
+        ],
+        [
+          14,
+          130,
+          92,
+          122
+        ],
+        [
+          22,
+          82,
+          75,
+          158
+        ],
+        [
+          22,
+          44,
+          75,
+          158
+        ],
+        [
+          25,
+          53,
+          69,
+          111
+        ],
+        [
+          25,
+          33,
+          69,
+          111
+        ],
+        [
+          25,
+          41,
+          69,
+          111
+        ],
+        [
+          23,
+          51,
+          74,
+          141
+        ],
+        [
+          23,
+          89,
+          74,
+          141
+        ],
+        [
+          14,
+          130,
+          92,
+          122
+        ],
+        [
+          7,
+          95,
+          105,
+          157
+        ]
+      ]
+    },
+    "single-1": {
+      "label": "앞손 잽",
+      "image": "sprites/single-1.png",
+      "frameWidth": 208,
+      "frameHeight": 168,
+      "frameCount": 5,
+      "durationsMs": [
+        160,
+        80,
+        80,
+        100,
+        450
+      ],
+      "timingSource": "reference-gif",
+      "loop": false,
+      "pivot": [
+        80,
+        164
+      ],
+      "bounds": [
+        [
+          27,
+          7,
+          105,
+          157
+        ],
+        [
+          26,
+          12,
+          110,
+          152
+        ],
+        [
+          24,
+          14,
+          129,
+          150
+        ],
+        [
+          26,
+          14,
+          108,
+          150
+        ],
+        [
+          27,
+          7,
+          105,
+          157
+        ]
+      ],
+      "contactFrame": 3,
+      "contactTipPx": {
+        "x": 152,
+        "yRange": [
+          42,
+          47
+        ]
+      }
+    },
+    "single-2": {
+      "label": "뒷손 스트레이트",
+      "image": "sprites/single-2.png",
+      "frameWidth": 208,
+      "frameHeight": 168,
+      "frameCount": 5,
+      "durationsMs": [
+        160,
+        80,
+        80,
+        100,
+        450
+      ],
+      "timingSource": "reference-gif",
+      "loop": false,
+      "pivot": [
+        80,
+        164
+      ],
+      "bounds": [
+        [
+          27,
+          7,
+          105,
+          157
+        ],
+        [
+          26,
+          11,
+          110,
+          153
+        ],
+        [
+          25,
+          14,
+          127,
+          150
+        ],
+        [
+          26,
+          13,
+          108,
+          151
+        ],
+        [
+          27,
+          7,
+          105,
+          157
+        ]
+      ],
+      "contactFrame": 3,
+      "contactTipPx": {
+        "x": 151,
+        "yRange": [
+          50,
+          55
+        ]
+      }
+    },
+    "single-3": {
+      "label": "강한 앞손 펀치",
+      "image": "sprites/single-3.png",
+      "frameWidth": 208,
+      "frameHeight": 168,
+      "frameCount": 5,
+      "durationsMs": [
+        160,
+        140,
+        140,
+        100,
+        450
+      ],
+      "timingSource": "reference-gif",
+      "loop": false,
+      "pivot": [
+        80,
+        164
+      ],
+      "bounds": [
+        [
+          27,
+          7,
+          105,
+          157
+        ],
+        [
+          26,
+          20,
+          96,
+          144
+        ],
+        [
+          1,
+          18,
+          167,
+          146
+        ],
+        [
+          24,
+          12,
+          109,
+          152
+        ],
+        [
+          27,
+          7,
+          105,
+          157
+        ]
+      ],
+      "contactFrame": 3,
+      "contactTipPx": {
+        "x": 167,
+        "yRange": [
+          48,
+          53
+        ]
+      }
+    },
+    "crouch-jab": {
+      "label": "앉아 잽",
+      "image": "sprites/crouch-jab.png",
+      "frameWidth": 208,
+      "frameHeight": 168,
+      "frameCount": 5,
+      "durationsMs": [
+        180,
+        60,
+        80,
+        70,
+        360
+      ],
+      "timingSource": "reference-gif",
+      "loop": false,
+      "pivot": [
+        80,
+        164
+      ],
+      "bounds": [
+        [
+          27,
+          66,
+          105,
+          98
+        ],
+        [
+          27,
+          66,
+          105,
+          98
+        ],
+        [
+          27,
+          66,
+          118,
+          98
+        ],
+        [
+          27,
+          66,
+          105,
+          98
+        ],
+        [
+          27,
+          66,
+          105,
+          98
+        ]
+      ],
+      "contactFrame": 3,
+      "contactTipPx": {
+        "x": 144,
+        "yRange": [
+          97,
+          101
+        ]
+      }
+    },
+    "calf-kick": {
+      "label": "카프킥",
+      "image": "sprites/calf-kick.png",
+      "frameWidth": 208,
+      "frameHeight": 168,
+      "frameCount": 6,
+      "durationsMs": [
+        180,
+        70,
+        80,
+        100,
+        90,
+        400
+      ],
+      "timingSource": "reference-gif",
+      "loop": false,
+      "pivot": [
+        80,
+        164
+      ],
+      "bounds": [
+        [
+          27,
+          7,
+          105,
+          157
+        ],
+        [
+          27,
+          12,
+          112,
+          152
+        ],
+        [
+          23,
+          11,
+          82,
+          153
+        ],
+        [
+          18,
+          26,
+          154,
+          138
+        ],
+        [
+          25,
+          12,
+          80,
+          152
+        ],
+        [
+          27,
+          7,
+          105,
+          157
+        ]
+      ],
+      "contactFrame": 4,
+      "contactTipPx": {
+        "x": 171,
+        "yRange": [
+          151,
+          156
+        ]
+      }
+    },
+    "air-kick-v3": {
+      "label": "공중 발차기",
+      "image": "sprites/air-kick-v3.png",
+      "frameWidth": 208,
+      "frameHeight": 256,
+      "frameCount": 5,
+      "durationsMs": [
+        50,
+        30,
+        70,
+        30,
+        40
+      ],
+      "timingSource": "author",
+      "loop": false,
+      "pivot": [
+        80,
+        252
+      ],
+      "bounds": [
+        [
+          49,
+          35,
+          73,
+          111
+        ],
+        [
+          43,
+          35,
+          112,
+          117
+        ],
+        [
+          33,
+          35,
+          148,
+          121
+        ],
+        [
+          36,
+          35,
+          128,
+          122
+        ],
+        [
+          46,
+          35,
+          78,
+          140
+        ]
+      ],
+      "contactFrame": 3,
+      "contactTipPx": {
+        "x": 180,
+        "yRange": [
+          82,
+          90
+        ]
+      }
+    },
+    "grab-attempt": {
+      "label": "잡기 시도",
+      "image": "sprites/grab-attempt.png",
+      "frameWidth": 208,
+      "frameHeight": 168,
+      "frameCount": 3,
+      "durationsMs": [
+        80,
+        80,
+        100
+      ],
+      "timingSource": "author",
+      "loop": false,
+      "pivot": [
+        80,
+        164
+      ],
+      "bounds": [
+        [
+          27,
+          7,
+          105,
+          157
+        ],
+        [
+          26,
+          12,
+          108,
+          152
+        ],
+        [
+          26,
+          21,
+          166,
+          143
+        ]
+      ],
+      "contactFrame": 3,
+      "contactTipPx": {
+        "x": 191,
+        "yRange": [
+          45,
+          46
+        ]
+      }
+    },
+    "grab-whiff": {
+      "label": "헛잡기",
+      "image": "sprites/grab-whiff.png",
+      "frameWidth": 208,
+      "frameHeight": 168,
+      "frameCount": 4,
+      "durationsMs": [
+        100,
+        130,
+        100,
+        80
+      ],
+      "timingSource": "author",
+      "loop": false,
+      "pivot": [
+        80,
+        164
+      ],
+      "bounds": [
+        [
+          26,
+          21,
+          166,
+          143
+        ],
+        [
+          26,
+          22,
+          138,
+          142
+        ],
+        [
+          26,
+          11,
+          112,
+          153
+        ],
+        [
+          27,
+          7,
+          105,
+          157
+        ]
+      ]
+    },
+    "grab-success-thrower": {
+      "label": "잡기 성공 / 던짐",
+      "image": "sprites/grab-success-thrower.png",
+      "frameWidth": 480,
+      "frameHeight": 224,
+      "frameCount": 8,
+      "durationsMs": [
+        90,
+        110,
+        100,
+        80,
+        80,
+        80,
+        100,
+        520
+      ],
+      "timingSource": "author",
+      "loop": false,
+      "pivot": [
+        220,
+        188
+      ],
+      "bounds": [
+        [
+          167,
+          73,
+          166,
+          143
+        ],
+        [
+          173,
+          61,
+          159,
+          155
+        ],
+        [
+          190,
+          67,
+          107,
+          149
+        ],
+        [
+          189,
+          67,
+          107,
+          149
+        ],
+        [
+          165,
+          67,
+          154,
+          149
+        ],
+        [
+          165,
+          67,
+          154,
+          149
+        ],
+        [
+          165,
+          54,
+          132,
+          162
+        ],
+        [
+          179,
+          59,
+          105,
+          157
+        ]
+      ]
+    },
+    "grab-success-receiver": {
+      "label": "잡기 성공 / 상대 2P",
+      "image": "sprites/grab-success-receiver.png",
+      "frameWidth": 480,
+      "frameHeight": 224,
+      "frameCount": 8,
+      "durationsMs": [
+        90,
+        110,
+        100,
+        80,
+        80,
+        80,
+        100,
+        520
+      ],
+      "timingSource": "author",
+      "loop": false,
+      "pivot": [
+        220,
+        188
+      ],
+      "bounds": [
+        [
+          317,
+          62,
+          103,
+          154
+        ],
+        [
+          312,
+          62,
+          103,
+          154
+        ],
+        [
+          261,
+          84,
+          190,
+          129
+        ],
+        [
+          189,
+          21,
+          135,
+          145
+        ],
+        [
+          115,
+          65,
+          135,
+          145
+        ],
+        [
+          78,
+          120,
+          161,
+          96
+        ],
+        [
+          67,
+          120,
+          161,
+          96
+        ],
+        [
+          58,
+          178,
+          176,
+          38
+        ]
+      ]
+    },
+    "standing-hit": {
+      "label": "서서 피격",
+      "image": "sprites/standing-hit.png",
+      "frameWidth": 208,
+      "frameHeight": 168,
+      "frameCount": 4,
+      "durationsMs": [
+        100,
+        70,
+        60,
+        90
+      ],
+      "timingSource": "author",
+      "loop": false,
+      "pivot": [
+        80,
+        164
+      ],
+      "bounds": [
+        [
+          27,
+          4,
+          105,
+          160
+        ],
+        [
+          27,
+          11,
+          105,
+          153
+        ],
+        [
+          27,
+          7,
+          105,
+          157
+        ],
+        [
+          27,
+          7,
+          105,
+          157
+        ]
+      ]
+    },
+    "low-hit": {
+      "label": "하체 피격",
+      "image": "sprites/low-hit.png",
+      "frameWidth": 208,
+      "frameHeight": 168,
+      "frameCount": 4,
+      "durationsMs": [
+        110,
+        90,
+        70,
+        90
+      ],
+      "timingSource": "author",
+      "loop": false,
+      "pivot": [
+        80,
+        164
+      ],
+      "bounds": [
+        [
+          27,
+          15,
+          77,
+          149
+        ],
+        [
+          27,
+          18,
+          82,
+          146
+        ],
+        [
+          27,
+          7,
+          105,
+          157
+        ],
+        [
+          27,
+          7,
+          105,
+          157
+        ]
+      ]
+    },
+    "crouch-hit": {
+      "label": "앉아서 피격",
+      "image": "sprites/crouch-hit.png",
+      "frameWidth": 208,
+      "frameHeight": 168,
+      "frameCount": 4,
+      "durationsMs": [
+        100,
+        70,
+        60,
+        90
+      ],
+      "timingSource": "author",
+      "loop": false,
+      "pivot": [
+        80,
+        164
+      ],
+      "bounds": [
+        [
+          27,
+          55,
+          108,
+          109
+        ],
+        [
+          27,
+          66,
+          103,
+          98
+        ],
+        [
+          27,
+          65,
+          105,
+          99
+        ],
+        [
+          27,
+          66,
+          105,
+          98
+        ]
+      ]
+    },
+    "air-knockdown": {
+      "label": "공중 피격 후 다운",
+      "image": "sprites/air-knockdown.png",
+      "frameWidth": 384,
+      "frameHeight": 256,
+      "frameCount": 9,
+      "durationsMs": [
+        160,
+        60,
+        40,
+        50,
+        50,
+        50,
+        60,
+        50,
+        650
+      ],
+      "timingSource": "reference-gif",
+      "loop": false,
+      "pivot": [
+        315,
+        252
+      ],
+      "bounds": [
+        [
+          269,
+          33,
+          69,
+          111
+        ],
+        [
+          242,
+          43,
+          92,
+          99
+        ],
+        [
+          220,
+          40,
+          92,
+          99
+        ],
+        [
+          181,
+          62,
+          143,
+          91
+        ],
+        [
+          151,
+          87,
+          143,
+          91
+        ],
+        [
+          121,
+          120,
+          143,
+          91
+        ],
+        [
+          87,
+          172,
+          142,
+          80
+        ],
+        [
+          76,
+          169,
+          142,
+          80
+        ],
+        [
+          64,
+          214,
+          176,
+          38
+        ]
+      ]
+    },
+    "knockdown-get-up": {
+      "label": "다운 후 기상",
+      "image": "sprites/knockdown-get-up.png",
+      "frameWidth": 384,
+      "frameHeight": 256,
+      "frameCount": 6,
+      "durationsMs": [
+        340,
+        110,
+        100,
+        130,
+        90,
+        450
+      ],
+      "timingSource": "reference-gif",
+      "loop": false,
+      "pivot": [
+        167,
+        252
+      ],
+      "bounds": [
+        [
+          64,
+          214,
+          176,
+          38
+        ],
+        [
+          69,
+          177,
+          156,
+          75
+        ],
+        [
+          84,
+          161,
+          124,
+          91
+        ],
+        [
+          103,
+          141,
+          121,
+          111
+        ],
+        [
+          113,
+          114,
+          107,
+          138
+        ],
+        [
+          114,
+          95,
+          105,
+          157
+        ]
+      ]
+    }
+  },
+  "sequences": {
+    "combo": [
+      "single-1",
+      "single-2",
+      "single-3"
+    ],
+    "miss": [
+      "grab-attempt",
+      "grab-whiff"
+    ],
+    "knockdownRecovery": [
+      "air-knockdown",
+      "knockdown-get-up"
+    ]
+  },
+  "transitionOriginDeltaPx": {
+    "air-knockdown -> knockdown-get-up": [
+      -148,
+      0
+    ]
+  },
+  "synchronized": [
+    [
+      "grab-success-thrower",
+      "grab-success-receiver"
+    ]
+  ]
+}

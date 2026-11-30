@@ -1,0 +1,52 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "wayt",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "tools/serve.py",
+        "8123"
+      ],
+      "port": 8123
+    },
+    {
+      "name": "wayt-alt",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "tools/serve.py",
+        "8124"
+      ],
+      "port": 8124
+    },
+    {
+      "name": "wayt-alt2",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "tools/serve.py",
+        "8125"
+      ],
+      "port": 8125
+    },
+    {
+      "name": "wayt-alt3",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": [
+        "tools/serve.py",
+        "8131"
+      ],
+      "port": 8131
+    },
+    {
+      "name": "wayt-worker",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "wrangler",
+        "dev",
+        "--port",
+        "8787"
+      ],
+      "port": 8787
+    }
+  ]
+}

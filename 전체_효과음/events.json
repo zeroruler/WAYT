@@ -1,0 +1,651 @@
+{
+  "cursor": {
+    "event": "커서 이동 · 마우스 올리기",
+    "file": "01_menu/cursor.wav",
+    "loop": false,
+    "sources": []
+  },
+  "back": {
+    "event": "뒤로 · 취소",
+    "file": "01_menu/back.wav",
+    "loop": false,
+    "sources": []
+  },
+  "ready": {
+    "event": "캐릭터 결정 READY",
+    "file": "01_menu/ready.wav",
+    "loop": false,
+    "sources": [
+      "fighter/Audio/ready"
+    ]
+  },
+  "unready": {
+    "event": "캐릭터 선택 취소",
+    "file": "01_menu/unready.wav",
+    "loop": false,
+    "sources": []
+  },
+  "opponent_cursor": {
+    "event": "상대 커서 이동",
+    "file": "01_menu/opponent_cursor.wav",
+    "loop": false,
+    "sources": []
+  },
+  "opponent_lock": {
+    "event": "상대 결정",
+    "file": "01_menu/opponent_lock.wav",
+    "loop": false,
+    "sources": []
+  },
+  "opponent_join": {
+    "event": "상대 입장",
+    "file": "01_menu/opponent_join.wav",
+    "loop": false,
+    "sources": []
+  },
+  "code_type": {
+    "event": "코드 입력",
+    "file": "01_menu/code_type.wav",
+    "loop": false,
+    "sources": []
+  },
+  "code_erase": {
+    "event": "코드 지우기",
+    "file": "01_menu/code_erase.wav",
+    "loop": false,
+    "sources": []
+  },
+  "code_paste": {
+    "event": "코드 붙여넣기",
+    "file": "01_menu/code_paste.wav",
+    "loop": false,
+    "sources": []
+  },
+  "copied": {
+    "event": "코드·링크 복사 완료",
+    "file": "01_menu/copied.wav",
+    "loop": false,
+    "sources": []
+  },
+  "error": {
+    "event": "없는 방 · 가득 찬 방 · 연결 실패",
+    "file": "01_menu/error.wav",
+    "loop": false,
+    "sources": []
+  },
+  "notice": {
+    "event": "상대 나감 · 연결 끊김 알림창",
+    "file": "01_menu/notice.wav",
+    "loop": false,
+    "sources": []
+  },
+  "pixel_fade": {
+    "event": "픽셀 페이드 전환",
+    "file": "01_menu/pixel_fade.wav",
+    "loop": false,
+    "sources": []
+  },
+  "vs_slide": {
+    "event": "VS 캐릭터 슬라이드",
+    "file": "01_menu/vs_slide.wav",
+    "loop": false,
+    "sources": []
+  },
+  "vs_stamp": {
+    "event": "VS 로고 충돌",
+    "file": "01_menu/vs_stamp.wav",
+    "loop": false,
+    "sources": [
+      "cgeffex/4"
+    ]
+  },
+  "stage_name": {
+    "event": "스테이지 이름 등장",
+    "file": "01_menu/stage_name.wav",
+    "loop": false,
+    "sources": []
+  },
+  "round_1": {
+    "event": "ROUND 1",
+    "file": "02_round/round_1.wav",
+    "loop": false,
+    "sources": [
+      "fighter/Audio/round_1"
+    ]
+  },
+  "round_2": {
+    "event": "ROUND 2",
+    "file": "02_round/round_2.wav",
+    "loop": false,
+    "sources": [
+      "fighter/Audio/round_2"
+    ]
+  },
+  "round_3": {
+    "event": "ROUND 3",
+    "file": "02_round/round_3.wav",
+    "loop": false,
+    "sources": [
+      "fighter/Audio/round_3"
+    ]
+  },
+  "fight": {
+    "event": "FIGHT!",
+    "file": "02_round/fight.wav",
+    "loop": false,
+    "sources": [
+      "fighter/Audio/fight"
+    ]
+  },
+  "timer_tick_10": {
+    "event": "남은 10~4초 · 매초 한 번",
+    "file": "02_round/timer_tick_10.wav",
+    "loop": false,
+    "sources": []
+  },
+  "timer_tick_3": {
+    "event": "남은 3~1초 · 매초 한 번",
+    "file": "02_round/timer_tick_3.wav",
+    "loop": false,
+    "sources": []
+  },
+  "ko": {
+    "event": "K.O. 슬로모션",
+    "file": "02_round/ko.wav",
+    "loop": false,
+    "sources": []
+  },
+  "time": {
+    "event": "TIME",
+    "file": "02_round/time.wav",
+    "loop": false,
+    "sources": [
+      "fighter/Audio/time"
+    ]
+  },
+  "draw": {
+    "event": "DRAW",
+    "file": "02_round/draw.wav",
+    "loop": false,
+    "sources": []
+  },
+  "round_win": {
+    "event": "라운드 승리",
+    "file": "02_round/round_win.wav",
+    "loop": false,
+    "sources": []
+  },
+  "win": {
+    "event": "최종 WIN",
+    "file": "02_round/win.wav",
+    "loop": false,
+    "sources": [
+      "fighter/Audio/you_win"
+    ]
+  },
+  "rematch": {
+    "event": "다시 하기",
+    "file": "02_round/rematch.wav",
+    "loop": false,
+    "sources": []
+  },
+  "jab_1": {
+    "event": "펀치 1타",
+    "file": "03_attack/jab_1.wav",
+    "loop": false,
+    "sources": []
+  },
+  "jab_2": {
+    "event": "펀치 2타",
+    "file": "03_attack/jab_2.wav",
+    "loop": false,
+    "sources": []
+  },
+  "jab_3": {
+    "event": "펀치 3타",
+    "file": "03_attack/jab_3.wav",
+    "loop": false,
+    "sources": []
+  },
+  "low_jab": {
+    "event": "앉아 펀치",
+    "file": "03_attack/low_jab.wav",
+    "loop": false,
+    "sources": []
+  },
+  "kick": {
+    "event": "발차기",
+    "file": "03_attack/kick.wav",
+    "loop": false,
+    "sources": []
+  },
+  "air_kick": {
+    "event": "점프 킥",
+    "file": "03_attack/air_kick.wav",
+    "loop": false,
+    "sources": []
+  },
+  "grab_reach": {
+    "event": "잡기 시도",
+    "file": "03_attack/grab_reach.wav",
+    "loop": false,
+    "sources": []
+  },
+  "grab_miss": {
+    "event": "헛잡기 MISS",
+    "file": "03_attack/grab_miss.wav",
+    "loop": false,
+    "sources": []
+  },
+  "grab_lock": {
+    "event": "잡기 성공",
+    "file": "03_attack/grab_lock.wav",
+    "loop": false,
+    "sources": []
+  },
+  "throw_land": {
+    "event": "던지기 바닥 충돌",
+    "file": "03_attack/throw_land.wav",
+    "loop": false,
+    "sources": [
+      "cgeffex/12"
+    ]
+  },
+  "clash": {
+    "event": "잡기 충돌 CLASH",
+    "file": "03_attack/clash.wav",
+    "loop": false,
+    "sources": [
+      "cgeffex/8"
+    ]
+  },
+  "hit_1": {
+    "event": "일반 타격 변형 1",
+    "file": "04_damage/hit_1.wav",
+    "loop": false,
+    "sources": [
+      "cgeffex/1"
+    ]
+  },
+  "hit_2": {
+    "event": "일반 타격 변형 2",
+    "file": "04_damage/hit_2.wav",
+    "loop": false,
+    "sources": [
+      "cgeffex/2"
+    ]
+  },
+  "hit_3": {
+    "event": "일반 타격 변형 3",
+    "file": "04_damage/hit_3.wav",
+    "loop": false,
+    "sources": [
+      "cgeffex/3"
+    ]
+  },
+  "heavy": {
+    "event": "강타 · 펀치 3타 또는 발차기",
+    "file": "04_damage/heavy.wav",
+    "loop": false,
+    "sources": [
+      "cgeffex/7",
+      "cgeffex/4"
+    ]
+  },
+  "crush": {
+    "event": "CRUSH · 앉은 상대에 킥 또는 공중 상대에 펀치",
+    "file": "04_damage/crush.wav",
+    "loop": false,
+    "sources": [
+      "cgeffex/9",
+      "cgeffex/14"
+    ]
+  },
+  "guard": {
+    "event": "가드 성공",
+    "file": "04_damage/guard.wav",
+    "loop": false,
+    "sources": []
+  },
+  "armor": {
+    "event": "슈퍼아머로 버팀",
+    "file": "04_damage/armor.wav",
+    "loop": false,
+    "sources": [
+      "cgeffex/5"
+    ]
+  },
+  "down": {
+    "event": "다운 착지",
+    "file": "04_damage/down.wav",
+    "loop": false,
+    "sources": [
+      "cgeffex/11"
+    ]
+  },
+  "rise": {
+    "event": "일어남",
+    "file": "04_damage/rise.wav",
+    "loop": false,
+    "sources": []
+  },
+  "combo_1": {
+    "event": "콤보 횟수 증가 · 음높이 단계 1",
+    "file": "04_damage/combo_1.wav",
+    "loop": false,
+    "sources": []
+  },
+  "combo_2": {
+    "event": "콤보 횟수 증가 · 음높이 단계 2",
+    "file": "04_damage/combo_2.wav",
+    "loop": false,
+    "sources": []
+  },
+  "combo_3": {
+    "event": "콤보 횟수 증가 · 음높이 단계 3",
+    "file": "04_damage/combo_3.wav",
+    "loop": false,
+    "sources": []
+  },
+  "combo_4": {
+    "event": "콤보 횟수 증가 · 음높이 단계 4",
+    "file": "04_damage/combo_4.wav",
+    "loop": false,
+    "sources": []
+  },
+  "combo_5": {
+    "event": "콤보 횟수 증가 · 음높이 단계 5",
+    "file": "04_damage/combo_5.wav",
+    "loop": false,
+    "sources": []
+  },
+  "jin_hurt": {
+    "event": "JIN 피격 신음",
+    "file": "04_damage/jin_hurt.wav",
+    "loop": false,
+    "sources": []
+  },
+  "jin_ko": {
+    "event": "JIN KO 비명",
+    "file": "04_damage/jin_ko.wav",
+    "loop": false,
+    "sources": []
+  },
+  "soo_hurt": {
+    "event": "SOO 피격 신음",
+    "file": "04_damage/soo_hurt.wav",
+    "loop": false,
+    "sources": []
+  },
+  "soo_ko": {
+    "event": "SOO KO 비명",
+    "file": "04_damage/soo_ko.wav",
+    "loop": false,
+    "sources": []
+  },
+  "yo_hurt": {
+    "event": "YO 피격 신음",
+    "file": "04_damage/yo_hurt.wav",
+    "loop": false,
+    "sources": []
+  },
+  "yo_ko": {
+    "event": "YO KO 비명",
+    "file": "04_damage/yo_ko.wav",
+    "loop": false,
+    "sources": []
+  },
+  "gyu_hurt": {
+    "event": "GYU 피격 신음",
+    "file": "04_damage/gyu_hurt.wav",
+    "loop": false,
+    "sources": []
+  },
+  "gyu_ko": {
+    "event": "GYU KO 비명",
+    "file": "04_damage/gyu_ko.wav",
+    "loop": false,
+    "sources": []
+  },
+  "kwon_hurt": {
+    "event": "KWON 피격 신음",
+    "file": "04_damage/kwon_hurt.wav",
+    "loop": false,
+    "sources": []
+  },
+  "kwon_ko": {
+    "event": "KWON KO 비명",
+    "file": "04_damage/kwon_ko.wav",
+    "loop": false,
+    "sources": []
+  },
+  "jump": {
+    "event": "점프",
+    "file": "05_move/jump.wav",
+    "loop": false,
+    "sources": []
+  },
+  "land": {
+    "event": "착지",
+    "file": "05_move/land.wav",
+    "loop": false,
+    "sources": []
+  },
+  "dash_f": {
+    "event": "앞 대시",
+    "file": "05_move/dash_f.wav",
+    "loop": false,
+    "sources": []
+  },
+  "dash_b": {
+    "event": "백대시",
+    "file": "05_move/dash_b.wav",
+    "loop": false,
+    "sources": []
+  },
+  "walk_l": {
+    "event": "걷기 왼발",
+    "file": "05_move/walk_l.wav",
+    "loop": false,
+    "sources": []
+  },
+  "walk_r": {
+    "event": "걷기 오른발",
+    "file": "05_move/walk_r.wav",
+    "loop": false,
+    "sources": []
+  },
+  "crouch_walk": {
+    "event": "앉아 걷기",
+    "file": "05_move/crouch_walk.wav",
+    "loop": false,
+    "sources": []
+  },
+  "crouch": {
+    "event": "앉기",
+    "file": "05_move/crouch.wav",
+    "loop": false,
+    "sources": []
+  },
+  "guard_up": {
+    "event": "가드 올리기",
+    "file": "05_move/guard_up.wav",
+    "loop": false,
+    "sources": []
+  },
+  "dash_reset": {
+    "event": "대시 재사용 가능",
+    "file": "05_move/dash_reset.wav",
+    "loop": false,
+    "sources": []
+  },
+  "meter_full": {
+    "event": "게이지 참",
+    "file": "06_special/meter_full.wav",
+    "loop": false,
+    "sources": []
+  },
+  "ult_ready": {
+    "event": "ULT READY · 전용 신호 + READY 음성",
+    "file": "06_special/ult_ready.wav",
+    "loop": false,
+    "sources": [
+      "fighter/Audio/ready"
+    ]
+  },
+  "cutin": {
+    "event": "궁 발동 컷인",
+    "file": "06_special/cutin.wav",
+    "loop": false,
+    "sources": []
+  },
+  "jin_transform": {
+    "event": "JIN 변신",
+    "file": "06_special/jin_transform.wav",
+    "loop": false,
+    "sources": []
+  },
+  "jin_hwang": {
+    "event": "JIN HWANG 외침",
+    "file": "06_special/jin_hwang.wav",
+    "loop": false,
+    "sources": []
+  },
+  "jin_aura": {
+    "event": "JIN 지속 기운 · 변신 동안 반복",
+    "file": "06_special/jin_aura.wav",
+    "loop": true,
+    "sources": []
+  },
+  "jin_release": {
+    "event": "JIN 변신 해제",
+    "file": "06_special/jin_release.wav",
+    "loop": false,
+    "sources": []
+  },
+  "soo_call": {
+    "event": "SUUUU! 외침",
+    "file": "06_special/soo_call.wav",
+    "loop": false,
+    "sources": []
+  },
+  "soo_slam": {
+    "event": "SOO 바닥 내리치기",
+    "file": "06_special/soo_slam.wav",
+    "loop": false,
+    "sources": [
+      "cgeffex/14",
+      "cgeffex/7"
+    ]
+  },
+  "soo_wave": {
+    "event": "SOO 파도 흘러감",
+    "file": "06_special/soo_wave.wav",
+    "loop": false,
+    "sources": []
+  },
+  "soo_wave_hit": {
+    "event": "SOO 파도 명중",
+    "file": "06_special/soo_wave_hit.wav",
+    "loop": false,
+    "sources": [
+      "cgeffex/10"
+    ]
+  },
+  "yo_bolt": {
+    "event": "YO 전격 발사",
+    "file": "06_special/yo_bolt.wav",
+    "loop": false,
+    "sources": []
+  },
+  "yo_bolt_hit": {
+    "event": "YO 전격 명중",
+    "file": "06_special/yo_bolt_hit.wav",
+    "loop": false,
+    "sources": [
+      "cgeffex/6"
+    ]
+  },
+  "yo_heal": {
+    "event": "YO 체력 회복",
+    "file": "06_special/yo_heal.wav",
+    "loop": false,
+    "sources": []
+  },
+  "gyu_roll": {
+    "event": "GYU 구르기",
+    "file": "06_special/gyu_roll.wav",
+    "loop": false,
+    "sources": []
+  },
+  "gyu_escape": {
+    "event": "GYU ESCAPE!",
+    "file": "06_special/gyu_escape.wav",
+    "loop": false,
+    "sources": []
+  },
+  "gyu_shot": {
+    "event": "GYU 총소리",
+    "file": "06_special/gyu_shot.wav",
+    "loop": false,
+    "sources": []
+  },
+  "gyu_bullet_hit": {
+    "event": "GYU 총알 명중",
+    "file": "06_special/gyu_bullet_hit.wav",
+    "loop": false,
+    "sources": [
+      "cgeffex/8"
+    ]
+  },
+  "gyu_bullet_guard": {
+    "event": "GYU 총알 가드",
+    "file": "06_special/gyu_bullet_guard.wav",
+    "loop": false,
+    "sources": []
+  },
+  "gyu_execution": {
+    "event": "GYU 처형 시작",
+    "file": "06_special/gyu_execution.wav",
+    "loop": false,
+    "sources": []
+  },
+  "gyu_flare": {
+    "event": "GYU 신호탄 발사",
+    "file": "06_special/gyu_flare.wav",
+    "loop": false,
+    "sources": []
+  },
+  "gyu_white": {
+    "event": "GYU 흰 화면 전환",
+    "file": "06_special/gyu_white.wav",
+    "loop": false,
+    "sources": []
+  },
+  "gyu_red": {
+    "event": "GYU 붉은 폭발 · 저음 진동",
+    "file": "06_special/gyu_red.wav",
+    "loop": false,
+    "sources": []
+  },
+  "gyu_fade": {
+    "event": "GYU 기운 소멸",
+    "file": "06_special/gyu_fade.wav",
+    "loop": false,
+    "sources": []
+  },
+  "kwon_hit": {
+    "event": "KWON 묵직한 타격",
+    "file": "06_special/kwon_hit.wav",
+    "loop": false,
+    "sources": [
+      "cgeffex/15"
+    ]
+  },
+  "kwon_step": {
+    "event": "KWON 무거운 발소리",
+    "file": "06_special/kwon_step.wav",
+    "loop": false,
+    "sources": []
+  }
+}

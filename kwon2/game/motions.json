@@ -1,0 +1,479 @@
+{
+  "idle": {
+    "name_ko": "대기",
+    "file": "SUIT-idle.png",
+    "cell": [
+      120,
+      168
+    ],
+    "frames": 6,
+    "duration_ms": [
+      85,
+      85,
+      85,
+      85,
+      85,
+      85
+    ]
+  },
+  "walk-forward": {
+    "name_ko": "전진",
+    "file": "SUIT-walk-forward.png",
+    "cell": [
+      120,
+      168
+    ],
+    "frames": 4,
+    "duration_ms": [
+      120,
+      120,
+      120,
+      120
+    ]
+  },
+  "walk-backward": {
+    "name_ko": "후퇴",
+    "file": "SUIT-walk-backward.png",
+    "cell": [
+      120,
+      168
+    ],
+    "frames": 4,
+    "duration_ms": [
+      120,
+      120,
+      120,
+      120
+    ]
+  },
+  "crouch-walk-forward": {
+    "name_ko": "앉아 전진",
+    "file": "SUIT-crouch-walk-forward.png",
+    "cell": [
+      120,
+      168
+    ],
+    "frames": 4,
+    "duration_ms": [
+      130,
+      130,
+      130,
+      130
+    ]
+  },
+  "crouch-walk-backward": {
+    "name_ko": "앉아 후퇴",
+    "file": "SUIT-crouch-walk-backward.png",
+    "cell": [
+      120,
+      168
+    ],
+    "frames": 4,
+    "duration_ms": [
+      130,
+      130,
+      130,
+      130
+    ]
+  },
+  "dash-forward": {
+    "name_ko": "전방 대시",
+    "file": "SUIT-dash-forward.png",
+    "cell": [
+      208,
+      192
+    ],
+    "frames": 6,
+    "duration_ms": [
+      85,
+      85,
+      85,
+      85,
+      85,
+      85
+    ]
+  },
+  "dash-backward": {
+    "name_ko": "후방 대시",
+    "file": "SUIT-dash-backward.png",
+    "cell": [
+      208,
+      192
+    ],
+    "frames": 6,
+    "duration_ms": [
+      85,
+      85,
+      85,
+      85,
+      85,
+      85
+    ]
+  },
+  "guard-up": {
+    "name_ko": "가드 올리기",
+    "file": "SUIT-guard-up.png",
+    "cell": [
+      120,
+      168
+    ],
+    "frames": 4,
+    "duration_ms": [
+      85,
+      85,
+      85,
+      85
+    ]
+  },
+  "guard-down": {
+    "name_ko": "가드 내리기",
+    "file": "SUIT-guard-down.png",
+    "cell": [
+      120,
+      168
+    ],
+    "frames": 4,
+    "duration_ms": [
+      85,
+      85,
+      85,
+      85
+    ]
+  },
+  "crouch": {
+    "name_ko": "앉기",
+    "file": "SUIT-crouch.png",
+    "cell": [
+      120,
+      168
+    ],
+    "frames": 4,
+    "duration_ms": [
+      85,
+      85,
+      85,
+      85
+    ]
+  },
+  "stand-up": {
+    "name_ko": "일어서기",
+    "file": "SUIT-stand-up.png",
+    "cell": [
+      120,
+      168
+    ],
+    "frames": 4,
+    "duration_ms": [
+      85,
+      85,
+      85,
+      85
+    ]
+  },
+  "jump": {
+    "name_ko": "점프",
+    "file": "SUIT-jump.png",
+    "cell": [
+      120,
+      256
+    ],
+    "frames": 11,
+    "duration_ms": [
+      85,
+      85,
+      85,
+      85,
+      85,
+      85,
+      85,
+      85,
+      85,
+      85,
+      85
+    ]
+  },
+  "single-1": {
+    "name_ko": "앞손 잽",
+    "file": "SUIT-single-1.png",
+    "cell": [
+      208,
+      168
+    ],
+    "frames": 5,
+    "duration_ms": [
+      65,
+      50,
+      75,
+      55,
+      80
+    ]
+  },
+  "single-2": {
+    "name_ko": "뒷손 스트레이트",
+    "file": "SUIT-single-2.png",
+    "cell": [
+      208,
+      168
+    ],
+    "frames": 5,
+    "duration_ms": [
+      55,
+      80,
+      95,
+      70,
+      85
+    ]
+  },
+  "single-3": {
+    "name_ko": "강한 앞손 펀치",
+    "file": "SUIT-single-3.png",
+    "cell": [
+      208,
+      168
+    ],
+    "frames": 5,
+    "duration_ms": [
+      60,
+      145,
+      155,
+      120,
+      150
+    ]
+  },
+  "crouch-jab": {
+    "name_ko": "앉아 잽",
+    "file": "SUIT-crouch-jab.png",
+    "cell": [
+      208,
+      168
+    ],
+    "frames": 5,
+    "duration_ms": [
+      85,
+      85,
+      85,
+      85,
+      85
+    ]
+  },
+  "calf-kick": {
+    "name_ko": "카프킥",
+    "file": "SUIT-calf-kick.png",
+    "cell": [
+      208,
+      168
+    ],
+    "frames": 6,
+    "duration_ms": [
+      85,
+      85,
+      85,
+      85,
+      85,
+      85
+    ]
+  },
+  "air-kick-v3": {
+    "name_ko": "공중 발차기",
+    "file": "SUIT-air-kick-v3.png",
+    "cell": [
+      208,
+      256
+    ],
+    "frames": 5,
+    "duration_ms": [
+      85,
+      85,
+      85,
+      85,
+      85
+    ]
+  },
+  "grab-attempt": {
+    "name_ko": "잡기 시도",
+    "file": "SUIT-grab-attempt.png",
+    "cell": [
+      208,
+      168
+    ],
+    "frames": 3,
+    "duration_ms": [
+      85,
+      85,
+      85
+    ]
+  },
+  "grab-whiff": {
+    "name_ko": "헛잡기",
+    "file": "SUIT-grab-whiff.png",
+    "cell": [
+      208,
+      168
+    ],
+    "frames": 4,
+    "duration_ms": [
+      85,
+      85,
+      85,
+      85
+    ]
+  },
+  "grab-success-thrower": {
+    "name_ko": "잡기 성공 / 던짐",
+    "file": "SUIT-grab-success-thrower.png",
+    "cell": [
+      480,
+      224
+    ],
+    "frames": 8,
+    "duration_ms": [
+      85,
+      85,
+      85,
+      85,
+      85,
+      85,
+      85,
+      85
+    ]
+  },
+  "grab-success-receiver": {
+    "name_ko": "잡기 성공 / 상대 2P",
+    "file": "SUIT-grab-success-receiver.png",
+    "cell": [
+      480,
+      224
+    ],
+    "frames": 8,
+    "duration_ms": [
+      85,
+      85,
+      85,
+      85,
+      85,
+      85,
+      85,
+      85
+    ]
+  },
+  "thrown": {
+    "name_ko": "잡힌 JIN / 흰 셔츠",
+    "file": "SUIT-thrown.png",
+    "cell": [
+      480,
+      224
+    ],
+    "frames": 8,
+    "duration_ms": [
+      85,
+      85,
+      85,
+      85,
+      85,
+      85,
+      85,
+      85
+    ]
+  },
+  "standing-hit": {
+    "name_ko": "서서 피격",
+    "file": "SUIT-standing-hit.png",
+    "cell": [
+      208,
+      168
+    ],
+    "frames": 4,
+    "duration_ms": [
+      85,
+      85,
+      85,
+      85
+    ]
+  },
+  "low-hit": {
+    "name_ko": "하체 피격",
+    "file": "SUIT-low-hit.png",
+    "cell": [
+      208,
+      168
+    ],
+    "frames": 4,
+    "duration_ms": [
+      85,
+      85,
+      85,
+      85
+    ]
+  },
+  "crouch-hit": {
+    "name_ko": "앉아서 피격",
+    "file": "SUIT-crouch-hit.png",
+    "cell": [
+      208,
+      168
+    ],
+    "frames": 4,
+    "duration_ms": [
+      85,
+      85,
+      85,
+      85
+    ]
+  },
+  "air-knockdown": {
+    "name_ko": "공중 피격 후 다운",
+    "file": "SUIT-air-knockdown.png",
+    "cell": [
+      384,
+      256
+    ],
+    "frames": 9,
+    "duration_ms": [
+      85,
+      85,
+      85,
+      85,
+      85,
+      85,
+      85,
+      85,
+      85
+    ]
+  },
+  "knockdown-get-up": {
+    "name_ko": "다운 후 기상",
+    "file": "SUIT-knockdown-get-up.png",
+    "cell": [
+      384,
+      256
+    ],
+    "frames": 6,
+    "duration_ms": [
+      85,
+      85,
+      85,
+      85,
+      85,
+      85
+    ]
+  },
+  "transform-blush": {
+    "name_ko": "기본 → 변신 / 전환용",
+    "file": "SUIT-transform-blush.png",
+    "cell": [
+      224,
+      192
+    ],
+    "frames": 8,
+    "duration_ms": [
+      85,
+      85,
+      85,
+      85,
+      85,
+      85,
+      85,
+      85
+    ]
+  }
+}

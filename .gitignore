@@ -1,0 +1,8 @@
+node_modules
+.wrangler
+dist
+_휴지통/
+.DS_Store
+.superpowers/
+.env*
+.dev.vars*

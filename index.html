@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CMBT</title>
+  <style>
+    /* 픽셀 폰트: Galmuri (SIL OFL 1.1, assets/fonts/LICENSE.txt) */
+    @font-face { font-family: 'Galmuri11'; src: url('assets/fonts/Galmuri11.woff2') format('woff2'); font-display: block; }
+    @font-face { font-family: 'Galmuri11Bold'; src: url('assets/fonts/Galmuri11-Bold.woff2') format('woff2'); font-display: block; }
+    @font-face { font-family: 'Galmuri14'; src: url('assets/fonts/Galmuri14.woff2') format('woff2'); font-display: block; }
+    html, body { margin: 0; height: 100%; background: #0b0d14; overflow: hidden; }
+    body { display: flex; align-items: center; justify-content: center; }
+    canvas { display: block; image-rendering: auto; }
+  </style>
+</head>
+<body>
+  <canvas id="game"></canvas>
+  <!-- 순서 중요: 데이터 → 시뮬레이션 → 입력원 → 렌더 → 루프. file:// 로 열어도 동작하도록 모듈 대신 일반 스크립트 -->
+  <!-- 매번 ?v=시각 을 붙여 브라우저 캐시에 남은 옛 파일을 절대 쓰지 않게 한다 (스프라이트 이미지도 render.js 가 같은 값 사용) -->
+  <script>
+    window.ASSET_VERSION = String(Date.now());
+    ['src/tuning.js', 'src/characters.js', 'src/maps.js', 'src/sim.js', 'src/input.js', 'src/dummy.js', 'src/ai.js', 'src/net.js', 'src/p2p.js', 'src/bgm.js', 'src/hackaudio.js', 'src/sfx.js', 'src/cues.js', 'src/transition.js',
+     'assets/sprites.js', 'assets/sprites-packs.js', 'src/render.js', 'src/ui.js', 'src/main.js']
+      .forEach(function (src) { document.write('<script src="' + src + '?v=' + window.ASSET_VERSION + '"><\/script>'); });
+  </script>
+</body>
+</html>

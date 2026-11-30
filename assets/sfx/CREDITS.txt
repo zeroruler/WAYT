@@ -1,0 +1,17 @@
+공개 원음 및 편집 내역
+
+CGEffex — Punch, slap, n’ kick
+https://freesound.org/people/CGEffex/sounds/98341/
+OpenGameArt 배포 및 분할본: congusbongus
+https://opengameart.org/content/punch-slap-n-kick
+CC BY 3.0 — https://creativecommons.org/licenses/by/3.0/
+편집: 일부 샘플의 무음 제거, 속도·레벨 변경, 합성 저음 및 충격음 레이어링, WAV 변환.
+이 원음을 사용한 파일은 events.json의 sources에 cgeffex로 표시했습니다.
+게임 크레딧에 위 저작자, 작품명, 원본·라이선스 링크 및 편집 사실을 포함하세요.
+
+나머지 소리는 이 팩을 위해 합성했습니다.
+목소리로 만든 소리(Kenney 음성, 합성 캐릭터 보이스)는 게임에서 쓰지 않아 뺐습니다 (2026-11-30).
+
+팩에서 바꾼 파일 (2026-11-29, tools/make-sfx.py)
+06_special/gyu_bullet_hit.wav — 새로 합성
+06_special/gyu_flare.wav — 배틀그라운드(PUBG) 플레어건 녹음에서 발사 구간을 잘라 냄. 원음 권리는 원저작자(KRAFTON)에게 있음

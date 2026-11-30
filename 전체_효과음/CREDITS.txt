@@ -1,0 +1,19 @@
+공개 원음 및 편집 내역
+
+CGEffex — Punch, slap, n’ kick
+https://freesound.org/people/CGEffex/sounds/98341/
+OpenGameArt 배포 및 분할본: congusbongus
+https://opengameart.org/content/punch-slap-n-kick
+CC BY 3.0 — https://creativecommons.org/licenses/by/3.0/
+편집: 일부 샘플의 무음 제거, 속도·레벨 변경, 합성 저음 및 충격음 레이어링, WAV 변환.
+이 원음을 사용한 파일은 events.json의 sources에 cgeffex로 표시했습니다.
+게임 크레딧에 위 저작자, 작품명, 원본·라이선스 링크 및 편집 사실을 포함하세요.
+
+Kenney — Voiceover Pack: Fighter
+https://kenney.nl/assets/voiceover-pack-fighter
+https://opengameart.org/content/voiceover-pack-fighter-40-taunts
+CC0 — https://creativecommons.org/publicdomain/zero/1.0/
+편집: 무음 정리, 레벨 조정, 일부 신호음 추가, WAV 변환.
+events.json에서 fighter로 표시한 음성에 적용됩니다.
+
+나머지 소리는 이 팩을 위해 합성했습니다. 캐릭터 음성은 모음과 자음의 공명을 합성한 아케이드풍 보이스입니다.

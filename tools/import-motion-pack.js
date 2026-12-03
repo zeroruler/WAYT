@@ -80,6 +80,12 @@ const STANDARD_ANIMS = {
 };
 
 const PACKS = {
+  // DONG: dong/ 폴더 (2026-12-03). 일어서기 시트와 헛잡기 시트는 없다 (잡기 시도 6컷이 대기 자세로 돌아옴)
+  get dong() {
+    const anims = Object.assign({}, STANDARD_ANIMS, { grab: { from: 'grab-attempt' } });
+    delete anims.standUp;
+    return { dir: 'dong', manifest: DONG_MANIFEST, prefix: 'DONGHOLEE-', anims };
+  },
   soo: {
     dir: '수영윤-motion-pack',
     anims: STANDARD_ANIMS,
@@ -112,6 +118,63 @@ const PACKS = {
     anims: STANDARD_ANIMS,
   },
 };
+
+// DONG 팩: json 없이 PNG + 기준표 txt (dong/). 셀 크기·컷 시간은 기준표 값을 그대로 적고, 그림 영역은 잰다.
+// 208 폭 셀은 대기 자세의 몸 중심이 x=104, 던지기 캔버스는 마지막 컷(서 있는 자세) 중심이 x=227.
+// 3타 콤보는 한 장(14컷)이라 slice [첫 컷, 컷 수] 로 나눈다. contact: 판정 컷 (1부터, 나눈 뒤 기준)
+const S = [60, 164], W = [104, 164], D = [104, 188], T = [227, 216], L = [192, 252];
+const COMBO_MS = [140, 50, 70, 40, 50, 40, 70, 40, 70, 40, 110, 60, 60, 250];
+const combo = (from, n) => ({ file: 'combo-three', cell: [208, 168], pivot: W, ms: COMBO_MS, slice: [from, n], contact: 3 });
+const clip = (cell, pivot, ms, contact) => ({ cell, pivot, ms, contact });
+const DONG_MANIFEST = {
+  idle: clip([120, 168], S, [120, 120, 120, 120, 120, 120]),
+  'walk-forward': clip([120, 168], S, [120, 120, 120, 120]),
+  'walk-backward': clip([120, 168], S, [120, 120, 120, 120]),
+  crouch: clip([120, 168], S, [220, 90, 90, 350]),
+  'guard-up': clip([120, 168], S, [150, 70, 70, 250]),
+  'guard-down': clip([120, 168], S, [150, 70, 70, 250]),
+  'crouch-walk-forward': clip([120, 168], S, [130, 130, 130, 130]),
+  'crouch-walk-backward': clip([120, 168], S, [130, 130, 130, 130]),
+  jump: clip([120, 256], [60, 252], [140, 80, 40, 50, 50, 80, 50, 50, 40, 80, 350]),
+  'single-1': combo(0, 5),
+  'single-2': combo(4, 4),
+  'single-3': combo(8, 6),
+  'calf-kick': clip([208, 168], W, [170, 60, 70, 100, 70, 240], 4),
+  'crouch-jab': Object.assign(clip([208, 168], W, [170, 60, 90, 70, 240], 3), { file: 'crouch-punch' }),
+  'air-kick-v3': Object.assign(clip([208, 256], [104, 252], [90, 70, 110, 80, 150], 3), { file: 'air-kick' }),
+  'grab-attempt': clip([208, 168], W, [220, 80, 100, 130, 100, 330], 4),
+  'grab-success-thrower': Object.assign(clip([480, 224], T, [90, 110, 100, 80, 80, 80, 100, 520]), { file: 'throw-back' }),
+  'grab-success-receiver': Object.assign(clip([480, 224], T, [90, 110, 100, 80, 80, 80, 100, 520]), { file: 'thrown-back' }),
+  'standing-hit': clip([208, 168], W, [260, 100, 70, 340]),
+  'low-hit': clip([208, 168], W, [240, 110, 90, 350]),
+  'crouch-hit': clip([208, 168], W, [260, 100, 70, 340]),
+  'dash-forward': clip([208, 192], D, [250, 60, 40, 60, 70, 350]),
+  'dash-backward': clip([208, 192], D, [250, 60, 40, 60, 70, 350]),
+  'air-knockdown': clip([384, 256], L, [160, 60, 40, 50, 50, 50, 60, 50, 650]),
+  'knockdown-get-up': clip([384, 256], L, [340, 110, 100, 130, 90, 450]),
+};
+
+function readManifest(packDir, cfg) {
+  const tmpDir = fs.mkdtempSync(path.join(require('os').tmpdir(), 'wayt-pack-'));
+  const A = {};
+  for (const [name, m] of Object.entries(cfg.manifest)) {
+    let image = cfg.prefix + (m.file || name) + '.png';
+    const [fw, fh] = m.cell;
+    let cuts = cutStrip(path.join(packDir, image), fw, fh, m.ms.length);
+    let ms = m.ms;
+    if (m.slice) {
+      const [from, n] = m.slice;
+      cuts = cuts.slice(from, from + n); ms = ms.slice(from, from + n);
+      const sheet = Buffer.alloc(fw * n * fh * 4);
+      cuts.forEach((c, i) => { for (let y = 0; y < fh; y++) c.b.copy(sheet, (y * fw * n + i * fw) * 4, y * fw * 4, (y + 1) * fw * 4); });
+      image = path.join(tmpDir, name + '.png');
+      fs.writeFileSync(image, encodePng(sheet, fw * n, fh));
+    }
+    A[name] = { image, frameWidth: fw, frameHeight: fh, durationsMs: ms, pivot: m.pivot, bounds: cuts.map((c) => [c.bb.x, c.bb.y, c.bb.w, c.bb.h]) };
+    if (m.contact) A[name].contactFrame = m.contact;
+  }
+  return A;
+}
 
 // 가로 스트립 PNG → RGBA 버퍼
 function readPng(file) {
@@ -223,6 +286,7 @@ function pasteScaled(dst, dw, dh, c, fw, s, ox) {
 }
 
 function readPack(packDir, cfg = {}) {
+  if (cfg.manifest) return readManifest(packDir, cfg);
   const file = packJson(packDir);
   const pack = JSON.parse(fs.readFileSync(path.join(packDir, file), 'utf8'));
   if (file === 'animations.json') return pack.animations;
@@ -322,7 +386,7 @@ function buildPack(set, cfg) {
 // 모든 팩 → assets/sprites-packs.js 하나 (index.html 이 불러옴). 폴더가 아직 없는 팩은 건너뜀
 let out = "'use strict';\n// 자동 생성: node tools/import-motion-pack.js — 직접 고치지 말 것\n";
 for (const [set, cfg] of Object.entries(PACKS)) {
-  if (!packJson(path.join(ROOT, cfg.dir))) { console.log(set + ': ' + cfg.dir + ' 없음 → 건너뜀'); continue; }
+  if (!(cfg.manifest ? fs.existsSync(path.join(ROOT, cfg.dir)) : packJson(path.join(ROOT, cfg.dir)))) { console.log(set + ': ' + cfg.dir + ' 없음 → 건너뜀'); continue; }
   console.log('[' + set + ']');
   out += 'SPRITE_DATA.' + set + ' = ' + JSON.stringify(buildPack(set, cfg), null, 1) + ';\n';
 }

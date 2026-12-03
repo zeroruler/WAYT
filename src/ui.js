@@ -324,6 +324,12 @@ function createUI(kit) {
       return out;
     }
     add(u.duration / 60 + '초', N); add('동안 ');
+    if (u.seal) { // 인장형 (DONG)
+      const dmg = Math.round(((ch.stats && ch.stats.attack) || TUNING.baseAttack) * u.seal.power);
+      add('공격을 맞힐 때마다 인장이 쌓입니다. '); add(u.seal.count + '개', N); add('가 되면 터져 방어를 무시하는 '); add(String(dmg), N);
+      add(' 피해를 주고 궁이 끝납니다. 궁 게이지가 '); add(u.gaugeMul + '배', N); add(' 빨리 찹니다.');
+      return out;
+    }
     // 예: 15초동안 공격력이 50% 증가하고 받는 피해가 30% 감소합니다. 몸집이 10% 커지며 공격 사거리가 15% 늘어납니다.
     if (u.damageMul) { add('공격력이 '); add(pct(u.damageMul), N); add(u.damageTakenMul ? ' 증가하고 ' : ' 증가합니다.'); }
     if (u.damageTakenMul) { add('받는 피해가 '); add(pct(u.damageTakenMul), N); add(' 감소합니다.'); }

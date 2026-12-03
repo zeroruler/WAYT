@@ -41,7 +41,7 @@ function run(st, frames, script) {
 const tests = [];
 const test = (name, fn) => tests.push({ name, fn });
 test('숨긴 캐릭터(YO)는 선택 목록에 없고, 정의는 남아 있다', () => {
-  assert.deepStrictEqual([...G.rosterIds()], ['JIN', 'SOO', 'KWON', 'GYU']);
+  assert.deepStrictEqual([...G.rosterIds()], ['JIN', 'SOO', 'KWON', 'GYU', 'DONG']);
   assert.ok(G.CHARACTERS.YO);
 });
 const P1 = (st) => st.fighters[0], P2 = (st) => st.fighters[1];
@@ -922,6 +922,93 @@ test('GYU 처형: 맞는 중에도 (탈출 궁처럼) 쓸 수 있음', () => {
   run(st, 1, () => ['i', '']);
   assert.ok(st.execution);
   assert.strictEqual(P1(st).st, 'execute');
+});
+
+// ---------- DONG: 심판의 인장 ----------
+
+// DONG(P1)의 궁을 켠 상태 (발동 모션은 건너뜀)
+function dongSetup(dist = 90) {
+  const st = G.createState({ mode: 'practice', p1: 'DONG', p2: 'JIN' });
+  st.fighters[0].x = 600; st.fighters[1].x = 600 + dist;
+  st.fighters[0].ultTimer = G.CHARACTERS.DONG.ult.duration;
+  return st;
+}
+const jab = (t) => [t === 0 ? 'j' : '', ''];
+const bursts = (ev) => ev.filter((e) => e.type === 'sealBurst');
+
+test('DONG: 체력 1100, 공격력 40, I 로 궁을 켜면 10초', () => {
+  const st = G.createState({ mode: 'practice', p1: 'DONG', p2: 'JIN' });
+  assert.strictEqual(P1(st).hp, 1100);
+  assert.strictEqual(G.CHARACTERS.DONG.stats.attack, 40);
+  P1(st).gauge = 100;
+  run(st, 1, () => ['i', '']);
+  assert.strictEqual(P1(st).ultTimer, 600);
+  assert.strictEqual(P1(st).seals, 0);
+});
+
+test('DONG: 궁 중 맞히면 인장 +1, 궁이 아니면 안 쌓임', () => {
+  const st = dongSetup();
+  run(st, 30, jab);
+  assert.strictEqual(P1(st).seals, 1);
+  const off = dongSetup();
+  P1(off).ultTimer = 0;
+  run(off, 30, jab);
+  assert.strictEqual(P1(off).seals, 0);
+});
+
+test('DONG: 막히면 인장이 안 쌓임', () => {
+  const st = dongSetup();
+  run(st, 90, (t) => [t % 4 === 0 ? 'j' : '', 'k']);
+  assert.strictEqual(P1(st).seals, 0);
+  assert.strictEqual(P2(st).hp, 1000);
+});
+
+test('DONG: 3타를 다 맞히면 150 + 폭발 100, 궁이 끝나고 인장은 0', () => {
+  const st = dongSetup();
+  const ev = run(st, 90, (t) => [t % 4 === 0 && t < 40 ? 'j' : '', '']);
+  assert.strictEqual(P2(st).hp, 1000 - 150 - 100);
+  assert.strictEqual(bursts(ev).length, 1);
+  assert.strictEqual(bursts(ev)[0].dmg, 100);
+  assert.strictEqual(ev.filter((e) => e.type === 'ultEnd').length, 1);
+  assert.strictEqual(P1(st).ultTimer, 0);
+  assert.strictEqual(P1(st).seals, 0);
+  assert.strictEqual(P1(st).gauge, 0, '터뜨린 타격으로는 게이지가 안 참');
+});
+
+test('DONG: 폭발은 피해 감소(JIN 궁)를 무시하고 100', () => {
+  const st = dongSetup();
+  P1(st).seals = 2;
+  P2(st).ultTimer = 600;
+  const ev = run(st, 30, jab);
+  assert.strictEqual(bursts(ev)[0].dmg, 100);
+  assert.strictEqual(P2(st).hp, 1000 - Math.round(40 * 0.7) - 100);
+});
+
+test('DONG: 잡기도 인장 1개, 3번째면 던진 순간 폭발', () => {
+  const st = dongSetup(60);
+  P1(st).seals = 2;
+  const ev = run(st, 70, (t) => [t === 0 ? 'jk' : '', '']);
+  assert.strictEqual(bursts(ev).length, 1);
+  assert.strictEqual(P2(st).hp, 1000 - 120 - 100);
+});
+
+test('DONG: 10초 안에 3개를 못 채우면 인장은 사라짐', () => {
+  const st = dongSetup();
+  run(st, 30, jab);
+  assert.strictEqual(P1(st).seals, 1);
+  run(st, 600);
+  assert.strictEqual(P1(st).ultTimer, 0);
+  assert.strictEqual(P1(st).seals, 0);
+});
+
+test('DONG: 게이지 1.5배 (맞힘 15), 라운드가 바뀌면 인장 0', () => {
+  const st = G.createState({ mode: 'practice', p1: 'DONG', p2: 'JIN' });
+  st.fighters[0].x = 600; st.fighters[1].x = 690;
+  run(st, 30, jab);
+  assert.strictEqual(P1(st).gauge, 15);
+  P1(st).seals = 2;
+  G.resetRound(st);
+  assert.strictEqual(P1(st).seals, 0);
 });
 
 let failed = 0;

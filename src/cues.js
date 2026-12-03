@@ -41,6 +41,7 @@ function createCues(sound) {
           else if (f.charId === 'GYU') sound.play('gyu_roll');
           break;
         case 'ultEnd': if (f.charId === 'JIN') sound.play('jin_release'); break;
+        case 'sealBurst': sound.play('crush'); break;
         case 'escape': sound.play('gyu_escape'); break;
         case 'shot': sound.play('gyu_shot'); break;
         case 'waveCall': sound.play('soo_slam'); break;

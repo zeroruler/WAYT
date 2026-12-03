@@ -214,7 +214,7 @@ function restoreState(state, snap) {
 function stateHash(state) {
   let h = state.frame | 0;
   for (const f of state.fighters) {
-    for (const v of [f.x, f.y, f.hp, f.gauge, f.sf, f.ultTimer]) h = (Math.imul(h, 31) + Math.round(v * 100)) | 0;
+    for (const v of [f.x, f.y, f.hp, f.gauge, f.sf, f.ultTimer, f.seals]) h = (Math.imul(h, 31) + Math.round(v * 100)) | 0;
   }
   return h;
 }

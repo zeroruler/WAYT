@@ -197,6 +197,31 @@ const CHARACTERS = {
     },
   },
 
+  // DONG: 셔츠에 넥타이. 기본 동작은 dong/ 모션 팩 (node tools/import-motion-pack.js → assets/dong, assets/sprites-packs.js) (2026-12-03)
+  // 궁은 버프형: 지속 중 맞힐 때마다 인장이 쌓이고, 3개가 되면 터지면서 궁이 끝난다 (sim.js addSeal)
+  DONG: {
+    name: 'DONG',
+    title: '가호',
+    stats: { attack: 40, hp: 1100 },
+    colors: { p1: '#3d8bfd', p2: '#ff3b3b', ult: '#e8c568' },
+    sprite: { set: 'dong', height: 185, cutin: 'assets/dong/cutin.jpg' },
+    portrait: { anim: 'idle', frame: 0, x: 43, y: 4, size: 44 },
+
+    ult: {
+      id: 'leeBlessing',
+      name: "LEE's BLESSING",
+      title: "LEE's BLESSING",
+      desc: 'DONG이 LEE의 가호를 받습니다.',
+      key: 'I',
+      duration: 600,          // 10초
+      gaugeMul: 1.5,          // 맞힘 15 / 막음 22.5 / 막힘 7.5
+      fxColor: '#e8c568',
+      tint: 'holy',           // 궁 중 몸에 입히는 색 (render.js TINTS. 없으면 빨강)
+      // 인장: 맞혀야 쌓임 (막히면 없음). count 개가 되면 즉시 공격력 × power 피해 (가드·피해 감소 무시), 궁 종료
+      seal: { count: 3, power: 2.5, src: 'assets/dong/seal.png' },
+    },
+  },
+
   // OMEN: vs AI 최상위 보스 전용 (hidden: 선택 화면·랜덤에 안 나옴).
   // 기본 동작은 OMEN-Motions 모션 팩 (JIN 기준표에 맞춘 normalized/ → node tools/import-motion-pack.js → assets/omen, assets/sprites-packs.js) (2026-11-30)
   // 궁은 순간 발동이라 모션이 필요 없다: 체력 50% 이하에서 라운드당 한 번, 어떤 상태에서든 즉시 풀려나며 회복 + 주변 밀쳐내기 + 잠깐 무적 (sim.js omenCleanse)

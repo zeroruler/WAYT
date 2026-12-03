@@ -117,6 +117,8 @@ function createRenderer(canvas) {
   };
   const TINTS = {
     ult: 'rgba(255,50,30,0.33)',
+    holy: 'rgba(255,210,90,0.3)', // DONG 궁 (ult.tint)
+    holyFlash: 'rgba(255,245,200,0.65)',
     flash: 'rgba(255,255,255,0.8)',
     block: 'rgba(110,225,255,0.45)',
     ghost: 'rgba(120,200,255,0.55)',
@@ -700,8 +702,9 @@ function createRenderer(canvas) {
     const s = set[sel.anim];
     if (!s) return false;
     let tint = null;
-    if (f.ultTimer > 0 && !ultForm && !/^ult/.test(sel.anim)) tint = 'ult'; // 궁 외형이 있으면 빨간 틴트 대신 외형으로 보여 준다
-    if (f.st === 'ultStart' && sel.anim !== 'ultCall' && !(f.ultTimer > 0 && sel.anim === 'ultTransform')) tint = (state.frame >> 1) % 2 ? 'ultFlash' : 'ult';
+    const ultTint = CHARACTERS[f.charId].ult.tint || 'ult', ultFlash = ultTint === 'ult' ? 'ultFlash' : ultTint + 'Flash';
+    if (f.ultTimer > 0 && !ultForm && !/^ult/.test(sel.anim)) tint = ultTint; // 궁 외형이 있으면 틴트 대신 외형으로 보여 준다
+    if (f.st === 'ultStart' && sel.anim !== 'ultCall' && !(f.ultTimer > 0 && sel.anim === 'ultTransform')) tint = (state.frame >> 1) % 2 ? ultFlash : ultTint;
     if (f.st === 'hitstun' && f.sf < 4) tint = 'flash';
     if (f.st === 'blockstun' && f.sf < 4) tint = 'block';
     const img = spriteImage(s, tint);
@@ -845,6 +848,15 @@ function createRenderer(canvas) {
           floatText(e.text + '!', x, y - 60, col, 48, 80, true);
           shake(12); flash(col, 0.35); zoom(0.05, x, y);
           if (lastState) startCutin(lastState.fighters[e.who]);
+          break;
+        }
+        case 'sealBurst': { // DONG 인장 폭발: 하늘에서 빛기둥
+          pillars.push({ x, life: 1 });
+          hitSpark(x, y, '#ffe9a8', 110, 12, 18);
+          burst(x, y, '#e8c568', 34, 10, 6);
+          burst(x, sy(6), '#fff6d8', 18, 8, 4);
+          floatText('심판! ' + e.dmg, x, y - 90, '#ffe27a', 48, 70, true);
+          shake(14); flash('#fff3c4', 0.4); zoom(0.06, x, y);
           break;
         }
         case 'shot': // 총구 불꽃 (GYU 궁 발사)
@@ -1470,6 +1482,47 @@ function createRenderer(canvas) {
     }
   }
 
+  // ---------- DONG 인장: 상대 머리 위 칸과 폭발 빛기둥 (렌더 전용) ----------
+  const pillars = []; // { x, life }
+  function drawPillars(k) {
+    for (const p of pillars) {
+      p.life -= 0.028 * k;
+      if (p.life <= 0) continue;
+      const w = 30 + 90 * p.life, ground = sy(0);
+      for (const [mul, alpha, color] of [[1.6, 0.25, '#e8c568'], [1, 0.55, '#ffe9a8'], [0.4, 0.9, '#ffffff']]) {
+        ctx.globalAlpha = alpha * p.life;
+        ctx.fillStyle = color;
+        ctx.fillRect(Math.round(p.x - (w * mul) / 2), 0, Math.round(w * mul), ground);
+      }
+    }
+    ctx.globalAlpha = 1;
+    for (let i = pillars.length - 1; i >= 0; i--) if (pillars[i].life <= 0) pillars.splice(i, 1);
+  }
+  // 인장 궁이 켜져 있는 동안 상대 머리 위에 count 칸: 새긴 만큼 또렷하게, 나머지는 흐리게
+  function drawSeals(state) {
+    for (const f of state.fighters) {
+      const S = CHARACTERS[f.charId].ult.seal;
+      if (!S || !(f.ultTimer > 0)) continue;
+      const img = blastImage(S.src);
+      if (!img.complete || !img.naturalWidth) continue;
+      const d = state.fighters[1 - f.index], c = CHARACTERS[d.charId];
+      const hb = getHurtbox(d);
+      const spriteH = (c.sprite ? c.sprite.height : TUNING.body.standHeight) * bodyScale(d);
+      const top = isDownish(d) ? hb.y + hb.h : d.y + spriteH * (isCrouching(d) ? 0.68 : 1);
+      const size = 42, gap = 8, y = Math.round(sy(top) - 90);
+      let x = Math.round(d.x - (S.count * size + (S.count - 1) * gap) / 2);
+      for (let i = 0; i < S.count; i++, x += size + gap) {
+        const on = i < f.seals;
+        ctx.globalAlpha = 1; // 어두운 받침: 밝은 배경에서도 칸이 보이게
+        ctx.fillStyle = on ? 'rgba(20,14,4,0.85)' : 'rgba(10,12,20,0.55)';
+        ctx.beginPath(); ctx.arc(x + size / 2, y + size / 2, size / 2 + 2, 0, Math.PI * 2); ctx.fill();
+        ctx.globalAlpha = on ? 1 : 0.3;
+        ctx.drawImage(img, x, y, size, size);
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+
   // 머리 위 1P / 2P 화살표. 색은 내 캐릭터 파랑, 상대 빨강 (opts.me = 내 자리, 2026-11-29). 글자 1P/2P 는 자리 그대로
   function drawMarker(state, f, opts) {
     const c = CHARACTERS[f.charId];
@@ -1881,7 +1934,9 @@ function createRenderer(canvas) {
     drawWaves(state, opts);
     drawShots(state, opts);
     drawBolts(state);
+    drawPillars(k);
     for (const f of state.fighters) drawMarker(state, f, opts);
+    drawSeals(state);
     for (const p of fx.particles) {
       ctx.globalAlpha = Math.max(0, p.life);
       ctx.fillStyle = p.color;
@@ -2012,6 +2067,8 @@ function createRenderer(canvas) {
       if (cutin) { cutinBase(cutin); waits.push(() => !!cutinBases[cutin] || !cutinImages[cutin] || cutinImages[cutin].complete); }
       const v = c.ult && c.ult.execute && execVideos[c.ult.execute.videoSrc];
       if (v) { wantVideo(v); waits.push(() => v.readyState >= 2 || !!v.error); }
+      const seal = c.ult && c.ult.seal;
+      if (seal) { const img = blastImage(seal.src); waits.push(() => img.complete); }
       const ex = c.ult && c.ult.execute && c.ult.execute.explosion;
       if (ex) { const img = blastImage(ex.src); waits.push(() => img.complete); }
     }
@@ -2026,6 +2083,7 @@ function createRenderer(canvas) {
     fx.flash = { a: 0, color: '#fff' }; fx.zoom = { amt: 0, x: 0, y: 0 };
     fx.lagHp = [TUNING.maxHp, TUNING.maxHp]; fx.comboSeen = [0, 0]; fx.comboPop = [0, 0];
     trails[0].length = 0; trails[1].length = 0;
+    pillars.length = 0;
   }
 
   // KO 슬로모션 동안 시뮬레이션 진행 속도 배율

@@ -253,6 +253,11 @@ function createRenderer(canvas) {
           return { anim: 'ultTransform', idx: transformCut(sprites[cs.set].ultTransform.meta.delays, f.sf) };
         }
         return { anim: 'idle', idx: loopIdx(f, 'idle', state.frame, 7) };
+      case 'restring': { // LEE 줄 갈기: 컷 길이 비율대로 (5번째 컷에 들어갈 때 줄이 돌아옴 = ult.restoreAt)
+        const cs = CHARACTERS[f.charId];
+        const s = sprites[cs.sprite.set] && sprites[cs.sprite.set].restring;
+        return s ? { anim: 'restring', idx: byDelays(s.meta.delays, f.sf, cs.ult.frames) } : { anim: 'idle', idx: 0 };
+      }
       case 'execute': { // GYU 처형 모션: 컷 길이 비율대로 motion 프레임 동안, 끝나면 마지막 컷 유지
         const E = CHARACTERS[f.charId].ult.execute, cs = CHARACTERS[f.charId].sprite;
         const s = sprites[cs.set] && sprites[cs.set].execute;
@@ -732,6 +737,13 @@ function createRenderer(canvas) {
     } else
     blit(img, s.meta, drawSel, sel.host || f, cs.height * bodyScale(sel.host || f), 1, cs.filter); // 던져질 때는 던지는 사람 기준
 
+    // LEE: 남은 줄이 적을수록 기타 빨간 도장이 회색으로 (<anim>Fade 시트를 겹침)
+    const max = maxStrings(f.charId), fade = max && set[sel.anim + 'Fade'];
+    if (fade && !tint && f.strings < max) {
+      const fimg = spriteImage(fade);
+      if (fimg) blit(fimg, fade.meta, drawSel, sel.host || f, cs.height * bodyScale(sel.host || f), 1 - f.strings / max);
+    }
+
     if (sel.overlay) drawLimbs(state, f, getHurtbox(f));
     return true;
   }
@@ -848,6 +860,15 @@ function createRenderer(canvas) {
           if (lastState) startCutin(lastState.fighters[e.who]);
           break;
         }
+        case 'snap': { // LEE 줄 끊김: 머리 위 그 칸에서 튄다
+          const f = lastState && lastState.fighters[e.who];
+          if (!f) break;
+          const x = f.x + (e.left - 2.5) * (PIP.w + PIP.gap);
+          const y = sy(f.y + CHARACTERS[f.charId].sprite.height * (isCrouching(f) ? 0.68 : 1)) - 53;
+          burst(x, y, '#ffe9a8', 7, 4, 3);
+          break;
+        }
+        case 'restring': burst(e.x, sy(e.y), '#ff5a3c', 18, 7, 4); burst(e.x, sy(e.y), '#ffe9a8', 12, 5, 3); break;
         case 'sealBurst': { // DONG 인장 폭발: 위에 그림이 나타나고 그 아래로 빛줄기
           if (lastState) {
             const S = CHARACTERS[lastState.fighters[e.who].charId].ult.seal;
@@ -1521,7 +1542,7 @@ function createRenderer(canvas) {
     const c = CHARACTERS[d.charId], hb = getHurtbox(d);
     const spriteH = (c.sprite ? c.sprite.height : TUNING.body.standHeight) * bodyScale(d);
     const top = isDownish(d) ? hb.y + hb.h : d.y + spriteH * (isCrouching(d) ? 0.68 : 1);
-    const left = Math.round(d.x - (n * SEAL.size + (n - 1) * SEAL.gap) / 2), y = Math.round(sy(top) - 90);
+    const left = Math.round(d.x - (n * SEAL.size + (n - 1) * SEAL.gap) / 2), y = Math.round(sy(top) - 90 - (d.strings != null && maxStrings(d.charId) ? 14 : 0));
     return [...Array(n).keys()].map((i) => ({ x: left + i * (SEAL.size + SEAL.gap), y }));
   }
   function drawSealBack(x, y, s) {
@@ -1586,6 +1607,22 @@ function createRenderer(canvas) {
     ctx.font = font(15, 'big');
     ctx.textAlign = 'center';
     pixelText(f.index === 0 ? '1P' : '2P', x, y - 8, color, 2);
+    drawStrings(f, x, Math.round(sy(top) - 58));
+  }
+
+  // LEE: 남은 기타 줄. 머리 위(1P/2P 글자 위)에 작은 칸 6개, 남은 만큼 밝게. 0줄이면 빨간 테두리
+  const PIP = { w: 6, h: 10, gap: 3 };
+  function drawStrings(f, x, y) {
+    const max = maxStrings(f.charId);
+    if (!max) return;
+    const left = Math.round(x - (max * PIP.w + (max - 1) * PIP.gap) / 2);
+    for (let i = 0; i < max; i++) {
+      const px = left + i * (PIP.w + PIP.gap);
+      ctx.fillStyle = f.strings ? '#000' : '#ff3b3b';
+      ctx.fillRect(px - 2, y - 2, PIP.w + 4, PIP.h + 4);
+      ctx.fillStyle = i < f.strings ? '#ffe9a8' : '#3a3f4e';
+      ctx.fillRect(px, y, PIP.w, PIP.h);
+    }
   }
 
   function rect(x, y, w, h) { ctx.fillRect(x, sy(y + h), w, h); }
@@ -1971,7 +2008,8 @@ function createRenderer(canvas) {
     drawCutin(state, k);
     drawJudgeImage(k);
     // 던져지는 쪽은 맨 위 (던지기 그림에서 상대를 지운 자리를 덮는다), 공격 중인 쪽은 그 아래
-    const layer = (f) => (f.st === 'thrown' ? 2 : f.st === 'attack' || f.st === 'airAttack' ? 1 : 0);
+    // 예외: LEE 가 던질 때는 던져지는 쪽이 아래 (휘두르는 기타가 상대 몸 위로 보이게, 인수인계 문서)
+    const layer = (f) => (f.st === 'thrown' ? (maxStrings(state.fighters[1 - f.index].charId) ? -1 : 2) : f.st === 'attack' || f.st === 'airAttack' ? 1 : 0);
     const order = [...state.fighters].sort((a, b) => layer(a) - layer(b));
     // 처형 폭발은 당한 쪽 위, 처형한 쪽 아래 (폭발이 커도 이긴 쪽은 보이게)
     const victim = state.execution && state.fighters[1 - state.execution.who];

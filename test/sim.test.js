@@ -41,7 +41,7 @@ function run(st, frames, script) {
 const tests = [];
 const test = (name, fn) => tests.push({ name, fn });
 test('숨긴 캐릭터(YO)는 선택 목록에 없고, 정의는 남아 있다', () => {
-  assert.deepStrictEqual([...G.rosterIds()], ['JIN', 'SOO', 'KWON', 'GYU', 'DONG']);
+  assert.deepStrictEqual([...G.rosterIds()], ['JIN', 'SOO', 'KWON', 'GYU', 'DONG', 'LEE']);
   assert.ok(G.CHARACTERS.YO);
 });
 const P1 = (st) => st.fighters[0], P2 = (st) => st.fighters[1];
@@ -1058,6 +1058,126 @@ test('DONG: 게이지 1.5배 (맞힘 15), 라운드가 바뀌면 인장 0', () =
   P1(st).seals = 2;
   G.resetRound(st);
   assert.strictEqual(P1(st).seals, 0);
+});
+
+// ---------- LEE: 기타 줄 ----------
+function leeSetup(dist = 90, p2 = 'JIN') {
+  const st = G.createState({ mode: 'practice', p1: 'LEE', p2 });
+  st.fighters[0].x = 600; st.fighters[1].x = 600 + dist;
+  return st;
+}
+const tap = (t) => [t === 0 ? 'j' : '', ''];
+const ready = (st) => { P1(st).strings = 0; P1(st).gauge = 100; };
+
+test('LEE: 공격력 43, 체력 950, 6줄로 시작하고 라운드가 바뀌면 다시 6줄', () => {
+  const st = leeSetup();
+  assert.strictEqual(G.CHARACTERS.LEE.stats.attack, 43);
+  assert.strictEqual(P1(st).maxHp, 950);
+  assert.strictEqual(P1(st).strings, 6);
+  P1(st).strings = 1;
+  G.resetRound(st);
+  assert.strictEqual(P1(st).strings, 6);
+});
+
+test('LEE: 3타 콤보 = 65 + 60 + 98, 한 타마다 1줄', () => {
+  const st = leeSetup();
+  run(st, 90, (t) => [t % 4 === 0 ? 'j' : '', '']);
+  assert.strictEqual(P2(st).hp, 1000 - 65 - 60 - 98);
+  assert.strictEqual(P1(st).strings, 3);
+});
+
+test('LEE: 0줄은 0.9배(39), 줄은 0 아래로 안 내려감', () => {
+  const st = leeSetup();
+  P1(st).strings = 0;
+  run(st, 30, tap);
+  assert.strictEqual(P2(st).hp, 961);
+  assert.strictEqual(P1(st).strings, 0);
+});
+
+test('LEE: 막혀도 1줄, 헛치면 그대로', () => {
+  const st = leeSetup();
+  run(st, 30, (t) => [t === 0 ? 'j' : '', 'k']);
+  assert.strictEqual(P2(st).hp, 1000);
+  assert.strictEqual(P1(st).strings, 5);
+  const far = leeSetup(400);
+  run(far, 30, tap);
+  assert.strictEqual(P1(far).strings, 6);
+});
+
+test('LEE: 잡기는 줄을 안 쓰고 항상 129', () => {
+  const st = leeSetup(60);
+  run(st, 60, (t) => [t === 0 ? 'jk' : '', '']);
+  assert.strictEqual(P2(st).hp, 871);
+  assert.strictEqual(P1(st).strings, 6);
+});
+
+test('LEE: 게이지 1.7배 (맞힘 17, 막힘 8.5)', () => {
+  const a = leeSetup();
+  run(a, 30, tap);
+  assert.strictEqual(P1(a).gauge, 17);
+  const b = leeSetup();
+  run(b, 30, (t) => [t === 0 ? 'j' : '', 'k']);
+  assert.strictEqual(P1(b).gauge, 8.5);
+});
+
+test('LEE: 리치는 110/110/115/105/125/145, 다른 캐릭터는 그대로', () => {
+  const f = { charId: 'LEE', ultTimer: 0 };
+  const reach = (c) => ['punch1', 'punch2', 'punch3', 'crouchPunch', 'kick', 'jumpKick'].map((m) => G.getMove(c, m).reach);
+  assert.deepStrictEqual(reach(f), [110, 110, 115, 105, 125, 145]);
+  assert.deepStrictEqual(reach({ charId: 'JIN', ultTimer: 0 }), [90, 90, 95, 75, 110, 140]);
+});
+
+test('LEE: 줄 갈기는 0줄 + 게이지 가득에서만', () => {
+  for (const [strings, gauge] of [[1, 100], [0, 99]]) {
+    const st = leeSetup(300);
+    P1(st).strings = strings; P1(st).gauge = gauge;
+    run(st, 5, (t) => [t === 0 ? 'i' : '', '']);
+    assert.notStrictEqual(P1(st).st, 'restring');
+  }
+});
+
+test('LEE: 27프레임째에 6줄 회복·게이지 0, 56프레임 뒤 자유, 무적 없음', () => {
+  const st = leeSetup(300);
+  ready(st);
+  run(st, 1, () => ['i', '']);
+  assert.strictEqual(P1(st).st, 'restring');
+  assert.strictEqual(P1(st).invuln, 0);
+  run(st, 26);
+  assert.strictEqual(P1(st).strings, 0);
+  assert.strictEqual(P1(st).gauge, 100);
+  const ev = run(st, 1);
+  assert.strictEqual(P1(st).strings, 6);
+  assert.strictEqual(P1(st).gauge, 0);
+  assert.ok(ev.some((e) => e.type === 'restring'));
+  run(st, 29);
+  assert.strictEqual(P1(st).st, 'idle');
+});
+
+test('LEE: 회복 전에 맞거나 잡히면 취소, 0줄·게이지는 남음', () => {
+  for (const [dist, input] of [[90, 'j'], [60, 'jk']]) {
+    const st = leeSetup(dist);
+    ready(st);
+    run(st, 80, (t) => [t === 0 ? 'i' : '', t === 2 ? input : '']);
+    assert.ok(P1(st).hp < 950, input);
+    assert.strictEqual(P1(st).strings, 0, input);
+    assert.strictEqual(P1(st).gauge, 100, input);
+  }
+});
+
+test('LEE: 서로 동시에 맞아도 각자 끊기기 전 줄 수로 계산', () => {
+  const st = leeSetup(90, 'LEE');
+  run(st, 30, () => ['j', 'j']);
+  assert.deepStrictEqual([P1(st).hp, P2(st).hp], [885, 885]);
+  assert.deepStrictEqual([P1(st).strings, P2(st).strings], [5, 5]);
+});
+
+test('LEE: 연습 모드 궁 고정은 해당 없음, 다른 캐릭터에는 줄이 없음', () => {
+  const st = leeSetup();
+  G.toggleUltLock(st, 0);
+  assert.strictEqual(st.ultLock[0], false);
+  assert.strictEqual(P2(st).strings, 0);
+  run(st, 30, tap);
+  assert.strictEqual(P1(st).strings, 5);
 });
 
 let failed = 0;

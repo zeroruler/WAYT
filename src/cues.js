@@ -42,6 +42,7 @@ function createCues(sound) {
           break;
         case 'ultEnd': if (f.charId === 'JIN') sound.play('jin_release'); break;
         case 'sealBurst': sound.play('crush'); break;
+        case 'restring': sound.play('meter_full'); break; // LEE 줄 갈기 완료
         case 'escape': sound.play('gyu_escape'); break;
         case 'shot': sound.play('gyu_shot'); break;
         case 'waveCall': sound.play('soo_slam'); break;

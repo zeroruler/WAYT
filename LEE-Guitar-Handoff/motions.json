@@ -1,0 +1,4538 @@
+{
+  "frameOrder": "left-to-right",
+  "frameNumbering": 1,
+  "layerOrder": [
+    "body",
+    "guitar",
+    "hands"
+  ],
+  "coordinates": "cel-local pixels, y increasing downward",
+  "guitarArt": "art/guitar-master.png",
+  "headArt": "art/head-reference.png",
+  "motions": {
+    "idle": {
+      "frameSize": [
+        160,
+        168
+      ],
+      "frameCount": 6,
+      "groundY": 164,
+      "frameDurationsMs": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ],
+      "frames": [
+        {
+          "headTopLeft": [
+            60,
+            5
+          ],
+          "grips": [
+            [
+              68,
+              81
+            ],
+            [
+              118,
+              64
+            ]
+          ],
+          "rightHandGrip": [
+            68,
+            81
+          ],
+          "angleDeg": -18.8,
+          "durationMs": 120
+        },
+        {
+          "headTopLeft": [
+            58,
+            6
+          ],
+          "grips": [
+            [
+              69,
+              87
+            ],
+            [
+              119,
+              65
+            ]
+          ],
+          "rightHandGrip": [
+            69,
+            87
+          ],
+          "angleDeg": -23.7,
+          "durationMs": 120
+        },
+        {
+          "headTopLeft": [
+            57,
+            10
+          ],
+          "grips": [
+            [
+              69,
+              90
+            ],
+            [
+              119,
+              69
+            ]
+          ],
+          "rightHandGrip": [
+            69,
+            90
+          ],
+          "angleDeg": -22.8,
+          "durationMs": 120
+        },
+        {
+          "headTopLeft": [
+            58,
+            9
+          ],
+          "grips": [
+            [
+              69,
+              89
+            ],
+            [
+              119,
+              68
+            ]
+          ],
+          "rightHandGrip": [
+            69,
+            89
+          ],
+          "angleDeg": -22.8,
+          "durationMs": 120
+        },
+        {
+          "headTopLeft": [
+            58,
+            7
+          ],
+          "grips": [
+            [
+              68,
+              87
+            ],
+            [
+              119,
+              68
+            ]
+          ],
+          "rightHandGrip": [
+            68,
+            87
+          ],
+          "angleDeg": -20.4,
+          "durationMs": 120
+        },
+        {
+          "headTopLeft": [
+            57,
+            5
+          ],
+          "grips": [
+            [
+              69,
+              86
+            ],
+            [
+              119,
+              66
+            ]
+          ],
+          "rightHandGrip": [
+            69,
+            86
+          ],
+          "angleDeg": -21.8,
+          "durationMs": 120
+        }
+      ],
+      "sheets": {
+        "body": "motions/idle/body.png",
+        "guitar": "motions/idle/guitar.png",
+        "hands": "motions/idle/hands.png"
+      },
+      "loop": true,
+      "contactFrames": [],
+      "renderOrigin": [
+        80,
+        164
+      ],
+      "layerOrder": [
+        "body",
+        "guitar",
+        "hands"
+      ],
+      "tintMask": "motions/idle/guitar-tint-mask.png"
+    },
+    "walk-forward": {
+      "frameSize": [
+        160,
+        168
+      ],
+      "frameCount": 4,
+      "groundY": 164,
+      "frameDurationsMs": [
+        120,
+        120,
+        120,
+        120
+      ],
+      "frames": [
+        {
+          "headTopLeft": [
+            59,
+            6
+          ],
+          "grips": [
+            [
+              72,
+              82
+            ],
+            [
+              117,
+              63
+            ]
+          ],
+          "rightHandGrip": [
+            72,
+            82
+          ],
+          "angleDeg": -22.9,
+          "durationMs": 120
+        },
+        {
+          "headTopLeft": [
+            63,
+            3
+          ],
+          "grips": [
+            [
+              75,
+              80
+            ],
+            [
+              117,
+              62
+            ]
+          ],
+          "rightHandGrip": [
+            75,
+            80
+          ],
+          "angleDeg": -23.2,
+          "durationMs": 120
+        },
+        {
+          "headTopLeft": [
+            60,
+            3
+          ],
+          "grips": [
+            [
+              72,
+              84
+            ],
+            [
+              116,
+              63
+            ]
+          ],
+          "rightHandGrip": [
+            72,
+            84
+          ],
+          "angleDeg": -25.5,
+          "durationMs": 120
+        },
+        {
+          "headTopLeft": [
+            64,
+            2
+          ],
+          "grips": [
+            [
+              73,
+              83
+            ],
+            [
+              118,
+              62
+            ]
+          ],
+          "rightHandGrip": [
+            73,
+            83
+          ],
+          "angleDeg": -25.0,
+          "durationMs": 120
+        }
+      ],
+      "sheets": {
+        "body": "motions/walk-forward/body.png",
+        "guitar": "motions/walk-forward/guitar.png",
+        "hands": "motions/walk-forward/hands.png"
+      },
+      "loop": true,
+      "contactFrames": [],
+      "renderOrigin": [
+        80,
+        164
+      ],
+      "layerOrder": [
+        "body",
+        "guitar",
+        "hands"
+      ],
+      "tintMask": "motions/walk-forward/guitar-tint-mask.png"
+    },
+    "walk-backward": {
+      "frameSize": [
+        160,
+        168
+      ],
+      "frameCount": 4,
+      "groundY": 164,
+      "frameDurationsMs": [
+        120,
+        120,
+        120,
+        120
+      ],
+      "frames": [
+        {
+          "headTopLeft": [
+            62,
+            6
+          ],
+          "grips": [
+            [
+              71,
+              84
+            ],
+            [
+              119,
+              65
+            ]
+          ],
+          "rightHandGrip": [
+            71,
+            84
+          ],
+          "angleDeg": -21.6,
+          "durationMs": 120
+        },
+        {
+          "headTopLeft": [
+            62,
+            5
+          ],
+          "grips": [
+            [
+              71,
+              84
+            ],
+            [
+              119,
+              64
+            ]
+          ],
+          "rightHandGrip": [
+            71,
+            84
+          ],
+          "angleDeg": -22.6,
+          "durationMs": 120
+        },
+        {
+          "headTopLeft": [
+            61,
+            6
+          ],
+          "grips": [
+            [
+              72,
+              84
+            ],
+            [
+              119,
+              65
+            ]
+          ],
+          "rightHandGrip": [
+            72,
+            84
+          ],
+          "angleDeg": -22.0,
+          "durationMs": 120
+        },
+        {
+          "headTopLeft": [
+            62,
+            6
+          ],
+          "grips": [
+            [
+              71,
+              82
+            ],
+            [
+              115,
+              63
+            ]
+          ],
+          "rightHandGrip": [
+            71,
+            82
+          ],
+          "angleDeg": -23.4,
+          "durationMs": 120
+        }
+      ],
+      "sheets": {
+        "body": "motions/walk-backward/body.png",
+        "guitar": "motions/walk-backward/guitar.png",
+        "hands": "motions/walk-backward/hands.png"
+      },
+      "loop": true,
+      "contactFrames": [],
+      "renderOrigin": [
+        80,
+        164
+      ],
+      "layerOrder": [
+        "body",
+        "guitar",
+        "hands"
+      ],
+      "tintMask": "motions/walk-backward/guitar-tint-mask.png"
+    },
+    "jump": {
+      "frameSize": [
+        160,
+        256
+      ],
+      "frameCount": 11,
+      "groundY": 252,
+      "frameDurationsMs": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ],
+      "frames": [
+        {
+          "headTopLeft": [
+            60,
+            93
+          ],
+          "grips": [
+            [
+              68,
+              169
+            ],
+            [
+              118,
+              152
+            ]
+          ],
+          "rightHandGrip": [
+            68,
+            169
+          ],
+          "angleDeg": -18.8,
+          "durationMs": 80
+        },
+        {
+          "headTopLeft": [
+            74,
+            127
+          ],
+          "grips": [
+            [
+              74,
+              195
+            ],
+            [
+              120,
+              184
+            ]
+          ],
+          "rightHandGrip": [
+            74,
+            195
+          ],
+          "angleDeg": -13.4,
+          "durationMs": 80
+        },
+        {
+          "headTopLeft": [
+            63,
+            76
+          ],
+          "grips": [
+            [
+              73,
+              151
+            ],
+            [
+              117,
+              134
+            ]
+          ],
+          "rightHandGrip": [
+            73,
+            151
+          ],
+          "angleDeg": -21.1,
+          "durationMs": 80
+        },
+        {
+          "headTopLeft": [
+            59,
+            40
+          ],
+          "grips": [
+            [
+              73,
+              114
+            ],
+            [
+              116,
+              98
+            ]
+          ],
+          "rightHandGrip": [
+            73,
+            114
+          ],
+          "angleDeg": -20.4,
+          "durationMs": 80
+        },
+        {
+          "headTopLeft": [
+            68,
+            38
+          ],
+          "grips": [
+            [
+              76,
+              111
+            ],
+            [
+              121,
+              95
+            ]
+          ],
+          "rightHandGrip": [
+            76,
+            111
+          ],
+          "angleDeg": -19.6,
+          "durationMs": 80
+        },
+        {
+          "headTopLeft": [
+            68,
+            18
+          ],
+          "grips": [
+            [
+              76,
+              91
+            ],
+            [
+              121,
+              75
+            ]
+          ],
+          "rightHandGrip": [
+            76,
+            91
+          ],
+          "angleDeg": -19.6,
+          "durationMs": 80
+        },
+        {
+          "headTopLeft": [
+            68,
+            26
+          ],
+          "grips": [
+            [
+              76,
+              99
+            ],
+            [
+              121,
+              83
+            ]
+          ],
+          "rightHandGrip": [
+            76,
+            99
+          ],
+          "angleDeg": -19.6,
+          "durationMs": 80
+        },
+        {
+          "headTopLeft": [
+            63,
+            36
+          ],
+          "grips": [
+            [
+              74,
+              109
+            ],
+            [
+              118,
+              94
+            ]
+          ],
+          "rightHandGrip": [
+            74,
+            109
+          ],
+          "angleDeg": -18.8,
+          "durationMs": 80
+        },
+        {
+          "headTopLeft": [
+            63,
+            74
+          ],
+          "grips": [
+            [
+              74,
+              147
+            ],
+            [
+              118,
+              132
+            ]
+          ],
+          "rightHandGrip": [
+            74,
+            147
+          ],
+          "angleDeg": -18.8,
+          "durationMs": 80
+        },
+        {
+          "headTopLeft": [
+            67,
+            114
+          ],
+          "grips": [
+            [
+              74,
+              195
+            ],
+            [
+              116,
+              182
+            ]
+          ],
+          "rightHandGrip": [
+            74,
+            195
+          ],
+          "angleDeg": -17.2,
+          "durationMs": 80
+        },
+        {
+          "headTopLeft": [
+            60,
+            93
+          ],
+          "grips": [
+            [
+              68,
+              169
+            ],
+            [
+              118,
+              152
+            ]
+          ],
+          "rightHandGrip": [
+            68,
+            169
+          ],
+          "angleDeg": -18.8,
+          "durationMs": 80
+        }
+      ],
+      "sheets": {
+        "body": "motions/jump/body.png",
+        "guitar": "motions/jump/guitar.png",
+        "hands": "motions/jump/hands.png"
+      },
+      "loop": false,
+      "contactFrames": [],
+      "bakedFootLiftPx": [
+        0,
+        0,
+        12,
+        50,
+        88,
+        108,
+        100,
+        60,
+        22,
+        0,
+        0
+      ],
+      "landingFrame": 10,
+      "renderOrigin": [
+        80,
+        252
+      ],
+      "layerOrder": [
+        "body",
+        "guitar",
+        "hands"
+      ],
+      "tintMask": "motions/jump/guitar-tint-mask.png"
+    },
+    "dash-forward": {
+      "frameSize": [
+        208,
+        192
+      ],
+      "frameCount": 6,
+      "groundY": 188,
+      "contactFrames": [],
+      "frameDurationsMs": [
+        40,
+        50,
+        40,
+        60,
+        60,
+        60
+      ],
+      "frames": [
+        {
+          "headTopLeft": [
+            84,
+            29
+          ],
+          "grips": [
+            [
+              92,
+              105
+            ],
+            [
+              142,
+              88
+            ]
+          ],
+          "rightHandGrip": [
+            92,
+            105
+          ],
+          "angleDeg": -18.8,
+          "durationMs": 40
+        },
+        {
+          "headTopLeft": [
+            93,
+            60
+          ],
+          "grips": [
+            [
+              94,
+              132
+            ],
+            [
+              143,
+              113
+            ]
+          ],
+          "rightHandGrip": [
+            94,
+            132
+          ],
+          "angleDeg": -21.2,
+          "durationMs": 50
+        },
+        {
+          "headTopLeft": [
+            116,
+            50
+          ],
+          "grips": [
+            [
+              106,
+              120
+            ],
+            [
+              159,
+              104
+            ]
+          ],
+          "rightHandGrip": [
+            106,
+            120
+          ],
+          "angleDeg": -16.8,
+          "durationMs": 40
+        },
+        {
+          "headTopLeft": [
+            150,
+            59
+          ],
+          "grips": [
+            [
+              135,
+              123
+            ],
+            [
+              188,
+              110
+            ]
+          ],
+          "rightHandGrip": [
+            135,
+            123
+          ],
+          "angleDeg": -13.8,
+          "durationMs": 60
+        },
+        {
+          "headTopLeft": [
+            101,
+            39
+          ],
+          "grips": [
+            [
+              102,
+              116
+            ],
+            [
+              153,
+              94
+            ]
+          ],
+          "rightHandGrip": [
+            102,
+            116
+          ],
+          "angleDeg": -23.3,
+          "durationMs": 60
+        },
+        {
+          "headTopLeft": [
+            84,
+            29
+          ],
+          "grips": [
+            [
+              92,
+              105
+            ],
+            [
+              142,
+              88
+            ]
+          ],
+          "rightHandGrip": [
+            92,
+            105
+          ],
+          "angleDeg": -18.8,
+          "durationMs": 60
+        }
+      ],
+      "sheets": {
+        "body": "motions/dash-forward/body.png",
+        "guitar": "motions/dash-forward/guitar.png",
+        "hands": "motions/dash-forward/hands.png"
+      },
+      "previewOffsetX": [
+        0,
+        0,
+        20,
+        63,
+        83,
+        88
+      ],
+      "renderOrigin": [
+        104,
+        188
+      ],
+      "layerOrder": [
+        "body",
+        "guitar",
+        "hands"
+      ],
+      "loop": false,
+      "tintMask": "motions/dash-forward/guitar-tint-mask.png"
+    },
+    "dash-backward": {
+      "frameSize": [
+        208,
+        192
+      ],
+      "frameCount": 6,
+      "groundY": 188,
+      "contactFrames": [],
+      "frameDurationsMs": [
+        40,
+        50,
+        40,
+        60,
+        60,
+        60
+      ],
+      "frames": [
+        {
+          "headTopLeft": [
+            84,
+            29
+          ],
+          "grips": [
+            [
+              92,
+              105
+            ],
+            [
+              142,
+              88
+            ]
+          ],
+          "rightHandGrip": [
+            92,
+            105
+          ],
+          "angleDeg": -18.8,
+          "durationMs": 40
+        },
+        {
+          "headTopLeft": [
+            71,
+            34
+          ],
+          "grips": [
+            [
+              107,
+              111
+            ],
+            [
+              140,
+              81
+            ]
+          ],
+          "rightHandGrip": [
+            107,
+            111
+          ],
+          "angleDeg": -42.3,
+          "durationMs": 50
+        },
+        {
+          "headTopLeft": [
+            68,
+            41
+          ],
+          "grips": [
+            [
+              97,
+              115
+            ],
+            [
+              139,
+              87
+            ]
+          ],
+          "rightHandGrip": [
+            97,
+            115
+          ],
+          "angleDeg": -33.7,
+          "durationMs": 40
+        },
+        {
+          "headTopLeft": [
+            84,
+            12
+          ],
+          "grips": [
+            [
+              99,
+              83
+            ],
+            [
+              144,
+              57
+            ]
+          ],
+          "rightHandGrip": [
+            99,
+            83
+          ],
+          "angleDeg": -30.0,
+          "durationMs": 60
+        },
+        {
+          "headTopLeft": [
+            92,
+            42
+          ],
+          "grips": [
+            [
+              100,
+              119
+            ],
+            [
+              145,
+              98
+            ]
+          ],
+          "rightHandGrip": [
+            100,
+            119
+          ],
+          "angleDeg": -25.0,
+          "durationMs": 60
+        },
+        {
+          "headTopLeft": [
+            84,
+            29
+          ],
+          "grips": [
+            [
+              92,
+              105
+            ],
+            [
+              142,
+              88
+            ]
+          ],
+          "rightHandGrip": [
+            92,
+            105
+          ],
+          "angleDeg": -18.8,
+          "durationMs": 60
+        }
+      ],
+      "sheets": {
+        "body": "motions/dash-backward/body.png",
+        "guitar": "motions/dash-backward/guitar.png",
+        "hands": "motions/dash-backward/hands.png"
+      },
+      "previewOffsetX": [
+        0,
+        0,
+        -20,
+        -63,
+        -83,
+        -88
+      ],
+      "renderOrigin": [
+        104,
+        188
+      ],
+      "layerOrder": [
+        "body",
+        "guitar",
+        "hands"
+      ],
+      "loop": false,
+      "tintMask": "motions/dash-backward/guitar-tint-mask.png"
+    },
+    "crouch": {
+      "frameSize": [
+        160,
+        168
+      ],
+      "frameCount": 4,
+      "groundY": 164,
+      "contactFrames": [],
+      "frameDurationsMs": [
+        90,
+        70,
+        70,
+        90
+      ],
+      "frames": [
+        {
+          "headTopLeft": [
+            60,
+            5
+          ],
+          "grips": [
+            [
+              68,
+              81
+            ],
+            [
+              118,
+              64
+            ]
+          ],
+          "rightHandGrip": [
+            68,
+            81
+          ],
+          "angleDeg": -18.8,
+          "durationMs": 90
+        },
+        {
+          "headTopLeft": [
+            62,
+            13
+          ],
+          "grips": [
+            [
+              72,
+              90
+            ],
+            [
+              119,
+              67
+            ]
+          ],
+          "rightHandGrip": [
+            72,
+            90
+          ],
+          "angleDeg": -26.1,
+          "durationMs": 70
+        },
+        {
+          "headTopLeft": [
+            66,
+            33
+          ],
+          "grips": [
+            [
+              72,
+              108
+            ],
+            [
+              120,
+              84
+            ]
+          ],
+          "rightHandGrip": [
+            72,
+            108
+          ],
+          "angleDeg": -26.6,
+          "durationMs": 70
+        },
+        {
+          "headTopLeft": [
+            69,
+            57
+          ],
+          "grips": [
+            [
+              74,
+              127
+            ],
+            [
+              118,
+              105
+            ]
+          ],
+          "rightHandGrip": [
+            74,
+            127
+          ],
+          "angleDeg": -26.6,
+          "durationMs": 90
+        }
+      ],
+      "sheets": {
+        "body": "motions/crouch/body.png",
+        "guitar": "motions/crouch/guitar.png",
+        "hands": "motions/crouch/hands.png"
+      },
+      "renderOrigin": [
+        80,
+        164
+      ],
+      "layerOrder": [
+        "body",
+        "guitar",
+        "hands"
+      ],
+      "loop": false,
+      "tintMask": "motions/crouch/guitar-tint-mask.png"
+    },
+    "stand-up": {
+      "frameSize": [
+        160,
+        168
+      ],
+      "frameCount": 4,
+      "groundY": 164,
+      "contactFrames": [],
+      "frameDurationsMs": [
+        90,
+        70,
+        70,
+        90
+      ],
+      "frames": [
+        {
+          "headTopLeft": [
+            69,
+            57
+          ],
+          "grips": [
+            [
+              74,
+              127
+            ],
+            [
+              118,
+              105
+            ]
+          ],
+          "rightHandGrip": [
+            74,
+            127
+          ],
+          "angleDeg": -26.6,
+          "durationMs": 90
+        },
+        {
+          "headTopLeft": [
+            66,
+            33
+          ],
+          "grips": [
+            [
+              72,
+              108
+            ],
+            [
+              120,
+              84
+            ]
+          ],
+          "rightHandGrip": [
+            72,
+            108
+          ],
+          "angleDeg": -26.6,
+          "durationMs": 70
+        },
+        {
+          "headTopLeft": [
+            62,
+            13
+          ],
+          "grips": [
+            [
+              72,
+              90
+            ],
+            [
+              119,
+              67
+            ]
+          ],
+          "rightHandGrip": [
+            72,
+            90
+          ],
+          "angleDeg": -26.1,
+          "durationMs": 70
+        },
+        {
+          "headTopLeft": [
+            60,
+            5
+          ],
+          "grips": [
+            [
+              68,
+              81
+            ],
+            [
+              118,
+              64
+            ]
+          ],
+          "rightHandGrip": [
+            68,
+            81
+          ],
+          "angleDeg": -18.8,
+          "durationMs": 90
+        }
+      ],
+      "sheets": {
+        "body": "motions/stand-up/body.png",
+        "guitar": "motions/stand-up/guitar.png",
+        "hands": "motions/stand-up/hands.png"
+      },
+      "renderOrigin": [
+        80,
+        164
+      ],
+      "layerOrder": [
+        "body",
+        "guitar",
+        "hands"
+      ],
+      "loop": false,
+      "tintMask": "motions/stand-up/guitar-tint-mask.png"
+    },
+    "crouch-walk-forward": {
+      "frameSize": [
+        160,
+        168
+      ],
+      "frameCount": 4,
+      "groundY": 164,
+      "contactFrames": [],
+      "frameDurationsMs": [
+        130,
+        130,
+        130,
+        130
+      ],
+      "frames": [
+        {
+          "headTopLeft": [
+            72,
+            57
+          ],
+          "grips": [
+            [
+              70,
+              117
+            ],
+            [
+              118,
+              101
+            ]
+          ],
+          "rightHandGrip": [
+            70,
+            117
+          ],
+          "angleDeg": -18.4,
+          "durationMs": 130
+        },
+        {
+          "headTopLeft": [
+            76,
+            57
+          ],
+          "grips": [
+            [
+              74,
+              118
+            ],
+            [
+              122,
+              101
+            ]
+          ],
+          "rightHandGrip": [
+            74,
+            118
+          ],
+          "angleDeg": -19.5,
+          "durationMs": 130
+        },
+        {
+          "headTopLeft": [
+            72,
+            57
+          ],
+          "grips": [
+            [
+              72,
+              116
+            ],
+            [
+              119,
+              101
+            ]
+          ],
+          "rightHandGrip": [
+            72,
+            116
+          ],
+          "angleDeg": -17.7,
+          "durationMs": 130
+        },
+        {
+          "headTopLeft": [
+            73,
+            57
+          ],
+          "grips": [
+            [
+              72,
+              117
+            ],
+            [
+              120,
+              101
+            ]
+          ],
+          "rightHandGrip": [
+            72,
+            117
+          ],
+          "angleDeg": -18.4,
+          "durationMs": 130
+        }
+      ],
+      "sheets": {
+        "body": "motions/crouch-walk-forward/body.png",
+        "guitar": "motions/crouch-walk-forward/guitar.png",
+        "hands": "motions/crouch-walk-forward/hands.png"
+      },
+      "renderOrigin": [
+        80,
+        164
+      ],
+      "layerOrder": [
+        "body",
+        "guitar",
+        "hands"
+      ],
+      "loop": true,
+      "tintMask": "motions/crouch-walk-forward/guitar-tint-mask.png"
+    },
+    "crouch-walk-backward": {
+      "frameSize": [
+        160,
+        168
+      ],
+      "frameCount": 4,
+      "groundY": 164,
+      "contactFrames": [],
+      "frameDurationsMs": [
+        130,
+        130,
+        130,
+        130
+      ],
+      "frames": [
+        {
+          "headTopLeft": [
+            74,
+            56
+          ],
+          "grips": [
+            [
+              81,
+              123
+            ],
+            [
+              120,
+              105
+            ]
+          ],
+          "rightHandGrip": [
+            81,
+            123
+          ],
+          "angleDeg": -24.8,
+          "durationMs": 130
+        },
+        {
+          "headTopLeft": [
+            64,
+            56
+          ],
+          "grips": [
+            [
+              72,
+              123
+            ],
+            [
+              112,
+              105
+            ]
+          ],
+          "rightHandGrip": [
+            72,
+            123
+          ],
+          "angleDeg": -24.2,
+          "durationMs": 130
+        },
+        {
+          "headTopLeft": [
+            73,
+            56
+          ],
+          "grips": [
+            [
+              80,
+              124
+            ],
+            [
+              120,
+              105
+            ]
+          ],
+          "rightHandGrip": [
+            80,
+            124
+          ],
+          "angleDeg": -25.4,
+          "durationMs": 130
+        },
+        {
+          "headTopLeft": [
+            65,
+            56
+          ],
+          "grips": [
+            [
+              71,
+              123
+            ],
+            [
+              112,
+              105
+            ]
+          ],
+          "rightHandGrip": [
+            71,
+            123
+          ],
+          "angleDeg": -23.7,
+          "durationMs": 130
+        }
+      ],
+      "sheets": {
+        "body": "motions/crouch-walk-backward/body.png",
+        "guitar": "motions/crouch-walk-backward/guitar.png",
+        "hands": "motions/crouch-walk-backward/hands.png"
+      },
+      "renderOrigin": [
+        80,
+        164
+      ],
+      "layerOrder": [
+        "body",
+        "guitar",
+        "hands"
+      ],
+      "loop": true,
+      "tintMask": "motions/crouch-walk-backward/guitar-tint-mask.png"
+    },
+    "guard-up": {
+      "frameSize": [
+        160,
+        168
+      ],
+      "frameCount": 4,
+      "groundY": 164,
+      "contactFrames": [],
+      "frameDurationsMs": [
+        70,
+        70,
+        70,
+        100
+      ],
+      "frames": [
+        {
+          "headTopLeft": [
+            60,
+            5
+          ],
+          "grips": [
+            [
+              68,
+              81
+            ],
+            [
+              118,
+              64
+            ]
+          ],
+          "rightHandGrip": [
+            68,
+            81
+          ],
+          "angleDeg": -18.8,
+          "durationMs": 70
+        },
+        {
+          "headTopLeft": [
+            60,
+            3
+          ],
+          "grips": [
+            [
+              72,
+              74
+            ],
+            [
+              111,
+              65
+            ]
+          ],
+          "rightHandGrip": [
+            72,
+            74
+          ],
+          "angleDeg": -13.0,
+          "durationMs": 70
+        },
+        {
+          "headTopLeft": [
+            58,
+            5
+          ],
+          "grips": [
+            [
+              81,
+              58
+            ],
+            [
+              102,
+              46
+            ]
+          ],
+          "rightHandGrip": [
+            81,
+            58
+          ],
+          "angleDeg": -29.7,
+          "durationMs": 70
+        },
+        {
+          "headTopLeft": [
+            59,
+            8
+          ],
+          "grips": [
+            [
+              78,
+              60
+            ],
+            [
+              101,
+              37
+            ]
+          ],
+          "rightHandGrip": [
+            78,
+            60
+          ],
+          "angleDeg": -45.0,
+          "durationMs": 100
+        }
+      ],
+      "sheets": {
+        "body": "motions/guard-up/body.png",
+        "guitar": "motions/guard-up/guitar.png",
+        "hands": "motions/guard-up/hands.png"
+      },
+      "renderOrigin": [
+        80,
+        164
+      ],
+      "layerOrder": [
+        "body",
+        "guitar",
+        "hands"
+      ],
+      "loop": false,
+      "tintMask": "motions/guard-up/guitar-tint-mask.png"
+    },
+    "guard-down": {
+      "frameSize": [
+        160,
+        168
+      ],
+      "frameCount": 4,
+      "groundY": 164,
+      "contactFrames": [],
+      "frameDurationsMs": [
+        100,
+        70,
+        70,
+        70
+      ],
+      "frames": [
+        {
+          "headTopLeft": [
+            59,
+            8
+          ],
+          "grips": [
+            [
+              78,
+              60
+            ],
+            [
+              101,
+              37
+            ]
+          ],
+          "rightHandGrip": [
+            78,
+            60
+          ],
+          "angleDeg": -45.0,
+          "durationMs": 100
+        },
+        {
+          "headTopLeft": [
+            58,
+            5
+          ],
+          "grips": [
+            [
+              81,
+              58
+            ],
+            [
+              102,
+              46
+            ]
+          ],
+          "rightHandGrip": [
+            81,
+            58
+          ],
+          "angleDeg": -29.7,
+          "durationMs": 70
+        },
+        {
+          "headTopLeft": [
+            60,
+            3
+          ],
+          "grips": [
+            [
+              72,
+              74
+            ],
+            [
+              111,
+              65
+            ]
+          ],
+          "rightHandGrip": [
+            72,
+            74
+          ],
+          "angleDeg": -13.0,
+          "durationMs": 70
+        },
+        {
+          "headTopLeft": [
+            60,
+            5
+          ],
+          "grips": [
+            [
+              68,
+              81
+            ],
+            [
+              118,
+              64
+            ]
+          ],
+          "rightHandGrip": [
+            68,
+            81
+          ],
+          "angleDeg": -18.8,
+          "durationMs": 70
+        }
+      ],
+      "sheets": {
+        "body": "motions/guard-down/body.png",
+        "guitar": "motions/guard-down/guitar.png",
+        "hands": "motions/guard-down/hands.png"
+      },
+      "renderOrigin": [
+        80,
+        164
+      ],
+      "layerOrder": [
+        "body",
+        "guitar",
+        "hands"
+      ],
+      "loop": false,
+      "tintMask": "motions/guard-down/guitar-tint-mask.png"
+    },
+    "guitar-combo": {
+      "frameSize": [
+        256,
+        224
+      ],
+      "frameCount": 14,
+      "groundY": 220,
+      "contactFrames": [
+        4,
+        8,
+        12
+      ],
+      "frameDurationsMs": [
+        60,
+        150,
+        40,
+        70,
+        110,
+        120,
+        40,
+        70,
+        100,
+        160,
+        40,
+        90,
+        150,
+        80
+      ],
+      "frames": [
+        {
+          "headTopLeft": [
+            108,
+            61
+          ],
+          "grips": [
+            [
+              116,
+              137
+            ],
+            [
+              166,
+              120
+            ]
+          ],
+          "rightHandGrip": [
+            116,
+            137
+          ],
+          "angleDeg": -18.8,
+          "durationMs": 60
+        },
+        {
+          "headTopLeft": [
+            111,
+            64
+          ],
+          "grips": [
+            [
+              88,
+              137
+            ],
+            [
+              80,
+              124
+            ]
+          ],
+          "rightHandGrip": [
+            88,
+            137
+          ],
+          "angleDeg": 58.4,
+          "durationMs": 150
+        },
+        {
+          "headTopLeft": [
+            116,
+            65
+          ],
+          "grips": [
+            [
+              98,
+              149
+            ],
+            [
+              118,
+              153
+            ]
+          ],
+          "rightHandGrip": [
+            98,
+            149
+          ],
+          "angleDeg": -168.7,
+          "durationMs": 40
+        },
+        {
+          "headTopLeft": [
+            106,
+            67
+          ],
+          "grips": [
+            [
+              162,
+              129
+            ],
+            [
+              185,
+              124
+            ]
+          ],
+          "rightHandGrip": [
+            162,
+            129
+          ],
+          "angleDeg": 167.7,
+          "durationMs": 70
+        },
+        {
+          "headTopLeft": [
+            102,
+            75
+          ],
+          "grips": [
+            [
+              141,
+              163
+            ],
+            [
+              158,
+              167
+            ]
+          ],
+          "rightHandGrip": [
+            141,
+            163
+          ],
+          "angleDeg": -166.8,
+          "durationMs": 110
+        },
+        {
+          "headTopLeft": [
+            107,
+            82
+          ],
+          "grips": [
+            [
+              96,
+              176
+            ],
+            [
+              80,
+              170
+            ]
+          ],
+          "rightHandGrip": [
+            96,
+            176
+          ],
+          "angleDeg": 20.6,
+          "durationMs": 120
+        },
+        {
+          "headTopLeft": [
+            99,
+            64
+          ],
+          "grips": [
+            [
+              107,
+              146
+            ],
+            [
+              126,
+              138
+            ]
+          ],
+          "rightHandGrip": [
+            107,
+            146
+          ],
+          "angleDeg": 157.2,
+          "durationMs": 40
+        },
+        {
+          "headTopLeft": [
+            92,
+            55
+          ],
+          "grips": [
+            [
+              156,
+              91
+            ],
+            [
+              166,
+              69
+            ]
+          ],
+          "rightHandGrip": [
+            156,
+            91
+          ],
+          "angleDeg": 114.4,
+          "durationMs": 70
+        },
+        {
+          "headTopLeft": [
+            71,
+            57
+          ],
+          "grips": [
+            [
+              137,
+              82
+            ],
+            [
+              140,
+              66
+            ]
+          ],
+          "rightHandGrip": [
+            137,
+            82
+          ],
+          "angleDeg": 100.6,
+          "durationMs": 100
+        },
+        {
+          "headTopLeft": [
+            84,
+            65
+          ],
+          "grips": [
+            [
+              118,
+              66
+            ],
+            [
+              98,
+              59
+            ]
+          ],
+          "rightHandGrip": [
+            98,
+            59
+          ],
+          "angleDeg": 19.3,
+          "durationMs": 160
+        },
+        {
+          "headTopLeft": [
+            104,
+            66
+          ],
+          "grips": [
+            [
+              145,
+              63
+            ],
+            [
+              161,
+              78
+            ]
+          ],
+          "rightHandGrip": [
+            145,
+            63
+          ],
+          "angleDeg": -136.8,
+          "durationMs": 40
+        },
+        {
+          "headTopLeft": [
+            122,
+            78
+          ],
+          "grips": [
+            [
+              160,
+              160
+            ],
+            [
+              183,
+              166
+            ]
+          ],
+          "rightHandGrip": [
+            160,
+            160
+          ],
+          "angleDeg": -165.4,
+          "durationMs": 90
+        },
+        {
+          "headTopLeft": [
+            122,
+            88
+          ],
+          "grips": [
+            [
+              142,
+              182
+            ],
+            [
+              161,
+              189
+            ]
+          ],
+          "rightHandGrip": [
+            142,
+            182
+          ],
+          "angleDeg": -159.8,
+          "durationMs": 150
+        },
+        {
+          "headTopLeft": [
+            108,
+            61
+          ],
+          "grips": [
+            [
+              116,
+              137
+            ],
+            [
+              166,
+              120
+            ]
+          ],
+          "rightHandGrip": [
+            116,
+            137
+          ],
+          "angleDeg": -18.8,
+          "durationMs": 80
+        }
+      ],
+      "sheets": {
+        "body": "motions/guitar-combo/body.png",
+        "guitar": "motions/guitar-combo/guitar.png",
+        "hands": "motions/guitar-combo/hands.png"
+      },
+      "renderOrigin": [
+        128,
+        220
+      ],
+      "layerOrder": [
+        "body",
+        "guitar",
+        "hands"
+      ],
+      "loop": false,
+      "tintMask": "motions/guitar-combo/guitar-tint-mask.png"
+    },
+    "guitar-ground": {
+      "frameSize": [
+        256,
+        192
+      ],
+      "frameCount": 6,
+      "groundY": 188,
+      "contactFrames": [
+        4
+      ],
+      "frameDurationsMs": [
+        60,
+        170,
+        40,
+        90,
+        150,
+        90
+      ],
+      "frames": [
+        {
+          "headTopLeft": [
+            108,
+            29
+          ],
+          "grips": [
+            [
+              116,
+              105
+            ],
+            [
+              166,
+              88
+            ]
+          ],
+          "rightHandGrip": [
+            116,
+            105
+          ],
+          "angleDeg": -18.8,
+          "durationMs": 60
+        },
+        {
+          "headTopLeft": [
+            116,
+            47
+          ],
+          "grips": [
+            [
+              83,
+              128
+            ],
+            [
+              74,
+              122
+            ]
+          ],
+          "rightHandGrip": [
+            83,
+            128
+          ],
+          "angleDeg": 33.7,
+          "durationMs": 170
+        },
+        {
+          "headTopLeft": [
+            104,
+            39
+          ],
+          "grips": [
+            [
+              72,
+              107
+            ],
+            [
+              87,
+              114
+            ]
+          ],
+          "rightHandGrip": [
+            72,
+            107
+          ],
+          "angleDeg": -155.0,
+          "durationMs": 40
+        },
+        {
+          "headTopLeft": [
+            124,
+            53
+          ],
+          "grips": [
+            [
+              168,
+              133
+            ],
+            [
+              190,
+              135
+            ]
+          ],
+          "rightHandGrip": [
+            168,
+            133
+          ],
+          "angleDeg": -174.8,
+          "durationMs": 90
+        },
+        {
+          "headTopLeft": [
+            136,
+            63
+          ],
+          "grips": [
+            [
+              177,
+              158
+            ],
+            [
+              197,
+              162
+            ]
+          ],
+          "rightHandGrip": [
+            177,
+            158
+          ],
+          "angleDeg": -168.7,
+          "durationMs": 150
+        },
+        {
+          "headTopLeft": [
+            108,
+            29
+          ],
+          "grips": [
+            [
+              116,
+              105
+            ],
+            [
+              166,
+              88
+            ]
+          ],
+          "rightHandGrip": [
+            116,
+            105
+          ],
+          "angleDeg": -18.8,
+          "durationMs": 90
+        }
+      ],
+      "sheets": {
+        "body": "motions/guitar-ground/body.png",
+        "guitar": "motions/guitar-ground/guitar.png",
+        "hands": "motions/guitar-ground/hands.png"
+      },
+      "renderOrigin": [
+        128,
+        188
+      ],
+      "layerOrder": [
+        "body",
+        "guitar",
+        "hands"
+      ],
+      "loop": false,
+      "tintMask": "motions/guitar-ground/guitar-tint-mask.png"
+    },
+    "guitar-air": {
+      "frameSize": [
+        256,
+        256
+      ],
+      "frameCount": 5,
+      "groundY": 252,
+      "contactFrames": [
+        3
+      ],
+      "frameDurationsMs": [
+        150,
+        50,
+        90,
+        150,
+        80
+      ],
+      "frames": [
+        {
+          "headTopLeft": [
+            109,
+            32
+          ],
+          "grips": [
+            [
+              90,
+              51
+            ],
+            [
+              80,
+              58
+            ]
+          ],
+          "rightHandGrip": [
+            90,
+            51
+          ],
+          "angleDeg": -35.0,
+          "durationMs": 150
+        },
+        {
+          "headTopLeft": [
+            99,
+            42
+          ],
+          "grips": [
+            [
+              88,
+              45
+            ],
+            [
+              106,
+              35
+            ]
+          ],
+          "rightHandGrip": [
+            88,
+            45
+          ],
+          "angleDeg": 150.9,
+          "durationMs": 50
+        },
+        {
+          "headTopLeft": [
+            124,
+            22
+          ],
+          "grips": [
+            [
+              179,
+              85
+            ],
+            [
+              197,
+              82
+            ]
+          ],
+          "rightHandGrip": [
+            179,
+            85
+          ],
+          "angleDeg": 170.5,
+          "durationMs": 90
+        },
+        {
+          "headTopLeft": [
+            127,
+            56
+          ],
+          "grips": [
+            [
+              162,
+              147
+            ],
+            [
+              180,
+              151
+            ]
+          ],
+          "rightHandGrip": [
+            162,
+            147
+          ],
+          "angleDeg": -167.5,
+          "durationMs": 150
+        },
+        {
+          "headTopLeft": [
+            106,
+            28
+          ],
+          "grips": [
+            [
+              127,
+              110
+            ],
+            [
+              169,
+              104
+            ]
+          ],
+          "rightHandGrip": [
+            127,
+            110
+          ],
+          "angleDeg": 171.9,
+          "durationMs": 80
+        }
+      ],
+      "sheets": {
+        "body": "motions/guitar-air/body.png",
+        "guitar": "motions/guitar-air/guitar.png",
+        "hands": "motions/guitar-air/hands.png"
+      },
+      "renderOrigin": [
+        128,
+        252
+      ],
+      "layerOrder": [
+        "body",
+        "guitar",
+        "hands"
+      ],
+      "loop": false,
+      "tintMask": "motions/guitar-air/guitar-tint-mask.png"
+    },
+    "guitar-crouch": {
+      "frameSize": [
+        256,
+        192
+      ],
+      "frameCount": 6,
+      "groundY": 188,
+      "contactFrames": [
+        4
+      ],
+      "frameDurationsMs": [
+        70,
+        170,
+        40,
+        80,
+        150,
+        90
+      ],
+      "frames": [
+        {
+          "headTopLeft": [
+            117,
+            81
+          ],
+          "grips": [
+            [
+              122,
+              151
+            ],
+            [
+              166,
+              129
+            ]
+          ],
+          "rightHandGrip": [
+            122,
+            151
+          ],
+          "angleDeg": -26.6,
+          "durationMs": 70
+        },
+        {
+          "headTopLeft": [
+            116,
+            84
+          ],
+          "grips": [
+            [
+              93,
+              146
+            ],
+            [
+              84,
+              139
+            ]
+          ],
+          "rightHandGrip": [
+            93,
+            146
+          ],
+          "angleDeg": 37.9,
+          "durationMs": 170
+        },
+        {
+          "headTopLeft": [
+            112,
+            82
+          ],
+          "grips": [
+            [
+              99,
+              139
+            ],
+            [
+              115,
+              145
+            ]
+          ],
+          "rightHandGrip": [
+            99,
+            139
+          ],
+          "angleDeg": -159.4,
+          "durationMs": 40
+        },
+        {
+          "headTopLeft": [
+            117,
+            84
+          ],
+          "grips": [
+            [
+              174,
+              144
+            ],
+            [
+              190,
+              140
+            ]
+          ],
+          "rightHandGrip": [
+            174,
+            144
+          ],
+          "angleDeg": 166.0,
+          "durationMs": 80
+        },
+        {
+          "headTopLeft": [
+            125,
+            89
+          ],
+          "grips": [
+            [
+              164,
+              168
+            ],
+            [
+              182,
+              170
+            ]
+          ],
+          "rightHandGrip": [
+            164,
+            168
+          ],
+          "angleDeg": -173.7,
+          "durationMs": 150
+        },
+        {
+          "headTopLeft": [
+            117,
+            81
+          ],
+          "grips": [
+            [
+              122,
+              151
+            ],
+            [
+              166,
+              129
+            ]
+          ],
+          "rightHandGrip": [
+            122,
+            151
+          ],
+          "angleDeg": -26.6,
+          "durationMs": 90
+        }
+      ],
+      "sheets": {
+        "body": "motions/guitar-crouch/body.png",
+        "guitar": "motions/guitar-crouch/guitar.png",
+        "hands": "motions/guitar-crouch/hands.png"
+      },
+      "renderOrigin": [
+        128,
+        188
+      ],
+      "layerOrder": [
+        "body",
+        "guitar",
+        "hands"
+      ],
+      "loop": false,
+      "tintMask": "motions/guitar-crouch/guitar-tint-mask.png"
+    },
+    "standing-hit": {
+      "frameSize": [
+        208,
+        168
+      ],
+      "frameCount": 4,
+      "groundY": 164,
+      "contactFrames": [],
+      "frameDurationsMs": [
+        70,
+        80,
+        100,
+        80
+      ],
+      "frames": [
+        {
+          "headTopLeft": [
+            50,
+            0
+          ],
+          "headRotationDegCCW": 0,
+          "grips": [
+            [
+              87,
+              62
+            ],
+            [
+              117,
+              47
+            ]
+          ],
+          "rightHandGrip": [
+            87,
+            62
+          ],
+          "angleDeg": -26.6,
+          "durationMs": 70
+        },
+        {
+          "headTopLeft": [
+            63,
+            9
+          ],
+          "headRotationDegCCW": 0,
+          "grips": [
+            [
+              83,
+              78
+            ],
+            [
+              120,
+              66
+            ]
+          ],
+          "rightHandGrip": [
+            83,
+            78
+          ],
+          "angleDeg": -18.0,
+          "durationMs": 80
+        },
+        {
+          "headTopLeft": [
+            78,
+            6
+          ],
+          "headRotationDegCCW": 0,
+          "grips": [
+            [
+              90,
+              82
+            ],
+            [
+              135,
+              68
+            ]
+          ],
+          "rightHandGrip": [
+            90,
+            82
+          ],
+          "angleDeg": -17.3,
+          "durationMs": 100
+        },
+        {
+          "headTopLeft": [
+            84,
+            5
+          ],
+          "grips": [
+            [
+              92,
+              81
+            ],
+            [
+              142,
+              64
+            ]
+          ],
+          "rightHandGrip": [
+            92,
+            81
+          ],
+          "angleDeg": -18.8,
+          "durationMs": 80,
+          "headRotationDegCCW": 0
+        }
+      ],
+      "sheets": {
+        "body": "motions/standing-hit/body.png",
+        "guitar": "motions/standing-hit/guitar.png",
+        "hands": "motions/standing-hit/hands.png"
+      },
+      "renderOrigin": [
+        104,
+        164
+      ],
+      "layerOrder": [
+        "body",
+        "guitar",
+        "hands"
+      ],
+      "loop": false,
+      "tintMask": "motions/standing-hit/guitar-tint-mask.png"
+    },
+    "low-hit": {
+      "frameSize": [
+        208,
+        168
+      ],
+      "frameCount": 4,
+      "groundY": 164,
+      "contactFrames": [],
+      "frameDurationsMs": [
+        80,
+        90,
+        100,
+        80
+      ],
+      "frames": [
+        {
+          "headTopLeft": [
+            79,
+            15
+          ],
+          "headRotationDegCCW": 0,
+          "grips": [
+            [
+              77,
+              82
+            ],
+            [
+              104,
+              73
+            ]
+          ],
+          "rightHandGrip": [
+            77,
+            82
+          ],
+          "angleDeg": -18.4,
+          "durationMs": 80
+        },
+        {
+          "headTopLeft": [
+            92,
+            17
+          ],
+          "headRotationDegCCW": 0,
+          "grips": [
+            [
+              91,
+              84
+            ],
+            [
+              125,
+              76
+            ]
+          ],
+          "rightHandGrip": [
+            91,
+            84
+          ],
+          "angleDeg": -13.2,
+          "durationMs": 90
+        },
+        {
+          "headTopLeft": [
+            80,
+            5
+          ],
+          "headRotationDegCCW": 0,
+          "grips": [
+            [
+              88,
+              84
+            ],
+            [
+              136,
+              70
+            ]
+          ],
+          "rightHandGrip": [
+            88,
+            84
+          ],
+          "angleDeg": -16.3,
+          "durationMs": 100
+        },
+        {
+          "headTopLeft": [
+            84,
+            5
+          ],
+          "grips": [
+            [
+              92,
+              81
+            ],
+            [
+              142,
+              64
+            ]
+          ],
+          "rightHandGrip": [
+            92,
+            81
+          ],
+          "angleDeg": -18.8,
+          "durationMs": 80,
+          "headRotationDegCCW": 0
+        }
+      ],
+      "sheets": {
+        "body": "motions/low-hit/body.png",
+        "guitar": "motions/low-hit/guitar.png",
+        "hands": "motions/low-hit/hands.png"
+      },
+      "renderOrigin": [
+        104,
+        164
+      ],
+      "layerOrder": [
+        "body",
+        "guitar",
+        "hands"
+      ],
+      "loop": false,
+      "tintMask": "motions/low-hit/guitar-tint-mask.png"
+    },
+    "crouch-hit": {
+      "frameSize": [
+        208,
+        168
+      ],
+      "frameCount": 4,
+      "groundY": 164,
+      "contactFrames": [],
+      "frameDurationsMs": [
+        80,
+        90,
+        100,
+        80
+      ],
+      "frames": [
+        {
+          "headTopLeft": [
+            60,
+            45
+          ],
+          "headRotationDegCCW": 0,
+          "grips": [
+            [
+              89,
+              116
+            ],
+            [
+              123,
+              104
+            ]
+          ],
+          "rightHandGrip": [
+            89,
+            116
+          ],
+          "angleDeg": -19.4,
+          "durationMs": 80
+        },
+        {
+          "headTopLeft": [
+            90,
+            61
+          ],
+          "headRotationDegCCW": 0,
+          "grips": [
+            [
+              92,
+              121
+            ],
+            [
+              122,
+              112
+            ]
+          ],
+          "rightHandGrip": [
+            92,
+            121
+          ],
+          "angleDeg": -16.7,
+          "durationMs": 90
+        },
+        {
+          "headTopLeft": [
+            91,
+            57
+          ],
+          "headRotationDegCCW": 0,
+          "grips": [
+            [
+              95,
+              121
+            ],
+            [
+              135,
+              111
+            ]
+          ],
+          "rightHandGrip": [
+            95,
+            121
+          ],
+          "angleDeg": -14.0,
+          "durationMs": 100
+        },
+        {
+          "headTopLeft": [
+            93,
+            57
+          ],
+          "grips": [
+            [
+              98,
+              127
+            ],
+            [
+              142,
+              105
+            ]
+          ],
+          "rightHandGrip": [
+            98,
+            127
+          ],
+          "angleDeg": -26.6,
+          "durationMs": 80,
+          "headRotationDegCCW": 0
+        }
+      ],
+      "sheets": {
+        "body": "motions/crouch-hit/body.png",
+        "guitar": "motions/crouch-hit/guitar.png",
+        "hands": "motions/crouch-hit/hands.png"
+      },
+      "renderOrigin": [
+        104,
+        164
+      ],
+      "layerOrder": [
+        "body",
+        "guitar",
+        "hands"
+      ],
+      "loop": false,
+      "tintMask": "motions/crouch-hit/guitar-tint-mask.png"
+    },
+    "air-knockdown": {
+      "frameSize": [
+        384,
+        256
+      ],
+      "frameCount": 9,
+      "groundY": 252,
+      "contactFrames": [],
+      "frameDurationsMs": [
+        70,
+        50,
+        50,
+        60,
+        70,
+        80,
+        90,
+        80,
+        360
+      ],
+      "frames": [
+        {
+          "headTopLeft": [
+            276,
+            4
+          ],
+          "grips": [
+            [
+              297,
+              86
+            ],
+            [
+              339,
+              80
+            ]
+          ],
+          "rightHandGrip": [
+            297,
+            86
+          ],
+          "angleDeg": 171.9,
+          "durationMs": 70,
+          "headRotationDegCCW": 0
+        },
+        {
+          "headTopLeft": [
+            235,
+            -2
+          ],
+          "headRotationDegCCW": 8,
+          "grips": [
+            [
+              268,
+              75
+            ],
+            [
+              292,
+              48
+            ]
+          ],
+          "rightHandGrip": [
+            268,
+            75
+          ],
+          "angleDeg": -48.4,
+          "durationMs": 50
+        },
+        {
+          "headTopLeft": [
+            207,
+            5
+          ],
+          "headRotationDegCCW": 20,
+          "grips": [
+            [
+              252,
+              80
+            ],
+            [
+              272,
+              55
+            ]
+          ],
+          "rightHandGrip": [
+            252,
+            80
+          ],
+          "angleDeg": -51.3,
+          "durationMs": 50
+        },
+        {
+          "headTopLeft": [
+            169,
+            32
+          ],
+          "headRotationDegCCW": 32,
+          "grips": [
+            [
+              233,
+              97
+            ],
+            [
+              243,
+              72
+            ]
+          ],
+          "rightHandGrip": [
+            233,
+            97
+          ],
+          "angleDeg": -68.2,
+          "durationMs": 60
+        },
+        {
+          "headTopLeft": [
+            137,
+            79
+          ],
+          "headRotationDegCCW": 45,
+          "grips": [
+            [
+              216,
+              133
+            ],
+            [
+              216,
+              109
+            ]
+          ],
+          "rightHandGrip": [
+            216,
+            133
+          ],
+          "angleDeg": -90.0,
+          "durationMs": 70
+        },
+        {
+          "headTopLeft": [
+            118,
+            129
+          ],
+          "headRotationDegCCW": 57,
+          "grips": [
+            [
+              199,
+              181
+            ],
+            [
+              194,
+              155
+            ]
+          ],
+          "rightHandGrip": [
+            199,
+            181
+          ],
+          "angleDeg": 0.0,
+          "durationMs": 80
+        },
+        {
+          "headTopLeft": [
+            90,
+            196
+          ],
+          "headRotationDegCCW": 69,
+          "grips": [
+            [
+              174,
+              229
+            ],
+            [
+              166,
+              208
+            ]
+          ],
+          "rightHandGrip": [
+            174,
+            229
+          ],
+          "angleDeg": 0.0,
+          "durationMs": 90
+        },
+        {
+          "headTopLeft": [
+            78,
+            205
+          ],
+          "headRotationDegCCW": 81,
+          "grips": [
+            [
+              161,
+              230
+            ],
+            [
+              151,
+              219
+            ]
+          ],
+          "rightHandGrip": [
+            161,
+            230
+          ],
+          "angleDeg": 0.0,
+          "durationMs": 80
+        },
+        {
+          "headTopLeft": [
+            60,
+            214
+          ],
+          "headRotationDegCCW": 90,
+          "grips": [
+            [
+              150,
+              232
+            ],
+            [
+              141,
+              222
+            ]
+          ],
+          "rightHandGrip": [
+            150,
+            232
+          ],
+          "angleDeg": 0.0,
+          "durationMs": 360
+        }
+      ],
+      "sheets": {
+        "body": "motions/air-knockdown/body.png",
+        "guitar": "motions/air-knockdown/guitar.png",
+        "hands": "motions/air-knockdown/hands.png"
+      },
+      "firstGroundContactFrame": 7,
+      "renderOrigin": [
+        303,
+        252
+      ],
+      "layerOrder": [
+        "body",
+        "guitar",
+        "hands"
+      ],
+      "loop": false,
+      "bakedFootLiftPx": [
+        108,
+        110,
+        112,
+        99,
+        74,
+        41,
+        0,
+        0,
+        0
+      ],
+      "tintMask": "motions/air-knockdown/guitar-tint-mask.png"
+    },
+    "knockdown-get-up": {
+      "frameSize": [
+        384,
+        256
+      ],
+      "frameCount": 6,
+      "groundY": 252,
+      "contactFrames": [],
+      "frameDurationsMs": [
+        140,
+        110,
+        110,
+        100,
+        100,
+        100
+      ],
+      "frames": [
+        {
+          "headTopLeft": [
+            60,
+            214
+          ],
+          "headRotationDegCCW": 90,
+          "grips": [
+            [
+              150,
+              232
+            ],
+            [
+              141,
+              222
+            ]
+          ],
+          "rightHandGrip": [
+            150,
+            232
+          ],
+          "angleDeg": 0.0,
+          "durationMs": 140
+        },
+        {
+          "headTopLeft": [
+            69,
+            152
+          ],
+          "headRotationDegCCW": 24,
+          "grips": [
+            [
+              126,
+              234
+            ],
+            [
+              146,
+              196
+            ]
+          ],
+          "rightHandGrip": [
+            126,
+            234
+          ],
+          "angleDeg": 0.0,
+          "durationMs": 110
+        },
+        {
+          "headTopLeft": [
+            136,
+            151
+          ],
+          "headRotationDegCCW": 0,
+          "grips": [
+            [
+              138,
+              224
+            ],
+            [
+              181,
+              200
+            ]
+          ],
+          "rightHandGrip": [
+            138,
+            224
+          ],
+          "angleDeg": -29.2,
+          "durationMs": 110
+        },
+        {
+          "headTopLeft": [
+            154,
+            126
+          ],
+          "headRotationDegCCW": 0,
+          "grips": [
+            [
+              162,
+              204
+            ],
+            [
+              203,
+              180
+            ]
+          ],
+          "rightHandGrip": [
+            162,
+            204
+          ],
+          "angleDeg": -30.3,
+          "durationMs": 100
+        },
+        {
+          "headTopLeft": [
+            151,
+            106
+          ],
+          "headRotationDegCCW": 0,
+          "grips": [
+            [
+              154,
+              182
+            ],
+            [
+              200,
+              163
+            ]
+          ],
+          "rightHandGrip": [
+            154,
+            182
+          ],
+          "angleDeg": -22.4,
+          "durationMs": 100
+        },
+        {
+          "headTopLeft": [
+            145,
+            93
+          ],
+          "grips": [
+            [
+              153,
+              169
+            ],
+            [
+              203,
+              152
+            ]
+          ],
+          "rightHandGrip": [
+            153,
+            169
+          ],
+          "angleDeg": -18.8,
+          "durationMs": 100,
+          "headRotationDegCCW": 0
+        }
+      ],
+      "sheets": {
+        "body": "motions/knockdown-get-up/body.png",
+        "guitar": "motions/knockdown-get-up/guitar.png",
+        "hands": "motions/knockdown-get-up/hands.png"
+      },
+      "renderOrigin": [
+        303,
+        252
+      ],
+      "layerOrder": [
+        "body",
+        "guitar",
+        "hands"
+      ],
+      "loop": false,
+      "nextWorldRootOffsetX": -137,
+      "tintMask": "motions/knockdown-get-up/guitar-tint-mask.png"
+    },
+    "guitar-grab-attempt": {
+      "frameSize": [
+        208,
+        168
+      ],
+      "frameCount": 3,
+      "groundY": 164,
+      "frameDurationsMs": [
+        60,
+        100,
+        80
+      ],
+      "frames": [
+        {
+          "headTopLeft": [
+            84,
+            5
+          ],
+          "grips": [
+            [
+              92,
+              81
+            ],
+            [
+              142,
+              64
+            ]
+          ],
+          "rightHandGrip": [
+            92,
+            81
+          ],
+          "angleDeg": -18.8,
+          "durationMs": 60,
+          "headRotationDegCCW": 0
+        },
+        {
+          "headTopLeft": [
+            77,
+            11
+          ],
+          "grips": [
+            [
+              92,
+              98
+            ],
+            [
+              129,
+              88
+            ]
+          ],
+          "rightHandGrip": [
+            92,
+            98
+          ],
+          "angleDeg": -15.1,
+          "guitarContact": [
+            67,
+            106
+          ],
+          "durationMs": 100
+        },
+        {
+          "headTopLeft": [
+            72,
+            17
+          ],
+          "grips": [
+            [
+              131,
+              63
+            ],
+            [
+              153,
+              57
+            ]
+          ],
+          "rightHandGrip": [
+            131,
+            63
+          ],
+          "angleDeg": 164.7,
+          "guitarContact": [
+            193,
+            47
+          ],
+          "durationMs": 80
+        }
+      ],
+      "sheets": {
+        "body": "motions/guitar-grab-attempt/body.png",
+        "guitar": "motions/guitar-grab-attempt/guitar.png",
+        "hands": "motions/guitar-grab-attempt/hands.png"
+      },
+      "contactFrames": [
+        3
+      ],
+      "onHit": "guitar-grab-thrower",
+      "onMiss": "guitar-grab-whiff",
+      "renderOrigin": [
+        104,
+        164
+      ],
+      "layerOrder": [
+        "body",
+        "guitar",
+        "hands"
+      ],
+      "loop": false,
+      "tintMask": "motions/guitar-grab-attempt/guitar-tint-mask.png"
+    },
+    "guitar-grab-whiff": {
+      "frameSize": [
+        208,
+        168
+      ],
+      "frameCount": 4,
+      "groundY": 164,
+      "frameDurationsMs": [
+        80,
+        80,
+        110,
+        120
+      ],
+      "frames": [
+        {
+          "headTopLeft": [
+            72,
+            17
+          ],
+          "grips": [
+            [
+              131,
+              63
+            ],
+            [
+              153,
+              57
+            ]
+          ],
+          "rightHandGrip": [
+            131,
+            63
+          ],
+          "angleDeg": 164.7,
+          "guitarContact": [
+            193,
+            47
+          ],
+          "durationMs": 80
+        },
+        {
+          "headTopLeft": [
+            66,
+            10
+          ],
+          "grips": [
+            [
+              119,
+              55
+            ],
+            [
+              140,
+              52
+            ]
+          ],
+          "rightHandGrip": [
+            119,
+            55
+          ],
+          "angleDeg": 171.9,
+          "guitarContact": [
+            182,
+            47
+          ],
+          "durationMs": 80
+        },
+        {
+          "headTopLeft": [
+            74,
+            2
+          ],
+          "grips": [
+            [
+              86,
+              86
+            ],
+            [
+              130,
+              79
+            ]
+          ],
+          "rightHandGrip": [
+            86,
+            86
+          ],
+          "angleDeg": -9.0,
+          "guitarContact": [
+            67,
+            90
+          ],
+          "durationMs": 110
+        },
+        {
+          "headTopLeft": [
+            84,
+            5
+          ],
+          "grips": [
+            [
+              92,
+              81
+            ],
+            [
+              142,
+              64
+            ]
+          ],
+          "rightHandGrip": [
+            92,
+            81
+          ],
+          "angleDeg": -18.8,
+          "durationMs": 120,
+          "headRotationDegCCW": 0
+        }
+      ],
+      "sheets": {
+        "body": "motions/guitar-grab-whiff/body.png",
+        "guitar": "motions/guitar-grab-whiff/guitar.png",
+        "hands": "motions/guitar-grab-whiff/hands.png"
+      },
+      "renderOrigin": [
+        104,
+        164
+      ],
+      "layerOrder": [
+        "body",
+        "guitar",
+        "hands"
+      ],
+      "loop": false,
+      "contactFrames": [],
+      "tintMask": "motions/guitar-grab-whiff/guitar-tint-mask.png"
+    },
+    "guitar-grab-thrower": {
+      "frameSize": [
+        480,
+        224
+      ],
+      "frameCount": 8,
+      "groundY": 216,
+      "frameDurationsMs": [
+        70,
+        90,
+        60,
+        60,
+        70,
+        90,
+        100,
+        100
+      ],
+      "frames": [
+        {
+          "headTopLeft": [
+            204,
+            69
+          ],
+          "grips": [
+            [
+              263,
+              115
+            ],
+            [
+              285,
+              109
+            ]
+          ],
+          "rightHandGrip": [
+            263,
+            115
+          ],
+          "angleDeg": 164.7,
+          "guitarContact": [
+            325,
+            99
+          ],
+          "headRotationDegCCW": 0,
+          "durationMs": 70
+        },
+        {
+          "headTopLeft": [
+            198,
+            62
+          ],
+          "grips": [
+            [
+              251,
+              107
+            ],
+            [
+              272,
+              104
+            ]
+          ],
+          "rightHandGrip": [
+            251,
+            107
+          ],
+          "angleDeg": 171.9,
+          "guitarContact": [
+            314,
+            99
+          ],
+          "headRotationDegCCW": 0,
+          "durationMs": 90
+        },
+        {
+          "headTopLeft": [
+            191,
+            50
+          ],
+          "grips": [
+            [
+              253,
+              81
+            ],
+            [
+              274,
+              69
+            ]
+          ],
+          "rightHandGrip": [
+            253,
+            81
+          ],
+          "angleDeg": 150.3,
+          "guitarContact": [
+            309,
+            50
+          ],
+          "durationMs": 60
+        },
+        {
+          "headTopLeft": [
+            198,
+            49
+          ],
+          "grips": [
+            [
+              240,
+              51
+            ],
+            [
+              209,
+              53
+            ]
+          ],
+          "rightHandGrip": [
+            209,
+            53
+          ],
+          "angleDeg": -3.7,
+          "guitarContact": [
+            176,
+            56
+          ],
+          "durationMs": 60
+        },
+        {
+          "headTopLeft": [
+            195,
+            58
+          ],
+          "grips": [
+            [
+              178,
+              118
+            ],
+            [
+              158,
+              100
+            ]
+          ],
+          "rightHandGrip": [
+            158,
+            100
+          ],
+          "angleDeg": 42.0,
+          "guitarContact": [
+            130,
+            76
+          ],
+          "durationMs": 70
+        },
+        {
+          "headTopLeft": [
+            203,
+            55
+          ],
+          "grips": [
+            [
+              191,
+              136
+            ],
+            [
+              171,
+              123
+            ]
+          ],
+          "rightHandGrip": [
+            171,
+            123
+          ],
+          "angleDeg": 33.0,
+          "guitarContact": [
+            137,
+            102
+          ],
+          "durationMs": 90
+        },
+        {
+          "headTopLeft": [
+            206,
+            54
+          ],
+          "grips": [
+            [
+              218,
+              138
+            ],
+            [
+              262,
+              131
+            ]
+          ],
+          "rightHandGrip": [
+            218,
+            138
+          ],
+          "angleDeg": -9.0,
+          "guitarContact": [
+            199,
+            142
+          ],
+          "headRotationDegCCW": 0,
+          "durationMs": 100
+        },
+        {
+          "headTopLeft": [
+            216,
+            57
+          ],
+          "grips": [
+            [
+              224,
+              133
+            ],
+            [
+              274,
+              116
+            ]
+          ],
+          "rightHandGrip": [
+            224,
+            133
+          ],
+          "angleDeg": -18.8,
+          "durationMs": 100,
+          "headRotationDegCCW": 0
+        }
+      ],
+      "sheets": {
+        "body": "motions/guitar-grab-thrower/body.png",
+        "guitar": "motions/guitar-grab-thrower/guitar.png",
+        "hands": "motions/guitar-grab-thrower/hands.png"
+      },
+      "pairedMotion": "guitar-grab-receiver",
+      "pairedOffset": [
+        0,
+        0
+      ],
+      "pairedFrameOrder": "synchronized, same canvas origin",
+      "contactFrames": [
+        1,
+        2,
+        3
+      ],
+      "releaseFrame": 5,
+      "renderOrigin": [
+        236,
+        216
+      ],
+      "layerOrder": [
+        "body",
+        "guitar",
+        "hands"
+      ],
+      "loop": false,
+      "tintMask": "motions/guitar-grab-thrower/guitar-tint-mask.png"
+    },
+    "guitar-grab-receiver": {
+      "frameSize": [
+        480,
+        224
+      ],
+      "frameCount": 8,
+      "groundY": 216,
+      "frameDurationsMs": [
+        70,
+        90,
+        60,
+        60,
+        70,
+        90,
+        100,
+        100
+      ],
+      "frames": [
+        {
+          "receiverContact": [
+            334,
+            102
+          ],
+          "durationMs": 70
+        },
+        {
+          "receiverContact": [
+            322,
+            106
+          ],
+          "durationMs": 90
+        },
+        {
+          "receiverContact": [
+            316,
+            51
+          ],
+          "durationMs": 60
+        },
+        {
+          "durationMs": 60
+        },
+        {
+          "durationMs": 70
+        },
+        {
+          "durationMs": 90
+        },
+        {
+          "durationMs": 100
+        },
+        {
+          "durationMs": 100
+        }
+      ],
+      "sheets": {
+        "body": "motions/guitar-grab-receiver/body.png"
+      },
+      "pairedMotion": "guitar-grab-thrower",
+      "pairedOffset": [
+        0,
+        0
+      ],
+      "pairedFrameOrder": "synchronized, same canvas origin",
+      "contactFrames": [
+        1,
+        2,
+        3
+      ],
+      "releaseFrame": 5,
+      "firstGroundContactFrame": 6,
+      "renderOrigin": [
+        236,
+        216
+      ],
+      "layerOrder": [
+        "body"
+      ],
+      "loop": false
+    },
+    "lee-thrown": {
+      "frameSize": [
+        480,
+        224
+      ],
+      "frameCount": 8,
+      "groundY": 216,
+      "layerOrder": [
+        "body",
+        "guitar",
+        "hands"
+      ],
+      "pairedMotion": "guitar-grab-thrower",
+      "pairedOffset": [
+        0,
+        0
+      ],
+      "firstGroundContactFrame": 6,
+      "frameDurationsMs": [
+        70,
+        90,
+        60,
+        60,
+        70,
+        90,
+        100,
+        100
+      ],
+      "frames": [
+        {
+          "headTopLeft": [
+            324,
+            52
+          ],
+          "headRotationDegCCW": 0,
+          "headMirrored": true,
+          "grips": [
+            [
+              347,
+              125
+            ],
+            [
+              310,
+              115
+            ]
+          ],
+          "rightHandGrip": [
+            347,
+            125
+          ],
+          "durationMs": 70
+        },
+        {
+          "headTopLeft": [
+            294,
+            54
+          ],
+          "headRotationDegCCW": 8,
+          "headMirrored": true,
+          "grips": [
+            [
+              335,
+              126
+            ],
+            [
+              290,
+              117
+            ]
+          ],
+          "rightHandGrip": [
+            335,
+            126
+          ],
+          "durationMs": 90
+        },
+        {
+          "headTopLeft": [
+            310,
+            -5
+          ],
+          "headRotationDegCCW": -24,
+          "headMirrored": true,
+          "grips": [
+            [
+              307,
+              57
+            ],
+            [
+              281,
+              46
+            ]
+          ],
+          "rightHandGrip": [
+            307,
+            57
+          ],
+          "durationMs": 60
+        },
+        {
+          "headTopLeft": [
+            148,
+            84
+          ],
+          "headRotationDegCCW": 150,
+          "headMirrored": true,
+          "grips": [
+            [
+              215,
+              95
+            ],
+            [
+              192,
+              48
+            ]
+          ],
+          "rightHandGrip": [
+            215,
+            95
+          ],
+          "durationMs": 60
+        },
+        {
+          "headTopLeft": [
+            98,
+            81
+          ],
+          "headRotationDegCCW": 20,
+          "headMirrored": true,
+          "grips": [
+            [
+              148,
+              155
+            ],
+            [
+              134,
+              147
+            ]
+          ],
+          "rightHandGrip": [
+            148,
+            155
+          ],
+          "durationMs": 70
+        },
+        {
+          "headTopLeft": [
+            85,
+            156
+          ],
+          "headRotationDegCCW": 66,
+          "headMirrored": false,
+          "grips": [
+            [
+              171,
+              200
+            ],
+            [
+              150,
+              191
+            ]
+          ],
+          "rightHandGrip": [
+            171,
+            200
+          ],
+          "durationMs": 90
+        },
+        {
+          "headTopLeft": [
+            62,
+            168
+          ],
+          "headRotationDegCCW": 77,
+          "headMirrored": false,
+          "grips": [
+            [
+              157,
+              201
+            ],
+            [
+              140,
+              193
+            ]
+          ],
+          "rightHandGrip": [
+            157,
+            201
+          ],
+          "durationMs": 100
+        },
+        {
+          "headTopLeft": [
+            49,
+            177
+          ],
+          "headRotationDegCCW": 88,
+          "headMirrored": false,
+          "grips": [
+            [
+              138,
+              186
+            ],
+            [
+              129,
+              189
+            ]
+          ],
+          "rightHandGrip": [
+            138,
+            186
+          ],
+          "durationMs": 100
+        }
+      ],
+      "sheets": {
+        "body": "motions/lee-thrown/body.png",
+        "guitar": "motions/lee-thrown/guitar.png",
+        "hands": "motions/lee-thrown/hands.png"
+      },
+      "renderOrigin": [
+        236,
+        216
+      ],
+      "loop": false,
+      "contactFrames": [],
+      "tintMask": "motions/lee-thrown/guitar-tint-mask.png"
+    },
+    "guitar-restring": {
+      "frameSize": [
+        224,
+        192
+      ],
+      "frameCount": 8,
+      "groundY": 180,
+      "frameDurationsMs": [
+        90,
+        100,
+        110,
+        140,
+        130,
+        110,
+        100,
+        160
+      ],
+      "layerOrder": [
+        "body",
+        "guitar",
+        "hands",
+        "effects"
+      ],
+      "frames": [
+        {
+          "headTopLeft": [
+            92,
+            21
+          ],
+          "grips": [
+            [
+              100,
+              97
+            ],
+            [
+              150,
+              80
+            ]
+          ],
+          "rightHandGrip": [
+            100,
+            97
+          ],
+          "angleDeg": -18.8,
+          "durationMs": 90,
+          "headRotationDegCCW": 0,
+          "restringPhase": "windup"
+        },
+        {
+          "headTopLeft": [
+            88,
+            29
+          ],
+          "headRotationDegCCW": 0,
+          "headMirrored": false,
+          "grips": [
+            [
+              100,
+              113
+            ],
+            [
+              141,
+              101
+            ]
+          ],
+          "rightHandGrip": [
+            100,
+            113
+          ],
+          "durationMs": 100,
+          "restringPhase": "windup"
+        },
+        {
+          "headTopLeft": [
+            71,
+            19
+          ],
+          "headRotationDegCCW": 0,
+          "headMirrored": false,
+          "grips": [
+            [
+              95,
+              80
+            ],
+            [
+              131,
+              63
+            ]
+          ],
+          "rightHandGrip": [
+            95,
+            80
+          ],
+          "durationMs": 110,
+          "restringPhase": "windup"
+        },
+        {
+          "headTopLeft": [
+            84,
+            28
+          ],
+          "headRotationDegCCW": 0,
+          "headMirrored": false,
+          "grips": [
+            [
+              93,
+              23
+            ],
+            [
+              132,
+              26
+            ]
+          ],
+          "rightHandGrip": [
+            93,
+            23
+          ],
+          "durationMs": 140,
+          "restringPhase": "windup"
+        },
+        {
+          "headTopLeft": [
+            92,
+            29
+          ],
+          "headRotationDegCCW": 0,
+          "headMirrored": false,
+          "grips": [
+            [
+              119,
+              110
+            ],
+            [
+              151,
+              104
+            ]
+          ],
+          "rightHandGrip": [
+            119,
+            110
+          ],
+          "durationMs": 130,
+          "restringPhase": "restore"
+        },
+        {
+          "headTopLeft": [
+            80,
+            18
+          ],
+          "headRotationDegCCW": 0,
+          "headMirrored": false,
+          "grips": [
+            [
+              100,
+              91
+            ],
+            [
+              143,
+              76
+            ]
+          ],
+          "rightHandGrip": [
+            100,
+            91
+          ],
+          "durationMs": 110,
+          "restringPhase": "recovery"
+        },
+        {
+          "headTopLeft": [
+            85,
+            21
+          ],
+          "headRotationDegCCW": 0,
+          "headMirrored": false,
+          "grips": [
+            [
+              102,
+              103
+            ],
+            [
+              145,
+              86
+            ]
+          ],
+          "rightHandGrip": [
+            102,
+            103
+          ],
+          "durationMs": 100,
+          "restringPhase": "recovery"
+        },
+        {
+          "headTopLeft": [
+            92,
+            21
+          ],
+          "grips": [
+            [
+              100,
+              97
+            ],
+            [
+              150,
+              80
+            ]
+          ],
+          "rightHandGrip": [
+            100,
+            97
+          ],
+          "angleDeg": -18.8,
+          "durationMs": 160,
+          "headRotationDegCCW": 0,
+          "restringPhase": "recovery"
+        }
+      ],
+      "sheets": {
+        "body": "motions/guitar-restring/body.png",
+        "guitar": "motions/guitar-restring/guitar.png",
+        "hands": "motions/guitar-restring/hands.png",
+        "effects": "motions/guitar-restring/effects.png"
+      },
+      "restoreStringsFrame": 5,
+      "renderOrigin": [
+        112,
+        180
+      ],
+      "loop": false,
+      "contactFrames": [],
+      "consumeBehavior": "restore-all-on-frame-5",
+      "tintMask": "motions/guitar-restring/guitar-tint-mask.png"
+    }
+  },
+  "headRotationDegrees": "For these reaction frames, headRotationDegCCW is a rotation of the common head art around its placement, with nearest-neighbor sampling.",
+  "guitarGrab": {
+    "attempt": "guitar-grab-attempt",
+    "miss": "guitar-grab-whiff",
+    "thrower": "guitar-grab-thrower",
+    "receiver": "guitar-grab-receiver",
+    "successLayerOrder": [
+      "receiver.body",
+      "thrower.body",
+      "thrower.guitar",
+      "thrower.hands"
+    ],
+    "frameSize": [
+      480,
+      224
+    ]
+  },
+  "formatVersion": 1,
+  "renderOriginUsage": "Draw cel top-left at actor ground pivot minus renderOrigin, in pixels.",
+  "stringSystem": {
+    "max": 6,
+    "start": 6,
+    "consumeOn": "confirmed-damage-hit",
+    "consumeAmount": 1,
+    "dedupe": "once per confirmed hit; multihit combo consumes once per hit",
+    "color": "red-shell desaturation only",
+    "maskChannel": "alpha",
+    "shellLuminanceWeights": [
+      0.28,
+      0.61,
+      0.11
+    ],
+    "saturation": "remaining / max",
+    "masterTintMask": "art/guitar-tint-mask.png",
+    "masterColorStrip": {
+      "path": "art/guitar-string-levels.png",
+      "frameSize": [
+        92,
+        29
+      ],
+      "order": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "restring": {
+      "motion": "guitar-restring",
+      "enabledAt": 0,
+      "restoreFrame": 5,
+      "restoreTo": 6
+    }
+  }
+}

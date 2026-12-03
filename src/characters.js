@@ -228,6 +228,38 @@ const CHARACTERS = {
     },
   },
 
+  // LEE: 기타를 휘두르는 딜러. 기본 동작은 LEE-Guitar-Handoff/ 모션 팩 (node tools/import-motion-pack.js → assets/lee) (2026-12-03)
+  // 줄 6개: 기타 공격이 맞거나 막히면 1줄 끊기고, 남은 줄이 적을수록 약해진다. 0줄 + 궁 게이지 가득이면 줄 갈기
+  LEE: {
+    name: 'LEE',
+    title: '기타리스트',
+    stats: { attack: 43, hp: 950 }, // 40/850 → 43/950 (2026-12-03, AI 대전에서 너무 약해서)
+    // 기타가 주먹보다 길어서 리치만 늘림 (프레임·판정 높이는 공통)
+    moves: {
+      punch1: { reach: 110 }, punch2: { reach: 110 }, punch3: { reach: 115 },
+      crouchPunch: { reach: 105 }, kick: { reach: 125 }, jumpKick: { reach: 145 },
+    },
+    colors: { p1: '#3d8bfd', p2: '#ff3b3b', ult: '#ff5a3c' },
+    sprite: { set: 'lee', height: 185 },
+    portrait: { anim: 'idle', frame: 0, x: 57, y: 3, size: 46 },
+
+    ult: {
+      id: 'restring',
+      type: 'restring',       // 줄 갈기: 0줄 + 게이지 가득에서만. 무적·아머 없음 (sim.js startRestring)
+      name: 'RESTRING',
+      title: 'RESTRING',
+      desc: 'LEE의 기본 공격은 기타 줄 갯수에 따라 공격력이 변합니다(150~90%). 궁극기를 사용하면 줄을 리필합니다.', // 선택 화면 설명 전문
+      key: 'I',
+      gaugeMul: 1.7,          // 맞힘 17 / 막음 25.5 / 막힘 8.5 → 6번 맞히면 줄이 다 끊길 때 가득
+      frames: 56,             // guitar-restring 0.94초
+      restoreAt: 27,          // 5번째 컷에 들어가는 프레임: 줄 회복, 게이지 0
+      fxColor: '#ff5a3c',
+      noTint: true,
+      // mul[남은 줄]: 데미지 배율 (끊기기 전 줄 수 기준)
+      strings: { max: 6, mul: [0.9, 1.0, 1.1, 1.2, 1.3, 1.4, 1.5] },
+    },
+  },
+
   // OMEN: vs AI 최상위 보스 전용 (hidden: 선택 화면·랜덤에 안 나옴).
   // 기본 동작은 OMEN-Motions 모션 팩 (JIN 기준표에 맞춘 normalized/ → node tools/import-motion-pack.js → assets/omen, assets/sprites-packs.js) (2026-11-30)
   // 궁은 순간 발동이라 모션이 필요 없다: 체력 50% 이하에서 라운드당 한 번, 어떤 상태에서든 즉시 풀려나며 회복 + 주변 밀쳐내기 + 잠깐 무적 (sim.js omenCleanse)

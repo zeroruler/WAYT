@@ -79,7 +79,67 @@ const STANDARD_ANIMS = {
   wakeup: { from: 'knockdown-get-up', anchor: 'feet' },
 };
 
+// LEE: LEE-Guitar-Handoff (2026-12-03). 레이어(body → guitar → hands → effects)를 한 장으로 합치고,
+// 따로 <anim>Fade 시트를 만든다: 화면에 보이는 기타 붉은 도장(tintMask)만 회색. 게임이 (1 - 남은 줄/6) 투명도로 겹쳐 색을 뺀다.
+// bounds(발 위치 맞추기)는 body 만 잰다 (기타가 발 아래로 나가는 컷이 있어서). 3타 콤보는 한 장(14컷)을 나눔
+const LEE_ANIMS = Object.assign({}, STANDARD_ANIMS, {
+  punch1: { from: 'combo-1' }, punch2: { from: 'combo-2' }, punch3: { from: 'combo-3' },
+  kick: { from: 'guitar-ground' }, crouchPunch: { from: 'guitar-crouch' }, jumpKick: { from: 'guitar-air', ayFromFrame: 0 },
+  grab: { from: ['guitar-grab-attempt', 'guitar-grab-whiff'] },
+  throw: { from: 'guitar-grab-thrower' }, thrown: { from: 'lee-thrown' },
+  restring: { from: 'guitar-restring' },
+});
+const LEE_SLICES = { 'combo-1': ['guitar-combo', 0, 5, 4], 'combo-2': ['guitar-combo', 4, 5, 4], 'combo-3': ['guitar-combo', 8, 6, 4] };
+// 게임은 grab 애니의 첫 판정 컷 하나만 쓴다
+const LEE_CONTACT = { 'guitar-ground': 4, 'guitar-crouch': 4, 'guitar-air': 3, 'guitar-grab-attempt': 3 };
+const SHELL = [0.28, 0.61, 0.11]; // 붉은 도장 → 회색 명도 가중치 (인수인계 문서)
+
+function readLayered(packDir) {
+  const M = JSON.parse(fs.readFileSync(path.join(packDir, 'motions.json'), 'utf8')).motions;
+  const tmpDir = fs.mkdtempSync(path.join(require('os').tmpdir(), 'wayt-pack-'));
+  const used = new Set(Object.values(LEE_ANIMS).flatMap((c) => [].concat(c.from)));
+  const A = {};
+  for (const name of used) {
+    const [src, from, count, contact] = LEE_SLICES[name] || [name, 0, null, LEE_CONTACT[name]];
+    const m = M[src];
+    if (!m) continue;
+    const [fw, fh] = m.frameSize, total = m.frameCount, n = count || total - from;
+    const layers = {};
+    for (const [k, f] of Object.entries(m.sheets)) layers[k] = readPng(path.join(packDir, f)).raw;
+    const mask = m.tintMask ? readPng(path.join(packDir, m.tintMask)).raw : null;
+    const W = fw * n, full = Buffer.alloc(W * fh * 4), fade = Buffer.alloc(W * fh * 4), body = Buffer.alloc(W * fh * 4);
+    for (let y = 0; y < fh; y++) for (let x = 0; x < W; x++) {
+      const p = (y * fw * total + from * fw + x) * 4, q = (y * W + x) * 4;
+      for (const k of m.layerOrder) {
+        const L = layers[k], a = L ? L[p + 3] / 255 : 0;
+        if (!a) continue;
+        const under = full[q + 3] / 255, out = a + under * (1 - a);
+        for (let c = 0; c < 3; c++) full[q + c] = Math.round((L[p + c] * a + full[q + c] * under * (1 - a)) / out);
+        full[q + 3] = Math.round(out * 255);
+        if (k === 'body') layers.body.copy(body, q, p, p + 4);
+        if (k === 'guitar' && mask && mask[p + 3]) {
+          const g = Math.round(L[p] * SHELL[0] + L[p + 1] * SHELL[1] + L[p + 2] * SHELL[2]);
+          fade.fill(g, q, q + 3); fade[q + 3] = Math.round(a * mask[p + 3]);
+        } else if (a > 0.5) fade[q + 3] = 0; // 위 레이어(손·이펙트)에 가려진 곳은 칠하지 않음
+      }
+    }
+    const image = path.join(tmpDir, name + '.png'), fadeImage = path.join(tmpDir, name + '-fade.png');
+    fs.writeFileSync(image, encodePng(full, W, fh));
+    fs.writeFileSync(fadeImage, encodePng(fade, W, fh));
+    const bounds = [];
+    for (let i = 0; i < n; i++) {
+      const b = Buffer.alloc(fw * fh * 4);
+      for (let y = 0; y < fh; y++) body.copy(b, y * fw * 4, (y * W + i * fw) * 4, (y * W + (i + 1) * fw) * 4);
+      const bb = bbox(b, fw, fh); bounds.push([bb.x, bb.y, bb.w, bb.h]);
+    }
+    A[name] = { image, fadeImage, frameWidth: fw, frameHeight: fh, durationsMs: m.frameDurationsMs.slice(from, from + n), pivot: m.renderOrigin, bounds };
+    if (contact) A[name].contactFrame = contact;
+  }
+  return A;
+}
+
 const PACKS = {
+  lee: { dir: 'LEE-Guitar-Handoff', layered: true, anims: LEE_ANIMS },
   // DONG: dong/ 폴더 (2026-12-03). 일어서기 시트와 헛잡기 시트는 없다 (잡기 시도 6컷이 대기 자세로 돌아옴)
   get dong() {
     const anims = Object.assign({}, STANDARD_ANIMS, { grab: { from: 'grab-attempt' } });
@@ -286,6 +346,7 @@ function pasteScaled(dst, dw, dh, c, fw, s, ox) {
 }
 
 function readPack(packDir, cfg = {}) {
+  if (cfg.layered) return readLayered(packDir);
   if (cfg.manifest) return readManifest(packDir, cfg);
   const file = packJson(packDir);
   const pack = JSON.parse(fs.readFileSync(path.join(packDir, file), 'utf8'));
@@ -336,6 +397,12 @@ function readPack(packDir, cfg = {}) {
   return A;
 }
 
+function writeStrip(srcs, out) {
+  if (srcs.length === 1) fs.copyFileSync(srcs[0], out);
+  else execFileSync('ffmpeg', ['-v', 'error', '-y', ...srcs.flatMap((s) => ['-i', s]),
+    '-filter_complex', 'hstack=inputs=' + srcs.length, '-frames:v', '1', '-pix_fmt', 'rgba', out]);
+}
+
 function buildPack(set, cfg) {
   const packDir = path.join(ROOT, cfg.dir);
   const A = readPack(packDir, cfg);
@@ -354,9 +421,7 @@ function buildPack(set, cfg) {
       throw new Error(name + ': 이어 붙일 시트의 셀 크기/기준점이 다름');
     const out = path.join(outDir, name + '.png');
     const srcs = parts.map((p) => path.resolve(packDir, p.image)); // resolve: readPack 이 새로 만든 스트립은 절대 경로
-    if (srcs.length === 1) fs.copyFileSync(srcs[0], out);
-    else execFileSync('ffmpeg', ['-v', 'error', '-y', ...srcs.flatMap((s) => ['-i', s]),
-      '-filter_complex', 'hstack=inputs=' + srcs.length, '-frames:v', '1', '-pix_fmt', 'rgba', out]);
+    writeStrip(srcs, out);
 
     const boxes = parts.flatMap((p) => p.bounds);
     const m = {
@@ -372,6 +437,10 @@ function buildPack(set, cfg) {
     if (c.fxPivot) m.fx = boxes.map(() => a.pivot[0]);
     if (a.contactFrame) m.contact = a.contactFrame - 1; // 접촉(판정) 컷, 0부터 — render.js 가 이걸로 공격 프레임 맵을 만든다
     meta[name] = m;
+    if (a.fadeImage) { // 같은 컷 구성의 겹침 시트
+      writeStrip(parts.map((p) => p.fadeImage), path.join(outDir, name + '-fade.png'));
+      meta[name + 'Fade'] = Object.assign({}, m, { src: 'assets/' + set + '/' + name + '-fade.png' });
+    }
     console.log(name.padEnd(18), m.frames + 'f', m.fw + 'x' + m.fh, m.anchor);
   }
 

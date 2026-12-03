@@ -420,7 +420,8 @@ function aiDecide(ai, state, me, opp, seen, c) {
 
   // 궁: 처형(GYU) 이 되면 무조건, 기술형은 닿는 거리에서, 그 밖은 아무 때나
   if (canUseUlt(me) && !ultCfg.escape && ultCfg.type !== 'cleanse' && aiChance(ai, L.ult)) {
-    const inRange = ultCfg.type === 'move' ? dist < 170 : true;
+    // 줄 갈기(LEE)는 무적이 없어서 떨어져 있거나 상대가 누웠을 때만
+    const inRange = ultCfg.type === 'move' ? dist < 170 : ultCfg.type === 'restring' ? dist > 220 || seen.st === 'down' : true;
     if (inRange) { aiSetPlan(ai, 'ult'); return; }
   }
   if (ultCfg.escape && canUseUlt(me) && typeof canExecute === 'function' && canExecute(me, opp) && aiChance(ai, L.ult)) {

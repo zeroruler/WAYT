@@ -34,6 +34,7 @@ function createFighter(index, charId) {
     stun: 0, invuln: 0, airAttackUsed: false, throwDir: 1, crouchHit: false, hitLow: false, dashDir: 1, dashCd: 0,
     gauge: 0, ultTimer: 0, skillCd: 0, ultUsed: false, glitchHeal: 0, glitchGiven: 0, // ultUsed: 정화형 궁(OMEN)을 이번 라운드에 썼나 (라운드마다 새 fighter), glitch*: 해킹 회복 총량·이미 채운 양
     comboTaken: 0,
+    strings: maxStrings(charId), // LEE 기타 줄 (줄이 없는 캐릭터는 0)
     seals: 0, sealDmg: 0, sealFuse: 0, // DONG 궁: 상대에게 새긴 인장 수와 그 타격들의 피해 합 (addSeal), 다 쌓인 뒤 터지기까지 남은 프레임 (updateSeals)
     prev: neutralInput(), press, used, grabUsed: -1000,
   };
@@ -91,7 +92,7 @@ function createState(opts = {}) {
 function toggleUltLock(state, index) {
   if (state.mode !== 'practice') return;
   const f = state.fighters[index];
-  if (hasNoUlt(f) || isCleanseUlt(f)) return; // 궁 없는 캐릭터·정화형은 고정할 궁이 없다
+  if (hasNoUlt(f) || isCleanseUlt(f) || charOf(f).ult.type === 'restring') return; // 궁 없는 캐릭터·정화형·줄 갈기는 고정할 궁이 없다
   state.ultLock[index] = !state.ultLock[index];
   if (isSkillUlt(f)) { // 스킬형 궁: 고정하면 게이지가 계속 가득 (updateFighter)
     if (state.ultLock[index]) f.gauge = TUNING.ultGauge.max;
@@ -117,6 +118,18 @@ function nextRandom(state) {
 // ---------- 캐릭터 파생 값 ----------
 
 function charOf(f) { return CHARACTERS[f.charId]; }
+
+// 기타 줄 (ult.strings, LEE)
+function maxStrings(charId) {
+  const u = CHARACTERS[charId] && CHARACTERS[charId].ult;
+  return u && u.strings ? u.strings.max : 0;
+}
+
+// 남은 줄에 따른 데미지 배율. 잡기와 줄 없는 캐릭터는 1
+function stringMul(f, m) {
+  const S = charOf(f).ult.strings;
+  return S && m.category !== 'grab' ? S.mul[f.strings] : 1;
+}
 
 // 캐릭터 스탯 (없으면 TUNING 기본값). hp: 체력, attack: 기본공격력
 function statOf(charId, key) {
@@ -165,6 +178,7 @@ function canUseUlt(f) {
   const u = charOf(f).ult;
   if (u.type === 'none') return false;
   if (u.type === 'cleanse') return !f.ultUsed && f.hp > 0 && f.hp <= f.maxHp * u.threshold;
+  if (u.type === 'restring' && f.strings > 0) return false; // 줄이 다 끊겨야 갈 수 있다
   return !ultActive(f) && f.gauge >= TUNING.ultGauge.max && (!u.canUse || u.canUse(f));
 }
 
@@ -394,6 +408,7 @@ function updateFighter(state, f, opp, inp) {
       }
       break;
     case 'glitch': doGlitch(state, f, inp); break;
+    case 'restring': doRestring(state, f, inp); break; // 맞거나 잡히면 st 가 바뀌어 저절로 취소
     case 'ultStart':
       if (charOf(f).ult.roll) f.vx = -f.facing * rollStep(charOf(f).ult, f.sf);
       if (charOf(f).ult.wave && f.sf === charOf(f).ult.releaseFrame) spawnWaves(state, f);
@@ -403,6 +418,23 @@ function updateFighter(state, f, opp, inp) {
     case 'throw': doThrow(state, f, opp, inp); break;
     // 'knockdown', 'thrown': 물리/상대가 처리
   }
+}
+
+// 줄 갈기 (LEE): restoreAt 에 줄을 채우고 게이지를 쓴다. 그전에 끊기면 둘 다 그대로 남는다
+function startRestring(state, f) {
+  consume(f, 'ult');
+  f.st = 'restring'; f.sf = 0; f.vx = 0; f.move = null;
+  emit(state, 'ult', { who: f.index, x: f.x, y: 200, text: charOf(f).ult.name, small: true });
+}
+
+function doRestring(state, f, inp) {
+  const u = charOf(f).ult;
+  if (f.sf === u.restoreAt) {
+    f.strings = u.strings.max;
+    f.gauge = 0;
+    emit(state, 'restring', { who: f.index, x: f.x, y: f.y + 110 });
+  }
+  if (f.sf >= u.frames) toNeutral(f, inp);
 }
 
 // 궁 시작 (버프형·스킬형). 궁 시작 모션 동안 무적 — 탈출 궁은 총을 쏘는 순간(releaseFrame)까지만
@@ -533,7 +565,11 @@ function doNeutral(state, f, opp, inp) {
     return;
   }
 
-  if (fresh(f, 'ult', now) && canUseUlt(f)) { startUlt(state, f, opp); return; }
+  if (fresh(f, 'ult', now) && canUseUlt(f)) {
+    if (c.ult.type === 'restring') startRestring(state, f);
+    else startUlt(state, f, opp);
+    return;
+  }
 
   if (c.skill && fresh(f, 'skill', now) && f.skillCd === 0) {
     consume(f, 'skill');
@@ -784,7 +820,7 @@ function computeOutcome(a, d, m) {
     if (d.y > 0) knockdown = true; // 공중 피격은 다운
   }
   const armored = !blocked && hasArmor(d);
-  const dmg = blocked ? 0 : Math.round(moveDamage(a, m) * attackMul(a) * mul * defenseMul(d));
+  const dmg = blocked ? 0 : Math.round(moveDamage(a, m) * attackMul(a) * stringMul(a, m) * mul * defenseMul(d));
   return {
     kind: blocked ? 'block' : 'hit', move: m, dmg, crush, crouching: isCrouching(d), lowHit: !!m.lowHit,
     knockdown: knockdown && !armored, armored,
@@ -806,6 +842,10 @@ function applyOutcome(state, a, d, o) {
 
   const dir = Math.sign(d.x - a.x) || a.facing;
   const fx = d.x - dir * halfWidth(d);
+  if (a.strings > 0) { // 맞거나 막히면 1줄 끊김 (데미지는 computeOutcome 에서 끊기기 전 줄 수로 계산됨)
+    a.strings--;
+    emit(state, 'snap', { who: a.index, left: a.strings });
+  }
   const pushBack = (amount) => {
     if (atWall(d) && Math.sign(d.x - T.stage.width / 2) === dir) a.push -= dir * amount;
     else d.push = dir * amount;

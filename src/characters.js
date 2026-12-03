@@ -202,23 +202,29 @@ const CHARACTERS = {
   DONG: {
     name: 'DONG',
     title: '가호',
-    stats: { attack: 40, hp: 1100 },
+    stats: { attack: 40, hp: 1000 }, // 1100→1000 (2026-12-03, 궁 피해 방식을 바꾸며)
     colors: { p1: '#3d8bfd', p2: '#ff3b3b', ult: '#e8c568' },
-    sprite: { set: 'dong', height: 185, cutin: 'assets/dong/cutin.jpg' },
+    sprite: { set: 'dong', height: 185, cutin: 'assets/dong/cutin.jpg', cutinY: 325 }, // cutinY: 컷인 얼굴 높이 (없으면 235)
     portrait: { anim: 'idle', frame: 0, x: 43, y: 4, size: 44 },
 
     ult: {
       id: 'leeBlessing',
-      name: "LEE's BLESSING",
-      title: "LEE's BLESSING",
-      desc: 'DONG이 LEE의 가호를 받습니다.',
+      name: 'SEAL of LEE',
+      title: 'SEAL of LEE',
+      desc: '다음 10초 동안 공격을 맞힐 때마다 인장이 쌓입니다. 3개가 되면 폭발해 인장을 쌓으며 입힌 피해를 한 번 더 입힙니다.', // 선택 화면 설명 전문 (ui.js 는 수치 문장을 덧붙이지 않음)
       key: 'I',
       duration: 600,          // 10초
       gaugeMul: 1.5,          // 맞힘 15 / 막음 22.5 / 막힘 7.5
       fxColor: '#e8c568',
-      tint: 'holy',           // 궁 중 몸에 입히는 색 (render.js TINTS. 없으면 빨강)
-      // 인장: 맞혀야 쌓임 (막히면 없음). count 개가 되면 즉시 공격력 × power 피해 (가드·피해 감소 무시), 궁 종료
-      seal: { count: 3, power: 2.5, src: 'assets/dong/seal.png' },
+      noTint: true,           // 궁을 써도 몸 색이 바뀌지 않음 (없으면 빨강)
+      noShout: true,          // 발동할 때 외침 글자를 띄우지 않음
+      // 인장: 맞혀야 쌓임 (막히면 없음). count 개가 되면 fuse 뒤 인장을 새긴 타격들의 피해만큼 다시 (가드·피해 감소 무시) + 다운, 궁 종료
+      seal: {
+        count: 3, src: 'assets/dong/seal.png',
+        fuse: 36,             // count 개가 쌓인 뒤 터지기까지 (0.6초). 그동안 인장 3개가 보인다
+        // 터질 때 배경에 잠깐 나타나는 그림 (render.js drawJudgeImage). w×h: 그리는 크기
+        judge: { src: 'assets/dong/judgement.jpg', w: 1280, h: 720, alpha: 0.5 }, // 화면 전체, 캐릭터 뒤. alpha: 그림 진하기
+      },
     },
   },
 

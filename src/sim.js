@@ -34,7 +34,7 @@ function createFighter(index, charId) {
     stun: 0, invuln: 0, airAttackUsed: false, throwDir: 1, crouchHit: false, hitLow: false, dashDir: 1, dashCd: 0,
     gauge: 0, ultTimer: 0, skillCd: 0, ultUsed: false, glitchHeal: 0, glitchGiven: 0, // ultUsed: 정화형 궁(OMEN)을 이번 라운드에 썼나 (라운드마다 새 fighter), glitch*: 해킹 회복 총량·이미 채운 양
     comboTaken: 0,
-    seals: 0, // DONG 궁: 상대에게 새긴 인장 수 (addSeal)
+    seals: 0, sealDmg: 0, sealFuse: 0, // DONG 궁: 상대에게 새긴 인장 수와 그 타격들의 피해 합 (addSeal), 다 쌓인 뒤 터지기까지 남은 프레임 (updateSeals)
     prev: neutralInput(), press, used, grabUsed: -1000,
   };
 }
@@ -101,7 +101,7 @@ function toggleUltLock(state, index) {
     f.ultTimer = charOf(f).ult.duration;
     emit(state, 'ult', { who: f.index, x: f.x, y: 200, text: charOf(f).ult.name });
   } else if (f.ultTimer > 0) {
-    f.ultTimer = 0; f.seals = 0;
+    f.ultTimer = 0; f.seals = 0; f.sealDmg = 0; f.sealFuse = 0;
     emit(state, 'ultEnd', { who: f.index, x: f.x, y: 180 });
   }
 }
@@ -175,18 +175,37 @@ function addGauge(f, amount) {
   f.gauge = Math.min(TUNING.ultGauge.max, f.gauge + amount * (charOf(f).ult.gaugeMul || 1));
 }
 
-// 인장 (ult.seal, DONG): 궁 중에 맞힐 때마다 +1 (막히면 부르지 않음). count 개가 되는 즉시 터진다 —
-// 방어 배율을 거치지 않는 고정 피해라 가드·피해 감소와 상관없이 들어가고, 터지면 궁이 끝난다
-function addSeal(state, a, d) {
+// 인장 (ult.seal, DONG): 궁 중에 맞힐 때마다 +1 (막히면 부르지 않음). count 개가 되면 fuse 프레임 뒤에 터진다 —
+// 방어 배율을 거치지 않는 피해라 가드·피해 감소와 상관없이 들어가고, 터지면 궁이 끝난다
+function addSeal(a, dmg) {
   const S = charOf(a).ult.seal;
-  if (!S || !ultActive(a)) return;
+  if (!S || !ultActive(a) || a.sealFuse) return;
+  a.sealDmg += dmg;
   if (++a.seals < S.count) return;
-  const dmg = Math.round(statOf(a.charId, 'attack') * S.power);
-  d.hp -= dmg;
-  a.seals = 0;
-  a.ultTimer = 0;
-  emit(state, 'sealBurst', { who: a.index, target: d.index, x: d.x, y: d.y + 90, dmg });
-  emit(state, 'ultEnd', { who: a.index, x: a.x, y: 180 });
+  a.sealFuse = S.fuse;
+  a.ultTimer = Math.max(a.ultTimer, S.fuse + 1); // 터지기 전에 궁 시간이 끝나지 않게
+}
+
+// 명중 처리 뒤에 두 사람을 차례로 (피해는 상대에게만 가므로 순서와 상관없음).
+// 터지면 상대는 무조건 뒤로 넘어진다. 던지기·해킹(OMEN) 중에는 그 동작이 끝날 때까지 기다린다 (끊으면 던져지던 쪽이 멈춰 버림)
+function updateSeals(state) {
+  for (const a of state.fighters) {
+    if (!a.sealFuse) continue;
+    const d = state.fighters[1 - a.index];
+    if (a.sealFuse === 1 && [a.st, d.st].some((s) => s === 'throw' || s === 'thrown' || s === 'glitch')) {
+      a.ultTimer = Math.max(a.ultTimer, 2);
+      continue;
+    }
+    if (--a.sealFuse) continue;
+    const dmg = a.sealDmg; // 인장을 새긴 타격들이 실제로 입힌 피해를 한 번 더
+    d.hp -= dmg;
+    knockDown(d, Math.sign(d.x - a.x) || a.facing);
+    a.seals = 0;
+    a.sealDmg = 0;
+    a.ultTimer = 0;
+    emit(state, 'sealBurst', { who: a.index, target: d.index, x: d.x, y: d.y + 90, dmg });
+    emit(state, 'ultEnd', { who: a.index, x: a.x, y: 180 });
+  }
 }
 
 function passiveHook(f, name) {
@@ -339,7 +358,7 @@ function updateFighter(state, f, opp, inp) {
   }
   else if (f.ultTimer > 0) {
     f.ultTimer--;
-    if (f.ultTimer === 0) { f.seals = 0; emit(state, 'ultEnd', { who: f.index, x: f.x, y: 180 }); }
+    if (f.ultTimer === 0) { f.seals = 0; f.sealDmg = 0; emit(state, 'ultEnd', { who: f.index, x: f.x, y: 180 }); }
   }
   f.sf++;
 
@@ -393,7 +412,7 @@ function startUlt(state, f, opp) {
   consume(f, 'ult');
   if (!isSkillUlt(f)) f.ultTimer = c.ult.duration;
   f.gauge = 0;
-  f.seals = 0;
+  f.seals = 0; f.sealDmg = 0; f.sealFuse = 0;
   if (c.ult.onStart) c.ult.onStart(f);
   if (c.ult.escape) { // 맞던·넘어지던·잡히던 상태를 모두 끊는다. 공중이면 그대로 떨어지며 구른다 (physics: y > 0 이면 중력)
     faceOpponent(f, opp);
@@ -668,7 +687,7 @@ function doThrow(state, f, opp, inp) {
     opp.hp -= dmg;
     passiveHook(opp, 'onHit');
     addGauge(f, TUNING.ultGauge.onHit);
-    addSeal(state, f, opp);
+    addSeal(f, dmg);
     opp.comboTaken = 1;
     opp.x = f.x + f.throwDir * T.throw.landDistance;
     clampToStage(opp);
@@ -812,13 +831,12 @@ function applyOutcome(state, a, d, o) {
     if (healed > 0) emit(state, 'heal', { who: a.index, x: a.x, y: 200, amount: healed });
   }
   d.comboTaken++;
-  addSeal(state, a, d); // 게이지 뒤에: 터뜨린 타격으로는 게이지가 차지 않는다
+  addSeal(a, o.dmg); // 게이지 뒤에: 터뜨린 타격으로는 게이지가 차지 않는다
 
   if (o.armored) {
     emit(state, 'armor', { who: d.index, x: fx, y: o.hitY, dmg: o.dmg });
   } else if (o.knockdown) {
-    d.st = 'knockdown'; d.sf = 0; d.move = null; d.stun = 0;
-    d.vx = dir * T.knockdown.vx; d.vy = Math.max(d.vy, 0) * 0.3 + T.knockdown.vy * 0.6;
+    knockDown(d, dir);
   } else {
     d.st = 'hitstun'; d.sf = 0; d.move = null; d.stun = m.hitstun; d.vx = 0;
     d.crouchHit = o.crouching; // 앉은 채 맞으면 앉은 판정 그대로
@@ -829,6 +847,13 @@ function applyOutcome(state, a, d, o) {
   const heavy = !!(m.heavy || o.knockdown);
   state.hitstop = Math.max(state.hitstop, o.crush ? T.hitstop.crush : heavy ? T.hitstop.heavy : T.hitstop.hit);
   emit(state, 'hit', { who: a.index, x: fx, y: o.hitY, dmg: o.dmg, crush: o.crush, category: m.category, combo: d.comboTaken, dir, heavy, knockdown: !!o.knockdown });
+}
+
+// dir 쪽으로 날아가 다운 (점프 중에 맞았을 때와 같음)
+function knockDown(d, dir) {
+  const K = TUNING.knockdown;
+  d.st = 'knockdown'; d.sf = 0; d.move = null; d.stun = 0; d.crouchHit = false; d.hitLow = false;
+  d.vx = dir * K.vx; d.vy = Math.max(d.vy, 0) * 0.3 + K.vy * 0.6;
 }
 
 function resolveHits(state, a, b) {
@@ -1034,6 +1059,7 @@ function step(state, inP1, inP2) {
   resolveHits(state, a, b);
   updateWaves(state);
   updateShots(state);
+  updateSeals(state);
   checkKO(state);
   updatePhase(state);
   return state;

@@ -117,8 +117,6 @@ function createRenderer(canvas) {
   };
   const TINTS = {
     ult: 'rgba(255,50,30,0.33)',
-    holy: 'rgba(255,210,90,0.3)', // DONG 궁 (ult.tint)
-    holyFlash: 'rgba(255,245,200,0.65)',
     flash: 'rgba(255,255,255,0.8)',
     block: 'rgba(110,225,255,0.45)',
     ghost: 'rgba(120,200,255,0.55)',
@@ -702,9 +700,9 @@ function createRenderer(canvas) {
     const s = set[sel.anim];
     if (!s) return false;
     let tint = null;
-    const ultTint = CHARACTERS[f.charId].ult.tint || 'ult', ultFlash = ultTint === 'ult' ? 'ultFlash' : ultTint + 'Flash';
-    if (f.ultTimer > 0 && !ultForm && !/^ult/.test(sel.anim)) tint = ultTint; // 궁 외형이 있으면 틴트 대신 외형으로 보여 준다
-    if (f.st === 'ultStart' && sel.anim !== 'ultCall' && !(f.ultTimer > 0 && sel.anim === 'ultTransform')) tint = (state.frame >> 1) % 2 ? ultFlash : ultTint;
+    const noTint = CHARACTERS[f.charId].ult.noTint; // DONG: 몸 색을 바꾸지 않음
+    if (!noTint && f.ultTimer > 0 && !ultForm && !/^ult/.test(sel.anim)) tint = 'ult'; // 궁 외형이 있으면 빨간 틴트 대신 외형으로 보여 준다
+    if (!noTint && f.st === 'ultStart' && sel.anim !== 'ultCall' && !(f.ultTimer > 0 && sel.anim === 'ultTransform')) tint = (state.frame >> 1) % 2 ? 'ultFlash' : 'ult';
     if (f.st === 'hitstun' && f.sf < 4) tint = 'flash';
     if (f.st === 'blockstun' && f.sf < 4) tint = 'block';
     const img = spriteImage(s, tint);
@@ -845,17 +843,21 @@ function createRenderer(canvas) {
           }
           hitSpark(x, y, col, 110, 14, 18);
           burst(x, y, col, 40, 10, 6);
-          floatText(e.text + '!', x, y - 60, col, 48, 80, true);
+          if (!(lastState && CHARACTERS[lastState.fighters[e.who].charId].ult.noShout)) floatText(e.text + '!', x, y - 60, col, 48, 80, true);
           shake(12); flash(col, 0.35); zoom(0.05, x, y);
           if (lastState) startCutin(lastState.fighters[e.who]);
           break;
         }
-        case 'sealBurst': { // DONG 인장 폭발: 하늘에서 빛기둥
-          pillars.push({ x, life: 1 });
+        case 'sealBurst': { // DONG 인장 폭발: 위에 그림이 나타나고 그 아래로 빛줄기
+          if (lastState) {
+            const S = CHARACTERS[lastState.fighters[e.who].charId].ult.seal;
+            judgements.push({ x, life: 1, J: S.judge });
+            shatterSeals(lastState.fighters[e.target], S);
+          }
           hitSpark(x, y, '#ffe9a8', 110, 12, 18);
           burst(x, y, '#e8c568', 34, 10, 6);
           burst(x, sy(6), '#fff6d8', 18, 8, 4);
-          floatText('심판! ' + e.dmg, x, y - 90, '#ffe27a', 48, 70, true);
+          floatText(String(e.dmg), x, y - 20, '#ffd60a', 36, 40, true); // 다른 타격처럼 피해 숫자만
           shake(14); flash('#fff3c4', 0.4); zoom(0.06, x, y);
           break;
         }
@@ -1447,7 +1449,7 @@ function createRenderer(canvas) {
       const T = CUTIN.in + CUTIN.hold + CUTIN.out;
       c.t += k;
       let a = CUTIN.peak, rise = 0;
-      const ox = Math.round(f.x - CUTIN.w * CUTIN.face[0]), oy = Math.round(sy(CUTIN.headY) - CUTIN_H * CUTIN.face[1]);
+      const ox = Math.round(f.x - CUTIN.w * CUTIN.face[0]), oy = Math.round(sy(CHARACTERS[f.charId].sprite.cutinY || CUTIN.headY) - CUTIN_H * CUTIN.face[1]);
       if (c.t < CUTIN.in) a *= c.t / CUTIN.in;
       else if (c.t > CUTIN.in + CUTIN.hold) {
         const p = Math.min(1, (c.t - CUTIN.in - CUTIN.hold) / CUTIN.out);
@@ -1482,45 +1484,89 @@ function createRenderer(canvas) {
     }
   }
 
-  // ---------- DONG 인장: 상대 머리 위 칸과 폭발 빛기둥 (렌더 전용) ----------
-  const pillars = []; // { x, life }
-  function drawPillars(k) {
-    for (const p of pillars) {
-      p.life -= 0.028 * k;
+  // ---------- DONG 인장: 상대 머리 위 칸과 폭발 연출 (렌더 전용) ----------
+  const judgements = []; // { x, life, J: ult.seal.judge }
+  const judgeAlpha = (p) => Math.min(1, p.life * 2); // 피해가 들어가는 프레임에 바로 나타나고, 천천히 녹아 없어짐
+  // 그림: 화면 가운데에 크게, 캐릭터보다 뒤 (싸움은 그대로 보인다)
+  function drawJudgeImage(k) {
+    for (const p of judgements) {
+      p.life -= 0.01 * k; // 약 1.7초
       if (p.life <= 0) continue;
-      const w = 30 + 90 * p.life, ground = sy(0);
-      for (const [mul, alpha, color] of [[1.6, 0.25, '#e8c568'], [1, 0.55, '#ffe9a8'], [0.4, 0.9, '#ffffff']]) {
-        ctx.globalAlpha = alpha * p.life;
+      const J = p.J, img = blastImage(J.src);
+      if (!img.complete || !img.naturalWidth) continue;
+      ctx.globalAlpha = judgeAlpha(p) * J.alpha;
+      ctx.drawImage(img, Math.round((W - J.w) / 2), Math.round((H - J.h) / 2), J.w, J.h);
+    }
+    ctx.globalAlpha = 1;
+    for (let i = judgements.length - 1; i >= 0; i--) if (judgements[i].life <= 0) judgements.splice(i, 1);
+  }
+  // 빛줄기: 맞은 상대 위에서 수직으로 은은하게 (캐릭터 앞)
+  function drawBeams() {
+    const ground = sy(0);
+    for (const p of judgements) {
+      for (const [top, bottom, alpha, color] of [[34, 130, 0.08, '#e8c568'], [20, 80, 0.12, '#ffe9a8'], [8, 30, 0.2, '#ffffff']]) {
+        ctx.globalAlpha = alpha * judgeAlpha(p);
         ctx.fillStyle = color;
-        ctx.fillRect(Math.round(p.x - (w * mul) / 2), 0, Math.round(w * mul), ground);
+        ctx.beginPath();
+        ctx.moveTo(p.x - top / 2, 0); ctx.lineTo(p.x + top / 2, 0);
+        ctx.lineTo(p.x + bottom / 2, ground); ctx.lineTo(p.x - bottom / 2, ground);
+        ctx.closePath(); ctx.fill();
       }
     }
     ctx.globalAlpha = 1;
-    for (let i = pillars.length - 1; i >= 0; i--) if (pillars[i].life <= 0) pillars.splice(i, 1);
   }
-  // 인장 궁이 켜져 있는 동안 상대 머리 위에 count 칸: 새긴 만큼 또렷하게, 나머지는 흐리게
-  function drawSeals(state) {
+  const SEAL = { size: 42, gap: 8 };
+  // 대상 머리 위에 인장 n 개를 가운데 정렬했을 때의 왼쪽 위 좌표
+  function sealLayout(d, n) {
+    const c = CHARACTERS[d.charId], hb = getHurtbox(d);
+    const spriteH = (c.sprite ? c.sprite.height : TUNING.body.standHeight) * bodyScale(d);
+    const top = isDownish(d) ? hb.y + hb.h : d.y + spriteH * (isCrouching(d) ? 0.68 : 1);
+    const left = Math.round(d.x - (n * SEAL.size + (n - 1) * SEAL.gap) / 2), y = Math.round(sy(top) - 90);
+    return [...Array(n).keys()].map((i) => ({ x: left + i * (SEAL.size + SEAL.gap), y }));
+  }
+  function drawSealBack(x, y, s) {
+    ctx.fillStyle = 'rgba(20,14,4,0.85)';
+    ctx.beginPath(); ctx.arc(x + s / 2, y + s / 2, s / 2 + 2, 0, Math.PI * 2); ctx.fill();
+  }
+  // 깨진 조각: 인장 하나를 3×3 으로 잘라 바깥으로 흩뿌린다
+  const shards = []; // { img, u, v, x, y, vx, vy, rot, vr, life }
+  function shatterSeals(d, S) {
+    const img = blastImage(S.src);
+    if (!img.complete || !img.naturalWidth) return;
+    const cell = SEAL.size / 3;
+    for (const p of sealLayout(d, S.count)) {
+      for (let u = 0; u < 3; u++) for (let v = 0; v < 3; v++) {
+        shards.push({ img, u, v, x: p.x + (u + 0.5) * cell, y: p.y + (v + 0.5) * cell,
+          vx: (u - 1) * 2.4 + (Math.random() - 0.5) * 2.5, vy: (v - 1) * 2 - 2 - Math.random() * 2,
+          rot: 0, vr: (Math.random() - 0.5) * 0.3, life: 1 });
+      }
+      burst(p.x + SEAL.size / 2, p.y + SEAL.size / 2, '#ffe9a8', 6, 5, 3);
+    }
+  }
+  // 상대 머리 위 인장: 맞힐 때마다 하나씩 생긴다 (빈 칸은 그리지 않음). 터지면 조각이 흩어진다
+  function drawSeals(state, k) {
     for (const f of state.fighters) {
       const S = CHARACTERS[f.charId].ult.seal;
-      if (!S || !(f.ultTimer > 0)) continue;
+      if (!S || !f.seals) continue;
       const img = blastImage(S.src);
       if (!img.complete || !img.naturalWidth) continue;
-      const d = state.fighters[1 - f.index], c = CHARACTERS[d.charId];
-      const hb = getHurtbox(d);
-      const spriteH = (c.sprite ? c.sprite.height : TUNING.body.standHeight) * bodyScale(d);
-      const top = isDownish(d) ? hb.y + hb.h : d.y + spriteH * (isCrouching(d) ? 0.68 : 1);
-      const size = 42, gap = 8, y = Math.round(sy(top) - 90);
-      let x = Math.round(d.x - (S.count * size + (S.count - 1) * gap) / 2);
-      for (let i = 0; i < S.count; i++, x += size + gap) {
-        const on = i < f.seals;
-        ctx.globalAlpha = 1; // 어두운 받침: 밝은 배경에서도 칸이 보이게
-        ctx.fillStyle = on ? 'rgba(20,14,4,0.85)' : 'rgba(10,12,20,0.55)';
-        ctx.beginPath(); ctx.arc(x + size / 2, y + size / 2, size / 2 + 2, 0, Math.PI * 2); ctx.fill();
-        ctx.globalAlpha = on ? 1 : 0.3;
-        ctx.drawImage(img, x, y, size, size);
+      for (const p of sealLayout(state.fighters[1 - f.index], f.seals)) {
+        drawSealBack(p.x, p.y, SEAL.size);
+        ctx.drawImage(img, p.x, p.y, SEAL.size, SEAL.size);
       }
     }
-    ctx.globalAlpha = 1;
+    const cell = SEAL.size / 3;
+    for (const s of shards) {
+      s.x += s.vx * k; s.y += s.vy * k; s.vy += 0.25 * k; s.rot += s.vr * k; s.life -= 0.022 * k;
+      if (s.life <= 0) continue;
+      const sw = s.img.naturalWidth / 3, sh = s.img.naturalHeight / 3;
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, s.life * 1.6);
+      ctx.translate(s.x, s.y); ctx.rotate(s.rot);
+      ctx.drawImage(s.img, s.u * sw, s.v * sh, sw, sh, -cell / 2, -cell / 2, cell, cell);
+      ctx.restore();
+    }
+    for (let i = shards.length - 1; i >= 0; i--) if (shards[i].life <= 0) shards.splice(i, 1);
   }
 
   // 머리 위 1P / 2P 화살표. 색은 내 캐릭터 파랑, 상대 빨강 (opts.me = 내 자리, 2026-11-29). 글자 1P/2P 는 자리 그대로
@@ -1923,6 +1969,7 @@ function createRenderer(canvas) {
     }
     drawStage(state);
     drawCutin(state, k);
+    drawJudgeImage(k);
     // 던져지는 쪽은 맨 위 (던지기 그림에서 상대를 지운 자리를 덮는다), 공격 중인 쪽은 그 아래
     const layer = (f) => (f.st === 'thrown' ? 2 : f.st === 'attack' || f.st === 'airAttack' ? 1 : 0);
     const order = [...state.fighters].sort((a, b) => layer(a) - layer(b));
@@ -1934,9 +1981,9 @@ function createRenderer(canvas) {
     drawWaves(state, opts);
     drawShots(state, opts);
     drawBolts(state);
-    drawPillars(k);
+    drawBeams();
     for (const f of state.fighters) drawMarker(state, f, opts);
-    drawSeals(state);
+    drawSeals(state, k);
     for (const p of fx.particles) {
       ctx.globalAlpha = Math.max(0, p.life);
       ctx.fillStyle = p.color;
@@ -2068,7 +2115,7 @@ function createRenderer(canvas) {
       const v = c.ult && c.ult.execute && execVideos[c.ult.execute.videoSrc];
       if (v) { wantVideo(v); waits.push(() => v.readyState >= 2 || !!v.error); }
       const seal = c.ult && c.ult.seal;
-      if (seal) { const img = blastImage(seal.src); waits.push(() => img.complete); }
+      if (seal) for (const src of [seal.src, seal.judge.src]) { const img = blastImage(src); waits.push(() => img.complete); }
       const ex = c.ult && c.ult.execute && c.ult.execute.explosion;
       if (ex) { const img = blastImage(ex.src); waits.push(() => img.complete); }
     }
@@ -2083,7 +2130,7 @@ function createRenderer(canvas) {
     fx.flash = { a: 0, color: '#fff' }; fx.zoom = { amt: 0, x: 0, y: 0 };
     fx.lagHp = [TUNING.maxHp, TUNING.maxHp]; fx.comboSeen = [0, 0]; fx.comboPop = [0, 0];
     trails[0].length = 0; trails[1].length = 0;
-    pillars.length = 0;
+    judgements.length = 0; shards.length = 0;
   }
 
   // KO 슬로모션 동안 시뮬레이션 진행 속도 배율

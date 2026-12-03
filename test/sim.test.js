@@ -936,9 +936,10 @@ function dongSetup(dist = 90) {
 const jab = (t) => [t === 0 ? 'j' : '', ''];
 const bursts = (ev) => ev.filter((e) => e.type === 'sealBurst');
 
-test('DONG: 체력 1100, 공격력 40, I 로 궁을 켜면 10초', () => {
+test('DONG: 체력 1000, 공격력 40, I 로 궁을 켜면 10초', () => {
   const st = G.createState({ mode: 'practice', p1: 'DONG', p2: 'JIN' });
-  assert.strictEqual(P1(st).hp, 1100);
+  assert.strictEqual(P1(st).hp, 1000);
+  assert.strictEqual(G.CHARACTERS.DONG.ult.name, 'SEAL of LEE');
   assert.strictEqual(G.CHARACTERS.DONG.stats.attack, 40);
   P1(st).gauge = 100;
   run(st, 1, () => ['i', '']);
@@ -963,32 +964,78 @@ test('DONG: 막히면 인장이 안 쌓임', () => {
   assert.strictEqual(P2(st).hp, 1000);
 });
 
-test('DONG: 3타를 다 맞히면 150 + 폭발 100, 궁이 끝나고 인장은 0', () => {
+test('DONG: 3타를 다 맞히면 150 + 폭발로 150 한 번 더, 궁이 끝나고 인장은 0', () => {
   const st = dongSetup();
   const ev = run(st, 90, (t) => [t % 4 === 0 && t < 40 ? 'j' : '', '']);
-  assert.strictEqual(P2(st).hp, 1000 - 150 - 100);
+  assert.strictEqual(P2(st).hp, 1000 - 150 - 150);
   assert.strictEqual(bursts(ev).length, 1);
-  assert.strictEqual(bursts(ev)[0].dmg, 100);
+  assert.strictEqual(bursts(ev)[0].dmg, 150);
+  assert.strictEqual(P1(st).sealDmg, 0);
   assert.strictEqual(ev.filter((e) => e.type === 'ultEnd').length, 1);
   assert.strictEqual(P1(st).ultTimer, 0);
   assert.strictEqual(P1(st).seals, 0);
   assert.strictEqual(P1(st).gauge, 0, '터뜨린 타격으로는 게이지가 안 참');
 });
 
-test('DONG: 폭발은 피해 감소(JIN 궁)를 무시하고 100', () => {
+test('DONG: 폭발은 실제로 입힌 피해를 그대로 (JIN 궁에 줄어든 값, 다시 줄지 않음)', () => {
   const st = dongSetup();
   P1(st).seals = 2;
   P2(st).ultTimer = 600;
-  const ev = run(st, 30, jab);
-  assert.strictEqual(bursts(ev)[0].dmg, 100);
-  assert.strictEqual(P2(st).hp, 1000 - Math.round(40 * 0.7) - 100);
+  P1(st).sealDmg = 56; // 앞선 두 대 (28 × 2)
+  const ev = run(st, 80, jab); // 잽 40 × 0.7 = 28
+  assert.strictEqual(bursts(ev)[0].dmg, 84);
+  assert.strictEqual(P2(st).hp, 1000 - 28 - 84);
 });
 
-test('DONG: 잡기도 인장 1개, 3번째면 던진 순간 폭발', () => {
+test('DONG: 잡기도 인장 1개, 3번째면 터짐', () => {
   const st = dongSetup(60);
   P1(st).seals = 2;
-  const ev = run(st, 70, (t) => [t === 0 ? 'jk' : '', '']);
+  const ev = run(st, 130, (t) => [t === 0 ? 'jk' : '', '']);
   assert.strictEqual(bursts(ev).length, 1);
+  assert.strictEqual(P2(st).hp, 1000 - 120 - 120);
+});
+
+test('DONG: 3번째 인장은 잠깐 보였다가 터짐 — 그동안은 피해 없음, 궁이 곧 끝날 때여도 터짐', () => {
+  const st = dongSetup();
+  P1(st).seals = 2;
+  P1(st).ultTimer = 12; // 잽이 닿자마자 궁 시간이 다 될 상황
+  const early = run(st, 20, jab);
+  assert.strictEqual(P1(st).seals, 3);
+  assert.strictEqual(bursts(early).length, 0);
+  assert.strictEqual(P2(st).hp, 960);
+  const late = run(st, G.CHARACTERS.DONG.ult.seal.fuse + 20);
+  assert.strictEqual(bursts(late).length, 1);
+  assert.strictEqual(P2(st).hp, 920); // 잽 40 을 한 번 더
+  assert.strictEqual(P1(st).ultTimer, 0);
+  assert.strictEqual(P1(st).seals, 0);
+});
+
+test('DONG: 터지면 상대는 뒤로 날아가 다운 (슈퍼아머여도)', () => {
+  const st = dongSetup();
+  P1(st).seals = 2;
+  P2(st).ultTimer = 600; // JIN 궁: 슈퍼아머
+  let at = null;
+  for (let t = 0; t < 90 && !at; t++) {
+    const x = P2(st).x;
+    run(st, 1, () => [t === 0 ? 'j' : '', '']);
+    if (bursts(st.events).length) at = { x };
+  }
+  assert.ok(at);
+  assert.strictEqual(P2(st).st, 'knockdown');
+  run(st, 20);
+  assert.ok(P2(st).x > at.x, '공격자 반대쪽으로 날아감');
+  run(st, 30);
+  assert.strictEqual(P2(st).st, 'down');
+});
+
+test('DONG: 잡는 중에 터질 차례가 되면 던지기가 끝난 뒤에 터짐 (잡기 피해도 그대로)', () => {
+  const st = dongSetup(60);
+  P1(st).seals = 3;
+  P1(st).sealFuse = 12; // 잡기(7프레임) 로 붙잡고 있는 동안 0 이 됨
+  P1(st).sealDmg = 100; // 터지길 기다리는 중의 잡기 피해는 더해지지 않음
+  const ev = run(st, 130, (t) => [t === 0 ? 'jk' : '', '']);
+  const order = ev.filter((e) => e.type === 'throw' || e.type === 'sealBurst').map((e) => e.type);
+  assert.deepStrictEqual([...order], ['throw', 'sealBurst']);
   assert.strictEqual(P2(st).hp, 1000 - 120 - 100);
 });
 
@@ -996,9 +1043,11 @@ test('DONG: 10초 안에 3개를 못 채우면 인장은 사라짐', () => {
   const st = dongSetup();
   run(st, 30, jab);
   assert.strictEqual(P1(st).seals, 1);
+  assert.strictEqual(P1(st).sealDmg, 40);
   run(st, 600);
   assert.strictEqual(P1(st).ultTimer, 0);
   assert.strictEqual(P1(st).seals, 0);
+  assert.strictEqual(P1(st).sealDmg, 0);
 });
 
 test('DONG: 게이지 1.5배 (맞힘 15), 라운드가 바뀌면 인장 0', () => {

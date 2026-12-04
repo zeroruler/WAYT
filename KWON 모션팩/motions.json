@@ -1,0 +1,4211 @@
+{
+  "baseHeight": 157,
+  "facing": "right",
+  "layout": "grid",
+  "frameWidth": 640,
+  "frameHeight": 256,
+  "columns": 3,
+  "pivotPxTopLeft": [
+    320,
+    252
+  ],
+  "pivotNormalizedTopLeft": [
+    0.5,
+    0.984375
+  ],
+  "pivotNormalizedBottomLeft": [
+    0.5,
+    0.015625
+  ],
+  "scriptedPair": [
+    "JIN-grab-success-thrower",
+    "JIN-grab-success-receiver"
+  ],
+  "scriptedPairReceiverInFrontAtFrames": [
+    4
+  ],
+  "motions": [
+    {
+      "name": "대기",
+      "file": "시트/JIN-idle.png",
+      "preview": "미리보기/JIN-idle.gif",
+      "frameWidth": 640,
+      "frameHeight": 256,
+      "frames": 6,
+      "bounds": [
+        [
+          267,
+          95,
+          105,
+          157
+        ],
+        [
+          267,
+          100,
+          105,
+          152
+        ],
+        [
+          267,
+          106,
+          105,
+          146
+        ],
+        [
+          268,
+          114,
+          104,
+          138
+        ],
+        [
+          267,
+          106,
+          105,
+          146
+        ],
+        [
+          267,
+          100,
+          105,
+          152
+        ]
+      ],
+      "groundY": 252,
+      "previewFrameMs": [
+        120,
+        120,
+        120,
+        120,
+        120,
+        120
+      ],
+      "loopMotion": true,
+      "columns": 3,
+      "frameData": [
+        {
+          "frame": 1,
+          "file": "개별 프레임/JIN-idle/01.png",
+          "sheetRect": [
+            0,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            95,
+            105,
+            157
+          ],
+          "previewMs": 120
+        },
+        {
+          "frame": 2,
+          "file": "개별 프레임/JIN-idle/02.png",
+          "sheetRect": [
+            640,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            100,
+            105,
+            152
+          ],
+          "previewMs": 120
+        },
+        {
+          "frame": 3,
+          "file": "개별 프레임/JIN-idle/03.png",
+          "sheetRect": [
+            1280,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            106,
+            105,
+            146
+          ],
+          "previewMs": 120
+        },
+        {
+          "frame": 4,
+          "file": "개별 프레임/JIN-idle/04.png",
+          "sheetRect": [
+            0,
+            256,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            268,
+            114,
+            104,
+            138
+          ],
+          "previewMs": 120
+        },
+        {
+          "frame": 5,
+          "file": "개별 프레임/JIN-idle/05.png",
+          "sheetRect": [
+            640,
+            256,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            106,
+            105,
+            146
+          ],
+          "previewMs": 120
+        },
+        {
+          "frame": 6,
+          "file": "개별 프레임/JIN-idle/06.png",
+          "sheetRect": [
+            1280,
+            256,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            100,
+            105,
+            152
+          ],
+          "previewMs": 120
+        }
+      ]
+    },
+    {
+      "name": "전진",
+      "file": "시트/JIN-walk-forward.png",
+      "preview": "미리보기/JIN-walk-forward.gif",
+      "frameWidth": 640,
+      "frameHeight": 256,
+      "frames": 4,
+      "bounds": [
+        [
+          262,
+          99,
+          116,
+          153
+        ],
+        [
+          272,
+          99,
+          86,
+          153
+        ],
+        [
+          291,
+          99,
+          62,
+          153
+        ],
+        [
+          280,
+          98,
+          75,
+          154
+        ]
+      ],
+      "groundY": 252,
+      "previewFrameMs": [
+        120,
+        120,
+        120,
+        120
+      ],
+      "loopMotion": true,
+      "columns": 3,
+      "frameData": [
+        {
+          "frame": 1,
+          "file": "개별 프레임/JIN-walk-forward/01.png",
+          "sheetRect": [
+            0,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            262,
+            99,
+            116,
+            153
+          ],
+          "previewMs": 120
+        },
+        {
+          "frame": 2,
+          "file": "개별 프레임/JIN-walk-forward/02.png",
+          "sheetRect": [
+            640,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            272,
+            99,
+            86,
+            153
+          ],
+          "previewMs": 120
+        },
+        {
+          "frame": 3,
+          "file": "개별 프레임/JIN-walk-forward/03.png",
+          "sheetRect": [
+            1280,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            291,
+            99,
+            62,
+            153
+          ],
+          "previewMs": 120
+        },
+        {
+          "frame": 4,
+          "file": "개별 프레임/JIN-walk-forward/04.png",
+          "sheetRect": [
+            0,
+            256,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            280,
+            98,
+            75,
+            154
+          ],
+          "previewMs": 120
+        }
+      ]
+    },
+    {
+      "name": "후퇴",
+      "file": "시트/JIN-walk-backward.png",
+      "preview": "미리보기/JIN-walk-backward.gif",
+      "frameWidth": 640,
+      "frameHeight": 256,
+      "frames": 4,
+      "bounds": [
+        [
+          261,
+          98,
+          101,
+          154
+        ],
+        [
+          261,
+          98,
+          116,
+          154
+        ],
+        [
+          280,
+          98,
+          81,
+          154
+        ],
+        [
+          284,
+          98,
+          75,
+          154
+        ]
+      ],
+      "groundY": 252,
+      "previewFrameMs": [
+        120,
+        120,
+        120,
+        120
+      ],
+      "loopMotion": true,
+      "columns": 3,
+      "frameData": [
+        {
+          "frame": 1,
+          "file": "개별 프레임/JIN-walk-backward/01.png",
+          "sheetRect": [
+            0,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            261,
+            98,
+            101,
+            154
+          ],
+          "previewMs": 120
+        },
+        {
+          "frame": 2,
+          "file": "개별 프레임/JIN-walk-backward/02.png",
+          "sheetRect": [
+            640,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            261,
+            98,
+            116,
+            154
+          ],
+          "previewMs": 120
+        },
+        {
+          "frame": 3,
+          "file": "개별 프레임/JIN-walk-backward/03.png",
+          "sheetRect": [
+            1280,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            280,
+            98,
+            81,
+            154
+          ],
+          "previewMs": 120
+        },
+        {
+          "frame": 4,
+          "file": "개별 프레임/JIN-walk-backward/04.png",
+          "sheetRect": [
+            0,
+            256,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            284,
+            98,
+            75,
+            154
+          ],
+          "previewMs": 120
+        }
+      ]
+    },
+    {
+      "name": "앉아 전진",
+      "file": "시트/JIN-crouch-walk-forward.png",
+      "preview": "미리보기/JIN-crouch-walk-forward.gif",
+      "frameWidth": 640,
+      "frameHeight": 256,
+      "frames": 4,
+      "bounds": [
+        [
+          261,
+          154,
+          106,
+          98
+        ],
+        [
+          267,
+          154,
+          102,
+          98
+        ],
+        [
+          261,
+          154,
+          115,
+          98
+        ],
+        [
+          271,
+          154,
+          89,
+          98
+        ]
+      ],
+      "groundY": 252,
+      "previewFrameMs": [
+        130,
+        130,
+        130,
+        130
+      ],
+      "loopMotion": true,
+      "columns": 3,
+      "frameData": [
+        {
+          "frame": 1,
+          "file": "개별 프레임/JIN-crouch-walk-forward/01.png",
+          "sheetRect": [
+            0,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            261,
+            154,
+            106,
+            98
+          ],
+          "previewMs": 130
+        },
+        {
+          "frame": 2,
+          "file": "개별 프레임/JIN-crouch-walk-forward/02.png",
+          "sheetRect": [
+            640,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            154,
+            102,
+            98
+          ],
+          "previewMs": 130
+        },
+        {
+          "frame": 3,
+          "file": "개별 프레임/JIN-crouch-walk-forward/03.png",
+          "sheetRect": [
+            1280,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            261,
+            154,
+            115,
+            98
+          ],
+          "previewMs": 130
+        },
+        {
+          "frame": 4,
+          "file": "개별 프레임/JIN-crouch-walk-forward/04.png",
+          "sheetRect": [
+            0,
+            256,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            271,
+            154,
+            89,
+            98
+          ],
+          "previewMs": 130
+        }
+      ]
+    },
+    {
+      "name": "앉아 후퇴",
+      "file": "시트/JIN-crouch-walk-backward.png",
+      "preview": "미리보기/JIN-crouch-walk-backward.gif",
+      "frameWidth": 640,
+      "frameHeight": 256,
+      "frames": 4,
+      "bounds": [
+        [
+          280,
+          154,
+          78,
+          98
+        ],
+        [
+          262,
+          154,
+          96,
+          98
+        ],
+        [
+          261,
+          156,
+          108,
+          96
+        ],
+        [
+          279,
+          154,
+          78,
+          98
+        ]
+      ],
+      "groundY": 252,
+      "previewFrameMs": [
+        130,
+        130,
+        130,
+        130
+      ],
+      "loopMotion": true,
+      "columns": 3,
+      "frameData": [
+        {
+          "frame": 1,
+          "file": "개별 프레임/JIN-crouch-walk-backward/01.png",
+          "sheetRect": [
+            0,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            280,
+            154,
+            78,
+            98
+          ],
+          "previewMs": 130
+        },
+        {
+          "frame": 2,
+          "file": "개별 프레임/JIN-crouch-walk-backward/02.png",
+          "sheetRect": [
+            640,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            262,
+            154,
+            96,
+            98
+          ],
+          "previewMs": 130
+        },
+        {
+          "frame": 3,
+          "file": "개별 프레임/JIN-crouch-walk-backward/03.png",
+          "sheetRect": [
+            1280,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            261,
+            156,
+            108,
+            96
+          ],
+          "previewMs": 130
+        },
+        {
+          "frame": 4,
+          "file": "개별 프레임/JIN-crouch-walk-backward/04.png",
+          "sheetRect": [
+            0,
+            256,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            279,
+            154,
+            78,
+            98
+          ],
+          "previewMs": 130
+        }
+      ]
+    },
+    {
+      "name": "전방 대시",
+      "file": "시트/JIN-dash-forward.png",
+      "preview": "미리보기/JIN-dash-forward.gif",
+      "frameWidth": 640,
+      "frameHeight": 256,
+      "frames": 6,
+      "bounds": [
+        [
+          267,
+          95,
+          105,
+          157
+        ],
+        [
+          273,
+          113,
+          92,
+          139
+        ],
+        [
+          245,
+          112,
+          121,
+          140
+        ],
+        [
+          221,
+          128,
+          177,
+          124
+        ],
+        [
+          260,
+          109,
+          118,
+          143
+        ],
+        [
+          267,
+          95,
+          105,
+          157
+        ]
+      ],
+      "groundY": 252,
+      "previewFrameMs": [
+        250,
+        60,
+        40,
+        60,
+        70,
+        350
+      ],
+      "loopMotion": false,
+      "previewOffsetX": [
+        0,
+        0,
+        20,
+        63,
+        83,
+        88
+      ],
+      "columns": 3,
+      "frameData": [
+        {
+          "frame": 1,
+          "file": "개별 프레임/JIN-dash-forward/01.png",
+          "sheetRect": [
+            0,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            95,
+            105,
+            157
+          ],
+          "previewMs": 250
+        },
+        {
+          "frame": 2,
+          "file": "개별 프레임/JIN-dash-forward/02.png",
+          "sheetRect": [
+            640,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            273,
+            113,
+            92,
+            139
+          ],
+          "previewMs": 60
+        },
+        {
+          "frame": 3,
+          "file": "개별 프레임/JIN-dash-forward/03.png",
+          "sheetRect": [
+            1280,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            245,
+            112,
+            121,
+            140
+          ],
+          "previewMs": 40
+        },
+        {
+          "frame": 4,
+          "file": "개별 프레임/JIN-dash-forward/04.png",
+          "sheetRect": [
+            0,
+            256,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            221,
+            128,
+            177,
+            124
+          ],
+          "previewMs": 60
+        },
+        {
+          "frame": 5,
+          "file": "개별 프레임/JIN-dash-forward/05.png",
+          "sheetRect": [
+            640,
+            256,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            260,
+            109,
+            118,
+            143
+          ],
+          "previewMs": 70
+        },
+        {
+          "frame": 6,
+          "file": "개별 프레임/JIN-dash-forward/06.png",
+          "sheetRect": [
+            1280,
+            256,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            95,
+            105,
+            157
+          ],
+          "previewMs": 350
+        }
+      ]
+    },
+    {
+      "name": "후방 대시",
+      "file": "시트/JIN-dash-backward.png",
+      "preview": "미리보기/JIN-dash-backward.gif",
+      "frameWidth": 640,
+      "frameHeight": 256,
+      "frames": 6,
+      "bounds": [
+        [
+          267,
+          95,
+          105,
+          157
+        ],
+        [
+          261,
+          102,
+          115,
+          150
+        ],
+        [
+          242,
+          102,
+          118,
+          150
+        ],
+        [
+          277,
+          90,
+          84,
+          135
+        ],
+        [
+          271,
+          102,
+          126,
+          150
+        ],
+        [
+          267,
+          95,
+          105,
+          157
+        ]
+      ],
+      "groundY": 252,
+      "previewFrameMs": [
+        250,
+        60,
+        40,
+        60,
+        70,
+        350
+      ],
+      "loopMotion": false,
+      "previewOffsetX": [
+        0,
+        0,
+        -20,
+        -63,
+        -83,
+        -88
+      ],
+      "columns": 3,
+      "frameData": [
+        {
+          "frame": 1,
+          "file": "개별 프레임/JIN-dash-backward/01.png",
+          "sheetRect": [
+            0,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            95,
+            105,
+            157
+          ],
+          "previewMs": 250
+        },
+        {
+          "frame": 2,
+          "file": "개별 프레임/JIN-dash-backward/02.png",
+          "sheetRect": [
+            640,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            261,
+            102,
+            115,
+            150
+          ],
+          "previewMs": 60
+        },
+        {
+          "frame": 3,
+          "file": "개별 프레임/JIN-dash-backward/03.png",
+          "sheetRect": [
+            1280,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            242,
+            102,
+            118,
+            150
+          ],
+          "previewMs": 40
+        },
+        {
+          "frame": 4,
+          "file": "개별 프레임/JIN-dash-backward/04.png",
+          "sheetRect": [
+            0,
+            256,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            277,
+            90,
+            84,
+            135
+          ],
+          "previewMs": 60
+        },
+        {
+          "frame": 5,
+          "file": "개별 프레임/JIN-dash-backward/05.png",
+          "sheetRect": [
+            640,
+            256,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            271,
+            102,
+            126,
+            150
+          ],
+          "previewMs": 70
+        },
+        {
+          "frame": 6,
+          "file": "개별 프레임/JIN-dash-backward/06.png",
+          "sheetRect": [
+            1280,
+            256,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            95,
+            105,
+            157
+          ],
+          "previewMs": 350
+        }
+      ]
+    },
+    {
+      "name": "가드 올리기",
+      "file": "시트/JIN-guard-up.png",
+      "preview": "미리보기/JIN-guard-up.gif",
+      "frameWidth": 640,
+      "frameHeight": 256,
+      "frames": 4,
+      "bounds": [
+        [
+          267,
+          95,
+          105,
+          157
+        ],
+        [
+          267,
+          95,
+          105,
+          157
+        ],
+        [
+          267,
+          95,
+          105,
+          157
+        ],
+        [
+          267,
+          97,
+          105,
+          155
+        ]
+      ],
+      "groundY": 252,
+      "previewFrameMs": [
+        80,
+        80,
+        80,
+        350
+      ],
+      "loopMotion": false,
+      "columns": 3,
+      "frameData": [
+        {
+          "frame": 1,
+          "file": "개별 프레임/JIN-guard-up/01.png",
+          "sheetRect": [
+            0,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            95,
+            105,
+            157
+          ],
+          "previewMs": 80
+        },
+        {
+          "frame": 2,
+          "file": "개별 프레임/JIN-guard-up/02.png",
+          "sheetRect": [
+            640,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            95,
+            105,
+            157
+          ],
+          "previewMs": 80
+        },
+        {
+          "frame": 3,
+          "file": "개별 프레임/JIN-guard-up/03.png",
+          "sheetRect": [
+            1280,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            95,
+            105,
+            157
+          ],
+          "previewMs": 80
+        },
+        {
+          "frame": 4,
+          "file": "개별 프레임/JIN-guard-up/04.png",
+          "sheetRect": [
+            0,
+            256,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            97,
+            105,
+            155
+          ],
+          "previewMs": 350
+        }
+      ]
+    },
+    {
+      "name": "가드 내리기",
+      "file": "시트/JIN-guard-down.png",
+      "preview": "미리보기/JIN-guard-down.gif",
+      "frameWidth": 640,
+      "frameHeight": 256,
+      "frames": 4,
+      "bounds": [
+        [
+          267,
+          97,
+          105,
+          155
+        ],
+        [
+          267,
+          95,
+          105,
+          157
+        ],
+        [
+          267,
+          95,
+          105,
+          157
+        ],
+        [
+          267,
+          95,
+          105,
+          157
+        ]
+      ],
+      "groundY": 252,
+      "previewFrameMs": [
+        80,
+        80,
+        80,
+        350
+      ],
+      "loopMotion": false,
+      "columns": 3,
+      "frameData": [
+        {
+          "frame": 1,
+          "file": "개별 프레임/JIN-guard-down/01.png",
+          "sheetRect": [
+            0,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            97,
+            105,
+            155
+          ],
+          "previewMs": 80
+        },
+        {
+          "frame": 2,
+          "file": "개별 프레임/JIN-guard-down/02.png",
+          "sheetRect": [
+            640,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            95,
+            105,
+            157
+          ],
+          "previewMs": 80
+        },
+        {
+          "frame": 3,
+          "file": "개별 프레임/JIN-guard-down/03.png",
+          "sheetRect": [
+            1280,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            95,
+            105,
+            157
+          ],
+          "previewMs": 80
+        },
+        {
+          "frame": 4,
+          "file": "개별 프레임/JIN-guard-down/04.png",
+          "sheetRect": [
+            0,
+            256,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            95,
+            105,
+            157
+          ],
+          "previewMs": 350
+        }
+      ]
+    },
+    {
+      "name": "앉기",
+      "file": "시트/JIN-crouch.png",
+      "preview": "미리보기/JIN-crouch.gif",
+      "frameWidth": 640,
+      "frameHeight": 256,
+      "frames": 4,
+      "bounds": [
+        [
+          267,
+          95,
+          105,
+          157
+        ],
+        [
+          267,
+          107,
+          105,
+          145
+        ],
+        [
+          267,
+          126,
+          105,
+          126
+        ],
+        [
+          267,
+          154,
+          105,
+          98
+        ]
+      ],
+      "groundY": 252,
+      "previewFrameMs": [
+        90,
+        80,
+        80,
+        350
+      ],
+      "loopMotion": false,
+      "columns": 3,
+      "frameData": [
+        {
+          "frame": 1,
+          "file": "개별 프레임/JIN-crouch/01.png",
+          "sheetRect": [
+            0,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            95,
+            105,
+            157
+          ],
+          "previewMs": 90
+        },
+        {
+          "frame": 2,
+          "file": "개별 프레임/JIN-crouch/02.png",
+          "sheetRect": [
+            640,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            107,
+            105,
+            145
+          ],
+          "previewMs": 80
+        },
+        {
+          "frame": 3,
+          "file": "개별 프레임/JIN-crouch/03.png",
+          "sheetRect": [
+            1280,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            126,
+            105,
+            126
+          ],
+          "previewMs": 80
+        },
+        {
+          "frame": 4,
+          "file": "개별 프레임/JIN-crouch/04.png",
+          "sheetRect": [
+            0,
+            256,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            154,
+            105,
+            98
+          ],
+          "previewMs": 350
+        }
+      ]
+    },
+    {
+      "name": "일어서기",
+      "file": "시트/JIN-stand-up.png",
+      "preview": "미리보기/JIN-stand-up.gif",
+      "frameWidth": 640,
+      "frameHeight": 256,
+      "frames": 4,
+      "bounds": [
+        [
+          267,
+          154,
+          105,
+          98
+        ],
+        [
+          267,
+          126,
+          105,
+          126
+        ],
+        [
+          267,
+          107,
+          105,
+          145
+        ],
+        [
+          267,
+          95,
+          105,
+          157
+        ]
+      ],
+      "groundY": 252,
+      "previewFrameMs": [
+        80,
+        80,
+        80,
+        350
+      ],
+      "loopMotion": false,
+      "columns": 3,
+      "frameData": [
+        {
+          "frame": 1,
+          "file": "개별 프레임/JIN-stand-up/01.png",
+          "sheetRect": [
+            0,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            154,
+            105,
+            98
+          ],
+          "previewMs": 80
+        },
+        {
+          "frame": 2,
+          "file": "개별 프레임/JIN-stand-up/02.png",
+          "sheetRect": [
+            640,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            126,
+            105,
+            126
+          ],
+          "previewMs": 80
+        },
+        {
+          "frame": 3,
+          "file": "개별 프레임/JIN-stand-up/03.png",
+          "sheetRect": [
+            1280,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            107,
+            105,
+            145
+          ],
+          "previewMs": 80
+        },
+        {
+          "frame": 4,
+          "file": "개별 프레임/JIN-stand-up/04.png",
+          "sheetRect": [
+            0,
+            256,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            95,
+            105,
+            157
+          ],
+          "previewMs": 350
+        }
+      ]
+    },
+    {
+      "name": "점프",
+      "file": "시트/JIN-jump.png",
+      "preview": "미리보기/JIN-jump.gif",
+      "frameWidth": 640,
+      "frameHeight": 256,
+      "frames": 11,
+      "bounds": [
+        [
+          267,
+          95,
+          105,
+          157
+        ],
+        [
+          274,
+          130,
+          92,
+          122
+        ],
+        [
+          282,
+          82,
+          75,
+          158
+        ],
+        [
+          282,
+          44,
+          75,
+          158
+        ],
+        [
+          285,
+          53,
+          69,
+          111
+        ],
+        [
+          285,
+          33,
+          69,
+          111
+        ],
+        [
+          285,
+          41,
+          69,
+          111
+        ],
+        [
+          283,
+          51,
+          74,
+          141
+        ],
+        [
+          283,
+          89,
+          74,
+          141
+        ],
+        [
+          274,
+          130,
+          92,
+          122
+        ],
+        [
+          267,
+          95,
+          105,
+          157
+        ]
+      ],
+      "groundY": 252,
+      "previewFrameMs": [
+        140,
+        80,
+        40,
+        50,
+        50,
+        80,
+        50,
+        50,
+        40,
+        80,
+        350
+      ],
+      "loopMotion": false,
+      "feetAboveGround": [
+        0,
+        0,
+        12,
+        50,
+        88,
+        108,
+        100,
+        60,
+        22,
+        0,
+        0
+      ],
+      "columns": 3,
+      "frameData": [
+        {
+          "frame": 1,
+          "file": "개별 프레임/JIN-jump/01.png",
+          "sheetRect": [
+            0,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            95,
+            105,
+            157
+          ],
+          "previewMs": 140
+        },
+        {
+          "frame": 2,
+          "file": "개별 프레임/JIN-jump/02.png",
+          "sheetRect": [
+            640,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            274,
+            130,
+            92,
+            122
+          ],
+          "previewMs": 80
+        },
+        {
+          "frame": 3,
+          "file": "개별 프레임/JIN-jump/03.png",
+          "sheetRect": [
+            1280,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            282,
+            82,
+            75,
+            158
+          ],
+          "previewMs": 40
+        },
+        {
+          "frame": 4,
+          "file": "개별 프레임/JIN-jump/04.png",
+          "sheetRect": [
+            0,
+            256,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            282,
+            44,
+            75,
+            158
+          ],
+          "previewMs": 50
+        },
+        {
+          "frame": 5,
+          "file": "개별 프레임/JIN-jump/05.png",
+          "sheetRect": [
+            640,
+            256,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            285,
+            53,
+            69,
+            111
+          ],
+          "previewMs": 50
+        },
+        {
+          "frame": 6,
+          "file": "개별 프레임/JIN-jump/06.png",
+          "sheetRect": [
+            1280,
+            256,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            285,
+            33,
+            69,
+            111
+          ],
+          "previewMs": 80
+        },
+        {
+          "frame": 7,
+          "file": "개별 프레임/JIN-jump/07.png",
+          "sheetRect": [
+            0,
+            512,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            285,
+            41,
+            69,
+            111
+          ],
+          "previewMs": 50
+        },
+        {
+          "frame": 8,
+          "file": "개별 프레임/JIN-jump/08.png",
+          "sheetRect": [
+            640,
+            512,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            283,
+            51,
+            74,
+            141
+          ],
+          "previewMs": 50
+        },
+        {
+          "frame": 9,
+          "file": "개별 프레임/JIN-jump/09.png",
+          "sheetRect": [
+            1280,
+            512,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            283,
+            89,
+            74,
+            141
+          ],
+          "previewMs": 40
+        },
+        {
+          "frame": 10,
+          "file": "개별 프레임/JIN-jump/10.png",
+          "sheetRect": [
+            0,
+            768,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            274,
+            130,
+            92,
+            122
+          ],
+          "previewMs": 80
+        },
+        {
+          "frame": 11,
+          "file": "개별 프레임/JIN-jump/11.png",
+          "sheetRect": [
+            640,
+            768,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            95,
+            105,
+            157
+          ],
+          "previewMs": 350
+        }
+      ]
+    },
+    {
+      "name": "앞손 잽",
+      "file": "시트/JIN-single-1.png",
+      "preview": "미리보기/JIN-single-1.gif",
+      "frameWidth": 640,
+      "frameHeight": 256,
+      "frames": 5,
+      "bounds": [
+        [
+          267,
+          95,
+          105,
+          157
+        ],
+        [
+          266,
+          100,
+          110,
+          152
+        ],
+        [
+          264,
+          102,
+          129,
+          150
+        ],
+        [
+          266,
+          102,
+          108,
+          150
+        ],
+        [
+          267,
+          95,
+          105,
+          157
+        ]
+      ],
+      "groundY": 252,
+      "previewFrameMs": [
+        160,
+        80,
+        80,
+        100,
+        450
+      ],
+      "loopMotion": false,
+      "activeFrame": 3,
+      "referencePelvis": [
+        317,
+        170
+      ],
+      "tip": {
+        "x": 392,
+        "yMin": 130,
+        "yMax": 135,
+        "dxFromReferencePelvis": 75
+      },
+      "columns": 3,
+      "frameData": [
+        {
+          "frame": 1,
+          "file": "개별 프레임/JIN-single-1/01.png",
+          "sheetRect": [
+            0,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            95,
+            105,
+            157
+          ],
+          "previewMs": 160
+        },
+        {
+          "frame": 2,
+          "file": "개별 프레임/JIN-single-1/02.png",
+          "sheetRect": [
+            640,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            266,
+            100,
+            110,
+            152
+          ],
+          "previewMs": 80
+        },
+        {
+          "frame": 3,
+          "file": "개별 프레임/JIN-single-1/03.png",
+          "sheetRect": [
+            1280,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            264,
+            102,
+            129,
+            150
+          ],
+          "previewMs": 80
+        },
+        {
+          "frame": 4,
+          "file": "개별 프레임/JIN-single-1/04.png",
+          "sheetRect": [
+            0,
+            256,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            266,
+            102,
+            108,
+            150
+          ],
+          "previewMs": 100
+        },
+        {
+          "frame": 5,
+          "file": "개별 프레임/JIN-single-1/05.png",
+          "sheetRect": [
+            640,
+            256,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            95,
+            105,
+            157
+          ],
+          "previewMs": 450
+        }
+      ]
+    },
+    {
+      "name": "뒷손 스트레이트",
+      "file": "시트/JIN-single-2.png",
+      "preview": "미리보기/JIN-single-2.gif",
+      "frameWidth": 640,
+      "frameHeight": 256,
+      "frames": 5,
+      "bounds": [
+        [
+          267,
+          95,
+          105,
+          157
+        ],
+        [
+          266,
+          99,
+          110,
+          153
+        ],
+        [
+          265,
+          102,
+          127,
+          150
+        ],
+        [
+          266,
+          101,
+          108,
+          151
+        ],
+        [
+          267,
+          95,
+          105,
+          157
+        ]
+      ],
+      "groundY": 252,
+      "previewFrameMs": [
+        160,
+        80,
+        80,
+        100,
+        450
+      ],
+      "loopMotion": false,
+      "activeFrame": 3,
+      "referencePelvis": [
+        320,
+        170
+      ],
+      "tip": {
+        "x": 391,
+        "yMin": 138,
+        "yMax": 143,
+        "dxFromReferencePelvis": 71
+      },
+      "columns": 3,
+      "frameData": [
+        {
+          "frame": 1,
+          "file": "개별 프레임/JIN-single-2/01.png",
+          "sheetRect": [
+            0,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            95,
+            105,
+            157
+          ],
+          "previewMs": 160
+        },
+        {
+          "frame": 2,
+          "file": "개별 프레임/JIN-single-2/02.png",
+          "sheetRect": [
+            640,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            266,
+            99,
+            110,
+            153
+          ],
+          "previewMs": 80
+        },
+        {
+          "frame": 3,
+          "file": "개별 프레임/JIN-single-2/03.png",
+          "sheetRect": [
+            1280,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            265,
+            102,
+            127,
+            150
+          ],
+          "previewMs": 80
+        },
+        {
+          "frame": 4,
+          "file": "개별 프레임/JIN-single-2/04.png",
+          "sheetRect": [
+            0,
+            256,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            266,
+            101,
+            108,
+            151
+          ],
+          "previewMs": 100
+        },
+        {
+          "frame": 5,
+          "file": "개별 프레임/JIN-single-2/05.png",
+          "sheetRect": [
+            640,
+            256,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            95,
+            105,
+            157
+          ],
+          "previewMs": 450
+        }
+      ]
+    },
+    {
+      "name": "강한 앞손 펀치",
+      "file": "시트/JIN-single-3.png",
+      "preview": "미리보기/JIN-single-3.gif",
+      "frameWidth": 640,
+      "frameHeight": 256,
+      "frames": 5,
+      "bounds": [
+        [
+          267,
+          95,
+          105,
+          157
+        ],
+        [
+          266,
+          108,
+          96,
+          144
+        ],
+        [
+          241,
+          106,
+          167,
+          146
+        ],
+        [
+          264,
+          100,
+          109,
+          152
+        ],
+        [
+          267,
+          95,
+          105,
+          157
+        ]
+      ],
+      "groundY": 252,
+      "previewFrameMs": [
+        160,
+        140,
+        140,
+        100,
+        450
+      ],
+      "loopMotion": false,
+      "activeFrame": 3,
+      "referencePelvis": [
+        325,
+        177
+      ],
+      "tip": {
+        "x": 407,
+        "yMin": 136,
+        "yMax": 141,
+        "dxFromReferencePelvis": 82
+      },
+      "columns": 3,
+      "frameData": [
+        {
+          "frame": 1,
+          "file": "개별 프레임/JIN-single-3/01.png",
+          "sheetRect": [
+            0,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            95,
+            105,
+            157
+          ],
+          "previewMs": 160
+        },
+        {
+          "frame": 2,
+          "file": "개별 프레임/JIN-single-3/02.png",
+          "sheetRect": [
+            640,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            266,
+            108,
+            96,
+            144
+          ],
+          "previewMs": 140
+        },
+        {
+          "frame": 3,
+          "file": "개별 프레임/JIN-single-3/03.png",
+          "sheetRect": [
+            1280,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            241,
+            106,
+            167,
+            146
+          ],
+          "previewMs": 140
+        },
+        {
+          "frame": 4,
+          "file": "개별 프레임/JIN-single-3/04.png",
+          "sheetRect": [
+            0,
+            256,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            264,
+            100,
+            109,
+            152
+          ],
+          "previewMs": 100
+        },
+        {
+          "frame": 5,
+          "file": "개별 프레임/JIN-single-3/05.png",
+          "sheetRect": [
+            640,
+            256,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            95,
+            105,
+            157
+          ],
+          "previewMs": 450
+        }
+      ]
+    },
+    {
+      "name": "앉아 잽",
+      "file": "시트/JIN-crouch-jab.png",
+      "preview": "미리보기/JIN-crouch-jab.gif",
+      "frameWidth": 640,
+      "frameHeight": 256,
+      "frames": 5,
+      "bounds": [
+        [
+          267,
+          154,
+          105,
+          98
+        ],
+        [
+          267,
+          154,
+          105,
+          98
+        ],
+        [
+          267,
+          154,
+          118,
+          98
+        ],
+        [
+          267,
+          154,
+          105,
+          98
+        ],
+        [
+          267,
+          154,
+          105,
+          98
+        ]
+      ],
+      "groundY": 252,
+      "previewFrameMs": [
+        180,
+        60,
+        80,
+        70,
+        360
+      ],
+      "loopMotion": false,
+      "activeFrame": 3,
+      "referencePelvis": [
+        308,
+        213
+      ],
+      "tip": {
+        "x": 384,
+        "yMin": 185,
+        "yMax": 189,
+        "dxFromReferencePelvis": 76
+      },
+      "columns": 3,
+      "frameData": [
+        {
+          "frame": 1,
+          "file": "개별 프레임/JIN-crouch-jab/01.png",
+          "sheetRect": [
+            0,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            154,
+            105,
+            98
+          ],
+          "previewMs": 180
+        },
+        {
+          "frame": 2,
+          "file": "개별 프레임/JIN-crouch-jab/02.png",
+          "sheetRect": [
+            640,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            154,
+            105,
+            98
+          ],
+          "previewMs": 60
+        },
+        {
+          "frame": 3,
+          "file": "개별 프레임/JIN-crouch-jab/03.png",
+          "sheetRect": [
+            1280,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            154,
+            118,
+            98
+          ],
+          "previewMs": 80
+        },
+        {
+          "frame": 4,
+          "file": "개별 프레임/JIN-crouch-jab/04.png",
+          "sheetRect": [
+            0,
+            256,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            154,
+            105,
+            98
+          ],
+          "previewMs": 70
+        },
+        {
+          "frame": 5,
+          "file": "개별 프레임/JIN-crouch-jab/05.png",
+          "sheetRect": [
+            640,
+            256,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            154,
+            105,
+            98
+          ],
+          "previewMs": 360
+        }
+      ]
+    },
+    {
+      "name": "카프킥",
+      "file": "시트/JIN-calf-kick.png",
+      "preview": "미리보기/JIN-calf-kick.gif",
+      "frameWidth": 640,
+      "frameHeight": 256,
+      "frames": 6,
+      "bounds": [
+        [
+          267,
+          95,
+          105,
+          157
+        ],
+        [
+          267,
+          100,
+          112,
+          152
+        ],
+        [
+          263,
+          99,
+          82,
+          153
+        ],
+        [
+          258,
+          114,
+          154,
+          138
+        ],
+        [
+          265,
+          100,
+          80,
+          152
+        ],
+        [
+          267,
+          95,
+          105,
+          157
+        ]
+      ],
+      "groundY": 252,
+      "previewFrameMs": [
+        180,
+        70,
+        80,
+        100,
+        90,
+        400
+      ],
+      "loopMotion": false,
+      "activeFrame": 4,
+      "referencePelvis": [
+        300,
+        188
+      ],
+      "tip": {
+        "x": 411,
+        "yMin": 239,
+        "yMax": 244,
+        "dxFromReferencePelvis": 111
+      },
+      "columns": 3,
+      "frameData": [
+        {
+          "frame": 1,
+          "file": "개별 프레임/JIN-calf-kick/01.png",
+          "sheetRect": [
+            0,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            95,
+            105,
+            157
+          ],
+          "previewMs": 180
+        },
+        {
+          "frame": 2,
+          "file": "개별 프레임/JIN-calf-kick/02.png",
+          "sheetRect": [
+            640,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            100,
+            112,
+            152
+          ],
+          "previewMs": 70
+        },
+        {
+          "frame": 3,
+          "file": "개별 프레임/JIN-calf-kick/03.png",
+          "sheetRect": [
+            1280,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            263,
+            99,
+            82,
+            153
+          ],
+          "previewMs": 80
+        },
+        {
+          "frame": 4,
+          "file": "개별 프레임/JIN-calf-kick/04.png",
+          "sheetRect": [
+            0,
+            256,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            258,
+            114,
+            154,
+            138
+          ],
+          "previewMs": 100
+        },
+        {
+          "frame": 5,
+          "file": "개별 프레임/JIN-calf-kick/05.png",
+          "sheetRect": [
+            640,
+            256,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            265,
+            100,
+            80,
+            152
+          ],
+          "previewMs": 90
+        },
+        {
+          "frame": 6,
+          "file": "개별 프레임/JIN-calf-kick/06.png",
+          "sheetRect": [
+            1280,
+            256,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            95,
+            105,
+            157
+          ],
+          "previewMs": 400
+        }
+      ]
+    },
+    {
+      "name": "공중 발차기",
+      "file": "시트/JIN-air-kick-v3.png",
+      "preview": "미리보기/JIN-air-kick-v3.gif",
+      "frameWidth": 640,
+      "frameHeight": 256,
+      "frames": 5,
+      "bounds": [
+        [
+          284,
+          35,
+          73,
+          111
+        ],
+        [
+          278,
+          35,
+          112,
+          117
+        ],
+        [
+          268,
+          35,
+          148,
+          121
+        ],
+        [
+          271,
+          35,
+          128,
+          122
+        ],
+        [
+          281,
+          35,
+          78,
+          140
+        ]
+      ],
+      "groundY": 252,
+      "previewFrameMs": [
+        80,
+        50,
+        90,
+        60,
+        90
+      ],
+      "loopMotion": false,
+      "activeFrame": 3,
+      "referencePelvis": [
+        316,
+        96
+      ],
+      "tip": {
+        "x": 415,
+        "yMin": 82,
+        "yMax": 90,
+        "dxFromReferencePelvis": 99
+      },
+      "columns": 3,
+      "frameData": [
+        {
+          "frame": 1,
+          "file": "개별 프레임/JIN-air-kick-v3/01.png",
+          "sheetRect": [
+            0,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            284,
+            35,
+            73,
+            111
+          ],
+          "previewMs": 80
+        },
+        {
+          "frame": 2,
+          "file": "개별 프레임/JIN-air-kick-v3/02.png",
+          "sheetRect": [
+            640,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            278,
+            35,
+            112,
+            117
+          ],
+          "previewMs": 50
+        },
+        {
+          "frame": 3,
+          "file": "개별 프레임/JIN-air-kick-v3/03.png",
+          "sheetRect": [
+            1280,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            268,
+            35,
+            148,
+            121
+          ],
+          "previewMs": 90
+        },
+        {
+          "frame": 4,
+          "file": "개별 프레임/JIN-air-kick-v3/04.png",
+          "sheetRect": [
+            0,
+            256,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            271,
+            35,
+            128,
+            122
+          ],
+          "previewMs": 60
+        },
+        {
+          "frame": 5,
+          "file": "개별 프레임/JIN-air-kick-v3/05.png",
+          "sheetRect": [
+            640,
+            256,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            281,
+            35,
+            78,
+            140
+          ],
+          "previewMs": 90
+        }
+      ]
+    },
+    {
+      "name": "잡기 시도",
+      "file": "시트/JIN-grab-attempt.png",
+      "preview": "미리보기/JIN-grab-attempt.gif",
+      "frameWidth": 640,
+      "frameHeight": 256,
+      "frames": 3,
+      "bounds": [
+        [
+          267,
+          95,
+          105,
+          157
+        ],
+        [
+          266,
+          100,
+          108,
+          152
+        ],
+        [
+          266,
+          109,
+          166,
+          143
+        ]
+      ],
+      "groundY": 252,
+      "previewFrameMs": [
+        220,
+        80,
+        210
+      ],
+      "loopMotion": false,
+      "activeFrame": 3,
+      "referencePelvis": [
+        344,
+        180
+      ],
+      "tip": {
+        "x": 431,
+        "yMin": 133,
+        "yMax": 134,
+        "dxFromReferencePelvis": 87
+      },
+      "columns": 3,
+      "frameData": [
+        {
+          "frame": 1,
+          "file": "개별 프레임/JIN-grab-attempt/01.png",
+          "sheetRect": [
+            0,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            95,
+            105,
+            157
+          ],
+          "previewMs": 220
+        },
+        {
+          "frame": 2,
+          "file": "개별 프레임/JIN-grab-attempt/02.png",
+          "sheetRect": [
+            640,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            266,
+            100,
+            108,
+            152
+          ],
+          "previewMs": 80
+        },
+        {
+          "frame": 3,
+          "file": "개별 프레임/JIN-grab-attempt/03.png",
+          "sheetRect": [
+            1280,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            266,
+            109,
+            166,
+            143
+          ],
+          "previewMs": 210
+        }
+      ]
+    },
+    {
+      "name": "헛잡기",
+      "file": "시트/JIN-grab-whiff.png",
+      "preview": "미리보기/JIN-grab-whiff.gif",
+      "frameWidth": 640,
+      "frameHeight": 256,
+      "frames": 4,
+      "bounds": [
+        [
+          266,
+          109,
+          166,
+          143
+        ],
+        [
+          266,
+          110,
+          138,
+          142
+        ],
+        [
+          266,
+          99,
+          112,
+          153
+        ],
+        [
+          267,
+          95,
+          105,
+          157
+        ]
+      ],
+      "groundY": 252,
+      "previewFrameMs": [
+        220,
+        100,
+        130,
+        330
+      ],
+      "loopMotion": false,
+      "columns": 3,
+      "frameData": [
+        {
+          "frame": 1,
+          "file": "개별 프레임/JIN-grab-whiff/01.png",
+          "sheetRect": [
+            0,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            266,
+            109,
+            166,
+            143
+          ],
+          "previewMs": 220
+        },
+        {
+          "frame": 2,
+          "file": "개별 프레임/JIN-grab-whiff/02.png",
+          "sheetRect": [
+            640,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            266,
+            110,
+            138,
+            142
+          ],
+          "previewMs": 100
+        },
+        {
+          "frame": 3,
+          "file": "개별 프레임/JIN-grab-whiff/03.png",
+          "sheetRect": [
+            1280,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            266,
+            99,
+            112,
+            153
+          ],
+          "previewMs": 130
+        },
+        {
+          "frame": 4,
+          "file": "개별 프레임/JIN-grab-whiff/04.png",
+          "sheetRect": [
+            0,
+            256,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            95,
+            105,
+            157
+          ],
+          "previewMs": 330
+        }
+      ]
+    },
+    {
+      "name": "잡기 성공 / 던짐",
+      "file": "시트/JIN-grab-success-thrower.png",
+      "preview": "미리보기/JIN-grab-success-thrower.gif",
+      "frameWidth": 640,
+      "frameHeight": 256,
+      "frames": 8,
+      "bounds": [
+        [
+          266,
+          109,
+          166,
+          143
+        ],
+        [
+          272,
+          97,
+          159,
+          155
+        ],
+        [
+          289,
+          103,
+          107,
+          149
+        ],
+        [
+          288,
+          103,
+          107,
+          149
+        ],
+        [
+          264,
+          103,
+          154,
+          149
+        ],
+        [
+          264,
+          103,
+          154,
+          149
+        ],
+        [
+          264,
+          90,
+          132,
+          162
+        ],
+        [
+          278,
+          95,
+          105,
+          157
+        ]
+      ],
+      "groundY": 252,
+      "previewFrameMs": [
+        90,
+        110,
+        100,
+        80,
+        80,
+        80,
+        100,
+        520
+      ],
+      "loopMotion": false,
+      "columns": 3,
+      "frameData": [
+        {
+          "frame": 1,
+          "file": "개별 프레임/JIN-grab-success-thrower/01.png",
+          "sheetRect": [
+            0,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            266,
+            109,
+            166,
+            143
+          ],
+          "previewMs": 90
+        },
+        {
+          "frame": 2,
+          "file": "개별 프레임/JIN-grab-success-thrower/02.png",
+          "sheetRect": [
+            640,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            272,
+            97,
+            159,
+            155
+          ],
+          "previewMs": 110
+        },
+        {
+          "frame": 3,
+          "file": "개별 프레임/JIN-grab-success-thrower/03.png",
+          "sheetRect": [
+            1280,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            289,
+            103,
+            107,
+            149
+          ],
+          "previewMs": 100
+        },
+        {
+          "frame": 4,
+          "file": "개별 프레임/JIN-grab-success-thrower/04.png",
+          "sheetRect": [
+            0,
+            256,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            288,
+            103,
+            107,
+            149
+          ],
+          "previewMs": 80
+        },
+        {
+          "frame": 5,
+          "file": "개별 프레임/JIN-grab-success-thrower/05.png",
+          "sheetRect": [
+            640,
+            256,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            264,
+            103,
+            154,
+            149
+          ],
+          "previewMs": 80
+        },
+        {
+          "frame": 6,
+          "file": "개별 프레임/JIN-grab-success-thrower/06.png",
+          "sheetRect": [
+            1280,
+            256,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            264,
+            103,
+            154,
+            149
+          ],
+          "previewMs": 80
+        },
+        {
+          "frame": 7,
+          "file": "개별 프레임/JIN-grab-success-thrower/07.png",
+          "sheetRect": [
+            0,
+            512,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            264,
+            90,
+            132,
+            162
+          ],
+          "previewMs": 100
+        },
+        {
+          "frame": 8,
+          "file": "개별 프레임/JIN-grab-success-thrower/08.png",
+          "sheetRect": [
+            640,
+            512,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            278,
+            95,
+            105,
+            157
+          ],
+          "previewMs": 520
+        }
+      ]
+    },
+    {
+      "name": "잡기 성공 / 상대 2P · 정장",
+      "file": "시트/JIN-grab-success-receiver.png",
+      "preview": "미리보기/JIN-grab-success-receiver.gif",
+      "frameWidth": 640,
+      "frameHeight": 256,
+      "frames": 8,
+      "bounds": [
+        [
+          416,
+          98,
+          103,
+          154
+        ],
+        [
+          411,
+          98,
+          103,
+          154
+        ],
+        [
+          360,
+          120,
+          190,
+          129
+        ],
+        [
+          288,
+          57,
+          135,
+          145
+        ],
+        [
+          214,
+          101,
+          135,
+          145
+        ],
+        [
+          177,
+          156,
+          161,
+          96
+        ],
+        [
+          166,
+          156,
+          161,
+          96
+        ],
+        [
+          157,
+          214,
+          176,
+          38
+        ]
+      ],
+      "groundY": 252,
+      "previewFrameMs": [
+        90,
+        110,
+        100,
+        80,
+        80,
+        80,
+        100,
+        520
+      ],
+      "loopMotion": false,
+      "columns": 3,
+      "frameData": [
+        {
+          "frame": 1,
+          "file": "개별 프레임/JIN-grab-success-receiver/01.png",
+          "sheetRect": [
+            0,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            416,
+            98,
+            103,
+            154
+          ],
+          "previewMs": 90
+        },
+        {
+          "frame": 2,
+          "file": "개별 프레임/JIN-grab-success-receiver/02.png",
+          "sheetRect": [
+            640,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            411,
+            98,
+            103,
+            154
+          ],
+          "previewMs": 110
+        },
+        {
+          "frame": 3,
+          "file": "개별 프레임/JIN-grab-success-receiver/03.png",
+          "sheetRect": [
+            1280,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            360,
+            120,
+            190,
+            129
+          ],
+          "previewMs": 100
+        },
+        {
+          "frame": 4,
+          "file": "개별 프레임/JIN-grab-success-receiver/04.png",
+          "sheetRect": [
+            0,
+            256,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            288,
+            57,
+            135,
+            145
+          ],
+          "previewMs": 80
+        },
+        {
+          "frame": 5,
+          "file": "개별 프레임/JIN-grab-success-receiver/05.png",
+          "sheetRect": [
+            640,
+            256,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            214,
+            101,
+            135,
+            145
+          ],
+          "previewMs": 80
+        },
+        {
+          "frame": 6,
+          "file": "개별 프레임/JIN-grab-success-receiver/06.png",
+          "sheetRect": [
+            1280,
+            256,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            177,
+            156,
+            161,
+            96
+          ],
+          "previewMs": 80
+        },
+        {
+          "frame": 7,
+          "file": "개별 프레임/JIN-grab-success-receiver/07.png",
+          "sheetRect": [
+            0,
+            512,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            166,
+            156,
+            161,
+            96
+          ],
+          "previewMs": 100
+        },
+        {
+          "frame": 8,
+          "file": "개별 프레임/JIN-grab-success-receiver/08.png",
+          "sheetRect": [
+            640,
+            512,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            157,
+            214,
+            176,
+            38
+          ],
+          "previewMs": 520
+        }
+      ]
+    },
+    {
+      "name": "잡힌 JIN / 정장",
+      "file": "시트/JIN-thrown.png",
+      "preview": "미리보기/JIN-thrown.gif",
+      "frameWidth": 640,
+      "frameHeight": 256,
+      "frames": 8,
+      "bounds": [
+        [
+          268,
+          98,
+          103,
+          154
+        ],
+        [
+          263,
+          98,
+          103,
+          154
+        ],
+        [
+          212,
+          120,
+          190,
+          129
+        ],
+        [
+          140,
+          57,
+          135,
+          145
+        ],
+        [
+          66,
+          101,
+          135,
+          145
+        ],
+        [
+          29,
+          156,
+          161,
+          96
+        ],
+        [
+          18,
+          156,
+          161,
+          96
+        ],
+        [
+          9,
+          214,
+          176,
+          38
+        ]
+      ],
+      "groundY": 252,
+      "previewFrameMs": [
+        90,
+        110,
+        100,
+        80,
+        80,
+        80,
+        100,
+        520
+      ],
+      "loopMotion": false,
+      "columns": 3,
+      "frameData": [
+        {
+          "frame": 1,
+          "file": "개별 프레임/JIN-thrown/01.png",
+          "sheetRect": [
+            0,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            268,
+            98,
+            103,
+            154
+          ],
+          "previewMs": 90
+        },
+        {
+          "frame": 2,
+          "file": "개별 프레임/JIN-thrown/02.png",
+          "sheetRect": [
+            640,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            263,
+            98,
+            103,
+            154
+          ],
+          "previewMs": 110
+        },
+        {
+          "frame": 3,
+          "file": "개별 프레임/JIN-thrown/03.png",
+          "sheetRect": [
+            1280,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            212,
+            120,
+            190,
+            129
+          ],
+          "previewMs": 100
+        },
+        {
+          "frame": 4,
+          "file": "개별 프레임/JIN-thrown/04.png",
+          "sheetRect": [
+            0,
+            256,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            140,
+            57,
+            135,
+            145
+          ],
+          "previewMs": 80
+        },
+        {
+          "frame": 5,
+          "file": "개별 프레임/JIN-thrown/05.png",
+          "sheetRect": [
+            640,
+            256,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            66,
+            101,
+            135,
+            145
+          ],
+          "previewMs": 80
+        },
+        {
+          "frame": 6,
+          "file": "개별 프레임/JIN-thrown/06.png",
+          "sheetRect": [
+            1280,
+            256,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            29,
+            156,
+            161,
+            96
+          ],
+          "previewMs": 80
+        },
+        {
+          "frame": 7,
+          "file": "개별 프레임/JIN-thrown/07.png",
+          "sheetRect": [
+            0,
+            512,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            18,
+            156,
+            161,
+            96
+          ],
+          "previewMs": 100
+        },
+        {
+          "frame": 8,
+          "file": "개별 프레임/JIN-thrown/08.png",
+          "sheetRect": [
+            640,
+            512,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            9,
+            214,
+            176,
+            38
+          ],
+          "previewMs": 520
+        }
+      ]
+    },
+    {
+      "name": "서서 피격",
+      "file": "시트/JIN-standing-hit.png",
+      "preview": "미리보기/JIN-standing-hit.gif",
+      "frameWidth": 640,
+      "frameHeight": 256,
+      "frames": 4,
+      "bounds": [
+        [
+          267,
+          92,
+          105,
+          160
+        ],
+        [
+          267,
+          99,
+          105,
+          153
+        ],
+        [
+          267,
+          95,
+          105,
+          157
+        ],
+        [
+          267,
+          95,
+          105,
+          157
+        ]
+      ],
+      "groundY": 252,
+      "previewFrameMs": [
+        100,
+        70,
+        60,
+        340
+      ],
+      "loopMotion": false,
+      "columns": 3,
+      "frameData": [
+        {
+          "frame": 1,
+          "file": "개별 프레임/JIN-standing-hit/01.png",
+          "sheetRect": [
+            0,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            92,
+            105,
+            160
+          ],
+          "previewMs": 100
+        },
+        {
+          "frame": 2,
+          "file": "개별 프레임/JIN-standing-hit/02.png",
+          "sheetRect": [
+            640,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            99,
+            105,
+            153
+          ],
+          "previewMs": 70
+        },
+        {
+          "frame": 3,
+          "file": "개별 프레임/JIN-standing-hit/03.png",
+          "sheetRect": [
+            1280,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            95,
+            105,
+            157
+          ],
+          "previewMs": 60
+        },
+        {
+          "frame": 4,
+          "file": "개별 프레임/JIN-standing-hit/04.png",
+          "sheetRect": [
+            0,
+            256,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            95,
+            105,
+            157
+          ],
+          "previewMs": 340
+        }
+      ]
+    },
+    {
+      "name": "하체 피격",
+      "file": "시트/JIN-low-hit.png",
+      "preview": "미리보기/JIN-low-hit.gif",
+      "frameWidth": 640,
+      "frameHeight": 256,
+      "frames": 4,
+      "bounds": [
+        [
+          267,
+          103,
+          77,
+          149
+        ],
+        [
+          267,
+          106,
+          82,
+          146
+        ],
+        [
+          267,
+          95,
+          105,
+          157
+        ],
+        [
+          267,
+          95,
+          105,
+          157
+        ]
+      ],
+      "groundY": 252,
+      "previewFrameMs": [
+        110,
+        90,
+        70,
+        350
+      ],
+      "loopMotion": false,
+      "columns": 3,
+      "frameData": [
+        {
+          "frame": 1,
+          "file": "개별 프레임/JIN-low-hit/01.png",
+          "sheetRect": [
+            0,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            103,
+            77,
+            149
+          ],
+          "previewMs": 110
+        },
+        {
+          "frame": 2,
+          "file": "개별 프레임/JIN-low-hit/02.png",
+          "sheetRect": [
+            640,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            106,
+            82,
+            146
+          ],
+          "previewMs": 90
+        },
+        {
+          "frame": 3,
+          "file": "개별 프레임/JIN-low-hit/03.png",
+          "sheetRect": [
+            1280,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            95,
+            105,
+            157
+          ],
+          "previewMs": 70
+        },
+        {
+          "frame": 4,
+          "file": "개별 프레임/JIN-low-hit/04.png",
+          "sheetRect": [
+            0,
+            256,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            95,
+            105,
+            157
+          ],
+          "previewMs": 350
+        }
+      ]
+    },
+    {
+      "name": "앉아서 피격",
+      "file": "시트/JIN-crouch-hit.png",
+      "preview": "미리보기/JIN-crouch-hit.gif",
+      "frameWidth": 640,
+      "frameHeight": 256,
+      "frames": 4,
+      "bounds": [
+        [
+          267,
+          143,
+          108,
+          109
+        ],
+        [
+          267,
+          154,
+          103,
+          98
+        ],
+        [
+          267,
+          153,
+          105,
+          99
+        ],
+        [
+          267,
+          154,
+          105,
+          98
+        ]
+      ],
+      "groundY": 252,
+      "previewFrameMs": [
+        100,
+        70,
+        60,
+        340
+      ],
+      "loopMotion": false,
+      "columns": 3,
+      "frameData": [
+        {
+          "frame": 1,
+          "file": "개별 프레임/JIN-crouch-hit/01.png",
+          "sheetRect": [
+            0,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            143,
+            108,
+            109
+          ],
+          "previewMs": 100
+        },
+        {
+          "frame": 2,
+          "file": "개별 프레임/JIN-crouch-hit/02.png",
+          "sheetRect": [
+            640,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            154,
+            103,
+            98
+          ],
+          "previewMs": 70
+        },
+        {
+          "frame": 3,
+          "file": "개별 프레임/JIN-crouch-hit/03.png",
+          "sheetRect": [
+            1280,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            153,
+            105,
+            99
+          ],
+          "previewMs": 60
+        },
+        {
+          "frame": 4,
+          "file": "개별 프레임/JIN-crouch-hit/04.png",
+          "sheetRect": [
+            0,
+            256,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            267,
+            154,
+            105,
+            98
+          ],
+          "previewMs": 340
+        }
+      ]
+    },
+    {
+      "name": "공중 피격 후 다운",
+      "file": "시트/JIN-air-knockdown.png",
+      "preview": "미리보기/JIN-air-knockdown.gif",
+      "frameWidth": 640,
+      "frameHeight": 256,
+      "frames": 9,
+      "bounds": [
+        [
+          285,
+          33,
+          69,
+          111
+        ],
+        [
+          258,
+          43,
+          92,
+          99
+        ],
+        [
+          236,
+          40,
+          92,
+          99
+        ],
+        [
+          197,
+          62,
+          143,
+          91
+        ],
+        [
+          167,
+          87,
+          143,
+          91
+        ],
+        [
+          137,
+          120,
+          143,
+          91
+        ],
+        [
+          103,
+          172,
+          142,
+          80
+        ],
+        [
+          92,
+          169,
+          142,
+          80
+        ],
+        [
+          80,
+          214,
+          176,
+          38
+        ]
+      ],
+      "groundY": 252,
+      "previewFrameMs": [
+        160,
+        60,
+        40,
+        50,
+        50,
+        50,
+        60,
+        50,
+        650
+      ],
+      "loopMotion": false,
+      "columns": 3,
+      "frameData": [
+        {
+          "frame": 1,
+          "file": "개별 프레임/JIN-air-knockdown/01.png",
+          "sheetRect": [
+            0,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            285,
+            33,
+            69,
+            111
+          ],
+          "previewMs": 160
+        },
+        {
+          "frame": 2,
+          "file": "개별 프레임/JIN-air-knockdown/02.png",
+          "sheetRect": [
+            640,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            258,
+            43,
+            92,
+            99
+          ],
+          "previewMs": 60
+        },
+        {
+          "frame": 3,
+          "file": "개별 프레임/JIN-air-knockdown/03.png",
+          "sheetRect": [
+            1280,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            236,
+            40,
+            92,
+            99
+          ],
+          "previewMs": 40
+        },
+        {
+          "frame": 4,
+          "file": "개별 프레임/JIN-air-knockdown/04.png",
+          "sheetRect": [
+            0,
+            256,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            197,
+            62,
+            143,
+            91
+          ],
+          "previewMs": 50
+        },
+        {
+          "frame": 5,
+          "file": "개별 프레임/JIN-air-knockdown/05.png",
+          "sheetRect": [
+            640,
+            256,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            167,
+            87,
+            143,
+            91
+          ],
+          "previewMs": 50
+        },
+        {
+          "frame": 6,
+          "file": "개별 프레임/JIN-air-knockdown/06.png",
+          "sheetRect": [
+            1280,
+            256,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            137,
+            120,
+            143,
+            91
+          ],
+          "previewMs": 50
+        },
+        {
+          "frame": 7,
+          "file": "개별 프레임/JIN-air-knockdown/07.png",
+          "sheetRect": [
+            0,
+            512,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            103,
+            172,
+            142,
+            80
+          ],
+          "previewMs": 60
+        },
+        {
+          "frame": 8,
+          "file": "개별 프레임/JIN-air-knockdown/08.png",
+          "sheetRect": [
+            640,
+            512,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            92,
+            169,
+            142,
+            80
+          ],
+          "previewMs": 50
+        },
+        {
+          "frame": 9,
+          "file": "개별 프레임/JIN-air-knockdown/09.png",
+          "sheetRect": [
+            1280,
+            512,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            80,
+            214,
+            176,
+            38
+          ],
+          "previewMs": 650
+        }
+      ]
+    },
+    {
+      "name": "다운 후 기상",
+      "file": "시트/JIN-knockdown-get-up.png",
+      "preview": "미리보기/JIN-knockdown-get-up.gif",
+      "frameWidth": 640,
+      "frameHeight": 256,
+      "frames": 6,
+      "bounds": [
+        [
+          80,
+          214,
+          176,
+          38
+        ],
+        [
+          85,
+          177,
+          156,
+          75
+        ],
+        [
+          100,
+          161,
+          124,
+          91
+        ],
+        [
+          119,
+          141,
+          121,
+          111
+        ],
+        [
+          129,
+          114,
+          107,
+          138
+        ],
+        [
+          130,
+          95,
+          105,
+          157
+        ]
+      ],
+      "groundY": 252,
+      "previewFrameMs": [
+        340,
+        110,
+        100,
+        130,
+        90,
+        450
+      ],
+      "loopMotion": false,
+      "columns": 3,
+      "frameData": [
+        {
+          "frame": 1,
+          "file": "개별 프레임/JIN-knockdown-get-up/01.png",
+          "sheetRect": [
+            0,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            80,
+            214,
+            176,
+            38
+          ],
+          "previewMs": 340
+        },
+        {
+          "frame": 2,
+          "file": "개별 프레임/JIN-knockdown-get-up/02.png",
+          "sheetRect": [
+            640,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            85,
+            177,
+            156,
+            75
+          ],
+          "previewMs": 110
+        },
+        {
+          "frame": 3,
+          "file": "개별 프레임/JIN-knockdown-get-up/03.png",
+          "sheetRect": [
+            1280,
+            0,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            100,
+            161,
+            124,
+            91
+          ],
+          "previewMs": 100
+        },
+        {
+          "frame": 4,
+          "file": "개별 프레임/JIN-knockdown-get-up/04.png",
+          "sheetRect": [
+            0,
+            256,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            119,
+            141,
+            121,
+            111
+          ],
+          "previewMs": 130
+        },
+        {
+          "frame": 5,
+          "file": "개별 프레임/JIN-knockdown-get-up/05.png",
+          "sheetRect": [
+            640,
+            256,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            129,
+            114,
+            107,
+            138
+          ],
+          "previewMs": 90
+        },
+        {
+          "frame": 6,
+          "file": "개별 프레임/JIN-knockdown-get-up/06.png",
+          "sheetRect": [
+            1280,
+            256,
+            640,
+            256
+          ],
+          "alphaBounds": [
+            130,
+            95,
+            105,
+            157
+          ],
+          "previewMs": 450
+        }
+      ]
+    }
+  ]
+}

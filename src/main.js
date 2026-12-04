@@ -280,7 +280,7 @@
 
   function playerNames() {
     if (app.mode === 'practice') return ['P1', 'DUMMY'];
-    if (app.mode === 'ai') return ['P1', AI_LEVELS[app.aiLevel].boss ? 'OMEN' : 'CPU']; // 보스(OMEN)는 CPU 대신 이름 그대로 (HUD·승리 문구). 캐릭터 이름과 같으면 HUD 에 한 번만
+    if (app.mode === 'ai') return ['P1', AI_LEVELS[app.aiLevel].boss ? CHARACTERS.OMEN.name : 'CPU']; // 보스(OMEN)는 CPU 대신 이름 그대로 (HUD·승리 문구). 캐릭터 이름과 같으면 HUD 에 한 번만
     return app.slot === 0 ? ['1P (나)', '2P'] : ['1P', '2P (나)'];
   }
 
@@ -457,7 +457,7 @@
         else if (a === 'back') m.back();
         else if (app.scene === 'ai' && app.sel === AI_OMEN_ROW && (a === 'left' || a === 'right')) omenShift(a === 'left' ? -1 : 1);
         else if (app.scene === 'ai' && code === 'Backspace' && app.sel === AI_OMEN_ROW) {
-          const name = 'OMEN';
+          const name = CHARACTERS.OMEN.name;
           showModal(name + '의 기억을 지울까요?', '지금까지 배운 당신의 버릇을 모두 잊고 처음부터 다시 배웁니다.', resetAIMemory, { hint: 'Enter 지우기   Esc 취소', onBack: closeModal });
         }
         break;

@@ -209,13 +209,13 @@ function createUI(kit) {
 
   function drawAiMenu(app, act) {
     backdrop(app.t);
-    header('vs AI', app.sel === 3 ? 'OMEN' + aiMemoryNote(app.aiMemory) : '컴퓨터 상대의 난이도를 고르세요'); // OMEN 칸: 기억량 (모든 OMEN 단계가 같은 기억을 씀)
-    // 쉬움·보통·어려움 + OMEN 칸 하나 (OMEN · EXTRA · EXTRA-HIGH 를 좌우로 넘김. 이겨야 다음 단계가 풀림)
+    header('vs AI', app.sel === 3 ? CHARACTERS.OMEN.name + aiMemoryNote(app.aiMemory) : '컴퓨터 상대의 난이도를 고르세요'); // OMEN 칸: 기억량 (모든 OMEN 단계가 같은 기억을 씀)
+    // 쉬움·보통·어려움 + 보스 칸 하나 (M.E.K.K.A. · EXTRA · EXTRA-HIGH 를 좌우로 넘김. 이겨야 다음 단계가 풀림)
     const omen = AI_LEVELS[app.omenLevel], ti = AI_OMEN_LEVELS.indexOf(app.omenLevel);
     const locked = ti > app.aiUnlock; // 잠긴 단계: 볼 수는 있지만 빨간 글자 + 자물쇠, 고를 수 없음
     const LOCK_RED = '#ff4d4d';
-    const omenSub = locked ? '잠김 · ' + AI_LEVELS[AI_OMEN_LEVELS[ti - 1]].name + (ti - 1 === 0 ? '을' : '를') + ' 이기면 열립니다' : omen.sub; // 오멘을 / 오멘 엑스트라를
-    const top = 180, h = 66, gap = 14, row = 3, w = 460;
+    const omenSub = locked ? '잠김 · ' + AI_LEVELS[AI_OMEN_LEVELS[ti - 1]].name + '를 이기면 열립니다' : omen.sub; // 메카를 / 메카 엑스트라를
+    const top = 180, h = 66, gap = 14, row = 3, w = 540; // "M.E.K.K.A. EXTRA-HIGH" + 자물쇠가 화살표에 안 겹치게
     menu([
       ...AI_LEVELS.filter((l) => !l.boss).map((l) => ({ label: l.name, sub: l.sub })),
       locked ? { label: omen.name, sub: omenSub, color: LOCK_RED, subColor: '#ff9a9a' } : { label: omen.name, sub: omenSub },
@@ -241,7 +241,7 @@ function createUI(kit) {
       ctx.fillStyle = k > app.aiUnlock ? (k === ti ? LOCK_RED : '#7a2a2a') : k === ti ? '#a855f7' : C.cream;
       ctx.fillRect(px, py, 14, 4);
     });
-    footer('W/S 선택   A/D OMEN 단계   Enter 결정   Esc 뒤로' + (on ? '   Backspace 기억 지우기' : ''));
+    footer('W/S 선택   A/D 보스 단계   Enter 결정   Esc 뒤로' + (on ? '   Backspace 기억 지우기' : ''));
   }
 
   // 코드 6칸

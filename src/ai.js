@@ -17,13 +17,13 @@ const AI_LEVELS = [
   { id: 'hard',   name: '어려움', sub: '사람보다 빠르게 반응하고 가드를 잡기로 뚫습니다',
     reaction: 6,  think: 5,  block: 0.9, punish: 0.95, read: 0.85, combo: 3, antiAir: 0.88, avoidGrab: 0.8, ult: 1, mistake: 0.01, aggro: 0.62, dash: 0.55 },
   // 최상위: 기본기가 어려움보다 위, 그 위에 학습. 싸울수록 당신의 버릇을 읽는다
-  { id: 'omen',   name: 'OMEN',   sub: '싸울수록 당신의 버릇을 배우는 AI', boss: true, learn: 1, tier: 0, char: 'OMEN',
+  { id: 'omen',   name: 'M.E.K.K.A.', sub: '싸울수록 당신의 버릇을 배우는 AI', boss: true, learn: 1, tier: 0, char: 'OMEN',
     // 사람이 반응할 수 없는 속도(3프레임)로 보고, 보이는 타격은 전부 막고, 헛친 건 전부 응징한다. 그 위에 학습
     reaction: 3,  think: 3,  block: 1, punish: 1, read: 0.95, combo: 3, antiAir: 1, avoidGrab: 1, ult: 1, mistake: 0, aggro: 0.68, dash: 0.65 },
   // OMEN 위 숨은 단계 (난이도 메뉴의 OMEN 칸에서 좌우로). OMEN 을 이기면 EXTRA, EXTRA 를 이기면 EXTRA-HIGH 가 풀린다 (main.js)
-  { id: 'omenEx', name: 'OMEN EXTRA', sub: '1프레임 반응. 보고 움직이면 이미 늦습니다', boss: true, learn: 1, tier: 1, char: 'OMEN',
+  { id: 'omenEx', name: 'M.E.K.K.A. EXTRA', sub: '1프레임 반응. 보고 움직이면 이미 늦습니다', boss: true, learn: 1, tier: 1, char: 'OMEN',
     reaction: 1,  think: 2,  block: 1, punish: 1, read: 1, combo: 3, antiAir: 1, avoidGrab: 1, ult: 1, mistake: 0, aggro: 0.7, dash: 0.68 },
-  { id: 'omenXH', name: 'OMEN EXTRA-HIGH', sub: '1프레임 반응 · 체력 1200 · 공격력 50', boss: true, learn: 1, tier: 2, char: 'OMEN_XH',
+  { id: 'omenXH', name: 'M.E.K.K.A. EXTRA-HIGH', sub: '1프레임 반응 · 체력 1200 · 공격력 50', boss: true, learn: 1, tier: 2, char: 'OMEN_XH',
     reaction: 1,  think: 2,  block: 1, punish: 1, read: 1, combo: 3, antiAir: 1, avoidGrab: 1, ult: 1, mistake: 0, aggro: 0.72, dash: 0.7 },
 ];
 // OMEN 칸에서 고를 수 있는 단계들 (AI_LEVELS 의 번호, tier 순)

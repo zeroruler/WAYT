@@ -163,19 +163,16 @@ const PACKS = {
     dir: 'YO-motion-pack',
     anims: Object.assign({}, STANDARD_ANIMS, { ult: { from: 'ult' } }),
   },
-  // KWON: kwon2/game 폴더 (수정본 2026-11-29. kwon2/detail-2x 는 같은 그림 2배 해상도라 안 씀. motions.json 형식 → readPack 이 표준 형식으로 바꿈). 궁이 없어서 표준 클립만 (transform-blush 는 안 씀)
+  // KWON: 'KWON 모션팩' 폴더 (2026-12-03 교체. 파일 이름은 JIN-*.png 지만 KWON 그림. 3열 격자 시트 → readPack 이 가로 스트립으로 풂). 궁이 없어서 표준 클립만
+  // 'thrown' 은 던지는 사람 기준으로 그리므로 팩의 단독용 JIN-thrown 이 아니라 grab-success-receiver 를 쓴다
   kwon: {
-    dir: 'kwon2/game',
-    // kwon2 의 대기(idle) 자세는 다른 동작보다 작게(키 135, 펀치·걷기는 157) 그려져 있다.
-    // idle 컷, 그리고 다른 동작 안에 그대로 들어간 idle 컷 복사본(가드·앉기·일어서기·점프 처음/끝)을 발 기준으로 키운다 (fixIdleScale)
-    fixIdleScale: { scale: 157 / 135, pad: 12 }, // pad: 키운 그림이 셀 밖으로 나가지 않게 그 동작의 셀을 양옆으로 넓힘
+    dir: 'KWON 모션팩',
     anims: STANDARD_ANIMS,
   },
-  // OMEN: OMEN-Motions/normalized (2026-11-30). JIN 기준표(= 표준 레이아웃)에 맞춰 정규화된 OMEN-<이름>.png + report.json 형식 (readPack 이 표준 형식으로 바꿈).
-  // 원본 GIF(OMEN-Motions/*.gif)·preview·source-cleaned 는 안 씀. 표준 클립만
-  omen: {
-    dir: 'OMEN-Motions/normalized',
-    anims: STANDARD_ANIMS,
+  // OMEN 세트 = M.E.K.K.A. 의 외형 (2026-12-03 교체). 'M.E.K.K.A./' 폴더의 MORU-*.png (JIN 기준표 레이아웃, json 없음)
+  // 표준 클립 + 'ult' (해킹 동안 재생하는 상태 복원 6컷). 미리보기 GIF 는 안 씀
+  get omen() {
+    return { dir: 'M.E.K.K.A.', manifest: MEKKA_MANIFEST, prefix: 'MORU-', anims: Object.assign({}, STANDARD_ANIMS, { ult: { from: 'ultimate' } }) };
   },
 };
 
@@ -213,6 +210,30 @@ const DONG_MANIFEST = {
   'air-knockdown': clip([384, 256], L, [160, 60, 40, 50, 50, 50, 60, 50, 650]),
   'knockdown-get-up': clip([384, 256], L, [340, 110, 100, 130, 90, 450]),
 };
+
+// M.E.K.K.A. 팩: PNG + 기준표 txt. 셀 크기는 기준표, 기준점(pivot)·접촉 컷은 STANDARD_LAYOUT 과 같고, 컷 시간은 게임 표준 값.
+// [게임이 찾는 이름]: [셀, 컷 수, ms, 파일 이름(다를 때)]
+const MEKKA_CLIPS = {
+  idle: [[120, 168], 6, 120], 'walk-forward': [[120, 168], 4, 120], 'walk-backward': [[120, 168], 4, 120],
+  crouch: [[120, 168], 4, 70], 'stand-up': [[120, 168], 4, 70], 'guard-up': [[120, 168], 4, 60], 'guard-down': [[120, 168], 4, 60],
+  'crouch-walk-forward': [[120, 168], 4, 130], 'crouch-walk-backward': [[120, 168], 4, 130], jump: [[120, 256], 11, 100],
+  'single-1': [[208, 168], 5, 60], 'single-2': [[208, 168], 5, 60], 'single-3': [[208, 168], 5, 70],
+  'calf-kick': [[208, 168], 6, 70], 'crouch-jab': [[208, 168], 5, 60], 'air-kick-v3': [[208, 256], 5, 70, 'air-kick'],
+  'grab-attempt': [[208, 168], 3, 70], 'grab-whiff': [[208, 168], 4, 70],
+  'grab-success-thrower': [[480, 224], 8, 90], 'grab-success-receiver': [[480, 224], 8, 90],
+  'standing-hit': [[208, 168], 4, 80], 'low-hit': [[208, 168], 4, 80], 'crouch-hit': [[208, 168], 4, 80],
+  'dash-forward': [[208, 192], 6, 80], 'dash-backward': [[208, 192], 6, 80],
+  'air-knockdown': [[384, 256], 9, 90], 'knockdown-get-up': [[384, 256], 6, 100],
+  ultimate: [[224, 192], 6, 160],
+};
+// STANDARD_LAYOUT 은 아래에서 정의되므로 팩을 만들 때(PACKS 를 돌 때) 읽는다
+const MEKKA_MANIFEST = {};
+function fillMekkaManifest() {
+  for (const [name, [cell, n, ms, file]] of Object.entries(MEKKA_CLIPS)) {
+    const L = name === 'ultimate' ? [112, 188] : STANDARD_LAYOUT[name]; // 궁: 1컷(대기 자세)의 몸 위치에 맞춤
+    MEKKA_MANIFEST[name] = { cell, pivot: [L[0], L[1]], ms: Array(n).fill(ms), file: file || name, contact: L[2] };
+  }
+}
 
 function readManifest(packDir, cfg) {
   const tmpDir = fs.mkdtempSync(path.join(require('os').tmpdir(), 'wayt-pack-'));
@@ -282,8 +303,8 @@ function buildExtra(set, name, c) {
 
 // 팩 json 두 형식:
 //   animations.json (수영윤 팩): { animations: { 이름: { image, frameWidth, frameHeight, durationsMs, pivot, bounds, contactFrame } } }
-//   motions.json    (KWON 팩):   { 이름: { file, cell: [w, h], frames, duration_ms } } — 기준점·판정 컷·bounds 가 없다.
-//     같은 도구의 같은 레이아웃(셀 크기·컷 수가 똑같음)이라 기준점·판정 컷은 STANDARD_LAYOUT 에서, bounds 는 그림에서 잰다
+//   motions.json    (KWON 팩):   { columns, pivotPxTopLeft, motions: [{ file: '시트/<접두어>-이름.png', frameWidth, frameHeight, frames, previewFrameMs, activeFrame }] }
+//     시트는 columns 열 격자. 모든 동작이 같은 셀·기준점이고, bounds 는 그림에서 잰다
 const STANDARD_LAYOUT = { // 수영윤 팩 animations.json 의 pivot / contactFrame(1부터)
   idle: [60, 164], 'walk-forward': [60, 164], 'walk-backward': [60, 164], 'crouch-walk-forward': [60, 164], 'crouch-walk-backward': [60, 164],
   'dash-forward': [104, 188], 'dash-backward': [104, 188], 'guard-up': [60, 164], 'guard-down': [60, 164], crouch: [60, 164], 'stand-up': [60, 164],
@@ -296,7 +317,7 @@ const STANDARD_LAYOUT = { // 수영윤 팩 animations.json 의 pivot / contactFr
 };
 
 function packJson(packDir) {
-  for (const f of ['animations.json', 'motions.json', 'report.json']) if (fs.existsSync(path.join(packDir, f))) return f;
+  for (const f of ['animations.json', 'motions.json']) if (fs.existsSync(path.join(packDir, f))) return f;
   return null;
 }
 
@@ -313,86 +334,32 @@ function cutStrip(file, fw, fh, n) {
   return cuts;
 }
 
-// 두 컷의 그림(bbox 안)이 같은지: bbox 크기가 같고 픽셀 차이 평균이 아주 작음
-function sameCut(a, fwa, r, fwr) {
-  if (Math.abs(a.bb.w - r.bb.w) > 1 || Math.abs(a.bb.h - r.bb.h) > 1) return false;
-  let s = 0, n = 0;
-  for (let y = 0; y < Math.min(a.bb.h, r.bb.h); y++) for (let x = 0; x < Math.min(a.bb.w, r.bb.w); x++) {
-    const p = ((a.bb.y + y) * fwa + a.bb.x + x) * 4, q = ((r.bb.y + y) * fwr + r.bb.x + x) * 4;
-    for (let k = 0; k < 4; k++) s += Math.abs(a.b[p + k] - r.b[q + k]);
-    n += 4;
-  }
-  return s / n < 2;
-}
-
-// 컷의 bbox 그림을 s 배로 키워 dst(셀 dw 폭)에 붙인다. 발(bbox 아래 가운데)은 제자리 (+ 가로 ox). 알파를 곱한 채로 쌍선형 보간
-function pasteScaled(dst, dw, dh, c, fw, s, ox) {
-  const { b, bb } = c, W = Math.round(bb.w * s), H = Math.round(bb.h * s);
-  const x0 = Math.round(bb.x + bb.w / 2 + ox - W / 2), y0 = bb.y + bb.h - H;
-  const px = (x, y, k) => {
-    x = Math.min(bb.w - 1, Math.max(0, x)); y = Math.min(bb.h - 1, Math.max(0, y));
-    const p = ((bb.y + y) * fw + bb.x + x) * 4;
-    return k === 3 ? b[p + 3] : b[p + k] * b[p + 3] / 255;
-  };
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-    const dx = x0 + x, dy = y0 + y;
-    if (dx < 0 || dy < 0 || dx >= dw || dy >= dh) continue;
-    const sx = (x + 0.5) / s - 0.5, sy = (y + 0.5) / s - 0.5, ix = Math.floor(sx), iy = Math.floor(sy), tx = sx - ix, ty = sy - iy;
-    const v = [0, 1, 2, 3].map((k) => (px(ix, iy, k) * (1 - tx) + px(ix + 1, iy, k) * tx) * (1 - ty) + (px(ix, iy + 1, k) * (1 - tx) + px(ix + 1, iy + 1, k) * tx) * ty);
-    const q = (dy * dw + dx) * 4;
-    dst[q + 3] = Math.round(v[3]);
-    for (let k = 0; k < 3; k++) dst[q + k] = v[3] > 0 ? Math.min(255, Math.round(v[k] * 255 / v[3])) : 0;
-  }
-}
-
 function readPack(packDir, cfg = {}) {
   if (cfg.layered) return readLayered(packDir);
   if (cfg.manifest) return readManifest(packDir, cfg);
   const file = packJson(packDir);
   const pack = JSON.parse(fs.readFileSync(path.join(packDir, file), 'utf8'));
   if (file === 'animations.json') return pack.animations;
-  if (file === 'report.json') { // OMEN 팩: { 이름: { canvas: 'WxH', frames, ms, silhouettes } }, 그림은 OMEN-<이름>.png. 몇 이름이 표준과 다르다
-    const REN = { 'air-kick': 'air-kick-v3', thrown: 'grab-success-receiver' };
-    const prefix = fs.readdirSync(packDir).find((f) => /-idle\.png$/.test(f)).replace(/idle\.png$/, '');
-    const A = {};
-    for (const [key, m] of Object.entries(pack)) {
-      const name = REN[key] || key, L = STANDARD_LAYOUT[name];
-      if (!L) continue;
-      const [fw, fh] = m.canvas.split('x').map(Number);
-      const image = prefix + key + '.png';
-      const cuts = cutStrip(path.join(packDir, image), fw, fh, m.frames); // 크기 확인 + bounds 는 그림에서 다시 잰다
-      A[name] = { image, frameWidth: fw, frameHeight: fh, durationsMs: m.ms, pivot: [L[0], L[1]], bounds: cuts.map((c) => [c.bb.x, c.bb.y, c.bb.w, c.bb.h]) };
-      if (L[2]) A[name].contactFrame = L[2];
-    }
-    return A;
-  }
-  const fix = cfg.fixIdleScale;
-  const idleCuts = fix ? cutStrip(path.join(packDir, pack.idle.file), pack.idle.cell[0], pack.idle.cell[1], pack.idle.frames) : null;
   const tmpDir = fs.mkdtempSync(path.join(require('os').tmpdir(), 'wayt-pack-'));
   const A = {};
-  for (const [name, m] of Object.entries(pack)) {
-    const L = STANDARD_LAYOUT[name];
-    if (!L) continue; // 표준 밖 클립 (transform-blush 등)
-    let [fw, fh] = m.cell, image = m.file, pivot = [L[0], L[1]];
-    let cuts = cutStrip(path.join(packDir, m.file), fw, fh, m.frames);
-    const small = fix ? cuts.map((c) => idleCuts.some((r) => sameCut(c, fw, r, pack.idle.cell[0]))) : [];
-    if (small.some(Boolean)) { // idle 복사본 컷을 키우고, 셀을 양옆 pad 만큼 넓힌 새 스트립을 만든다
-      const nw = fw + fix.pad * 2, n = m.frames, sheet = Buffer.alloc(nw * n * fh * 4);
-      const next = cuts.map((c, i) => {
-        const d = Buffer.alloc(nw * fh * 4);
-        if (small[i]) pasteScaled(d, nw, fh, c, fw, fix.scale, fix.pad);
-        else for (let y = 0; y < fh; y++) c.b.copy(d, (y * nw + fix.pad) * 4, y * fw * 4, (y + 1) * fw * 4);
-        for (let y = 0; y < fh; y++) d.copy(sheet, (y * nw * n + i * nw) * 4, y * nw * 4, (y + 1) * nw * 4);
-        return { b: d, bb: bbox(d, nw, fh) };
-      });
-      image = path.join(tmpDir, m.file);
-      fs.writeFileSync(image, encodePng(sheet, nw * n, fh));
-      fw = nw; pivot = [pivot[0] + fix.pad, pivot[1]]; cuts = next;
-      console.log('  ' + name + ': idle 컷 ' + small.map((v, i) => (v ? i + 1 : 0)).filter(Boolean).join(',') + '번을 ×' + fix.scale.toFixed(3) + ' (셀 폭 ' + m.cell[0] + '→' + fw + ')');
+  for (const m of pack.motions) {
+    const name = path.basename(m.file, '.png').replace(/^[A-Z]+-/, '');
+    const fw = m.frameWidth, fh = m.frameHeight, n = m.frames, cols = pack.columns;
+    const grid = readPng(path.join(packDir, m.file));
+    if (grid.w !== fw * cols || grid.h !== fh * Math.ceil(n / cols)) throw new Error(m.file + ': 그림 크기 ' + grid.w + 'x' + grid.h + ' 가 격자와 다름');
+    const strip = Buffer.alloc(fw * n * fh * 4), bounds = [];
+    for (let i = 0; i < n; i++) {
+      const cut = Buffer.alloc(fw * fh * 4), x = (i % cols) * fw, y0 = Math.floor(i / cols) * fh;
+      for (let y = 0; y < fh; y++) {
+        grid.raw.copy(cut, y * fw * 4, ((y0 + y) * grid.w + x) * 4, ((y0 + y) * grid.w + x + fw) * 4);
+        cut.copy(strip, (y * fw * n + i * fw) * 4, y * fw * 4, (y + 1) * fw * 4);
+      }
+      const bb = bbox(cut, fw, fh); bounds.push([bb.x, bb.y, bb.w, bb.h]);
     }
-    const bounds = cuts.map((c) => [c.bb.x, c.bb.y, c.bb.w, c.bb.h]);
-    A[name] = { image, frameWidth: fw, frameHeight: fh, durationsMs: m.duration_ms, pivot, bounds };
-    if (L[2]) A[name].contactFrame = L[2];
+    const image = path.join(tmpDir, name + '.png');
+    fs.writeFileSync(image, encodePng(strip, fw * n, fh));
+    A[name] = { image, frameWidth: fw, frameHeight: fh, durationsMs: m.previewFrameMs, pivot: pack.pivotPxTopLeft, bounds };
+    if (m.activeFrame) A[name].contactFrame = m.activeFrame;
   }
   return A;
 }
@@ -451,6 +418,8 @@ function buildPack(set, cfg) {
 
   return meta;
 }
+
+fillMekkaManifest();
 
 // 모든 팩 → assets/sprites-packs.js 하나 (index.html 이 불러옴). 폴더가 아직 없는 팩은 건너뜀
 let out = "'use strict';\n// 자동 생성: node tools/import-motion-pack.js — 직접 고치지 말 것\n";

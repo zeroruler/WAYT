@@ -600,7 +600,7 @@ test('OMEN EXTRA-HIGH: 같은 OMEN 에 체력 1200·공격력 50, EXTRA 단계�
   const st = G.createState({ mode: 'match', p1: 'JIN', p2: 'OMEN_XH', seed: 1 });
   assert.strictEqual(st.fighters[1].maxHp, 1200);
   const names = G.AI_LEVELS.filter((l) => l.boss).map((l) => l.name + ':' + l.reaction + ':' + l.char);
-  assert.strictEqual(names.join(','), 'OMEN:3:OMEN,OMEN EXTRA:1:OMEN,OMEN EXTRA-HIGH:1:OMEN_XH');
+  assert.strictEqual(names.join(','), 'M.E.K.K.A.:3:OMEN,M.E.K.K.A. EXTRA:1:OMEN,M.E.K.K.A. EXTRA-HIGH:1:OMEN_XH');
 });
 
 test('매치 모드: KO → 라운드 승리 → 2선승', () => {
@@ -788,15 +788,15 @@ function gyuSetup(dist = 300, opp = 'JIN') {
   return st;
 }
 
-test('GYU: 공격력 35·체력 850, 맞히면 궁 게이지 4배', () => {
+test('GYU: 공격력 40·체력 850, 맞히면 궁 게이지 4배', () => {
   const st = gyuSetup(90);
   run(st, 30, (t) => [t === 0 ? 'j' : '', '']);
   assert.strictEqual(P1(st).maxHp, 850);
-  assert.strictEqual(P2(st).hp, 1000 - 35);
+  assert.strictEqual(P2(st).hp, 1000 - 40);
   assert.strictEqual(P1(st).gauge, G.TUNING.ultGauge.onHit * 4);
 });
 
-test('GYU 궁: 서서 쓰면 뒤로 약 142 구르고 총알이 상대를 맞힘 (35 × 1.5)', () => {
+test('GYU 궁: 서서 쓰면 뒤로 약 142 구르고 총알이 상대를 맞힘 (40 × 1.5)', () => {
   const st = gyuSetup(300);
   P1(st).gauge = 100;
   const ev = run(st, 100, (t) => [t === 0 ? 'i' : '', '']);

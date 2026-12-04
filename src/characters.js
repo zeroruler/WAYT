@@ -112,14 +112,14 @@ const CHARACTERS = {
   },
 
   // KWON: 체격 큰 탱커형 딜러 (정장). 궁이 없는 대신 깡 스탯(공격력·체력 모두 최고)으로 싸운다.
-  // 기본 동작은 kwon2/game 모션 팩 (node tools/import-motion-pack.js → assets/kwon, assets/sprites-packs.js)
+  // 기본 동작은 'KWON 모션팩' 폴더 (node tools/import-motion-pack.js → assets/kwon, assets/sprites-packs.js)
   KWON: {
     name: 'KWON',
     title: '탱커',
     stats: { attack: 50, hp: 1200 }, // 궁이 없는 대신 공격력·체력이 가장 높다 (2026-11-29, 체력 1100→1200)
     colors: { p1: '#3d8bfd', p2: '#ff3b3b', ult: '#e5484d' },
     sprite: { set: 'kwon', height: 205 }, // 체격이 큼 (JIN 185)
-    portrait: { anim: 'idle', frame: 0, x: 53, y: 1, size: 43 },
+    portrait: { anim: 'idle', frame: 0, x: 300, y: 89, size: 43 },
 
     ult: {
       id: 'backToBasics',
@@ -137,7 +137,7 @@ const CHARACTERS = {
   GYU: {
     name: 'GYU',
     title: '파일럿',
-    stats: { attack: 35, hp: 850 }, // 약한 몸 + 자주 쓰는 탈출 궁 (2026-11-29)
+    stats: { attack: 40, hp: 850 }, // 약한 몸 + 자주 쓰는 탈출 궁 (2026-11-29), 공격력 35→40 (2026-12-04)
     colors: { p1: '#3d8bfd', p2: '#ff3b3b', ult: '#e5484d' },
     sprite: {
       set: 'gyu', height: 185,
@@ -166,7 +166,7 @@ const CHARACTERS = {
       // 사이는 직선으로 이어서 게임 위치를 옮긴다 (그림은 컷마다 몸 중심에 고정 — build-sprites.js fxList)
       roll: { totalMs: 1160, ms: [0, 90, 170, 220, 280, 340, 460], dist: [0, 49, 78, 106, 121, 142, 142] },
       shot: {
-        power: 1.5,           // 데미지 = 공격력 × 1.5 (35 → 53)
+        power: 1.5,           // 데미지 = 공격력 × 1.5 (40 → 60)
         speed: 30,            // px/프레임
         y: 112,               // 발 기준 높이 (앉아 겨눈 총구, GIF 95px × 185/157). 앉은 몸(90)보다 높아서 앉으면 피함
         offsetX: 82,          // 몸 중심에서 총구까지
@@ -260,22 +260,22 @@ const CHARACTERS = {
     },
   },
 
-  // OMEN: vs AI 최상위 보스 전용 (hidden: 선택 화면·랜덤에 안 나옴).
-  // 기본 동작은 OMEN-Motions 모션 팩 (JIN 기준표에 맞춘 normalized/ → node tools/import-motion-pack.js → assets/omen, assets/sprites-packs.js) (2026-11-30)
-  // 궁은 순간 발동이라 모션이 필요 없다: 체력 50% 이하에서 라운드당 한 번, 어떤 상태에서든 즉시 풀려나며 회복 + 주변 밀쳐내기 + 잠깐 무적 (sim.js omenCleanse)
+  // M.E.K.K.A. (내부 id 는 OMEN 그대로: 저장된 AI 기억·해금, 테스트가 이 id 를 씀): vs AI 최상위 보스 전용 (hidden: 선택 화면·랜덤에 안 나옴).
+  // 외형은 'M.E.K.K.A./' 모션 팩 (node tools/import-motion-pack.js → assets/omen, assets/sprites-packs.js) (2026-12-03)
+  // 궁은 순간 발동 (해킹 동안 팩의 'ult' 6컷을 재생): 체력 50% 이하에서 라운드당 한 번, 어떤 상태에서든 즉시 풀려나며 회복 + 주변 밀쳐내기 + 잠깐 무적 (sim.js omenCleanse)
   OMEN: {
-    name: 'OMEN',
+    name: 'M.E.K.K.A.',
     title: '징조',
     hidden: true,
     stats: { attack: 40, hp: 1000 }, // JIN 과 같은 무난한 스탯 (강함은 AI 쪽에서)
     colors: { p1: '#3d8bfd', p2: '#a855f7', ult: '#a855f7' },
     sprite: { set: 'omen', height: 185 }, // JIN 기준표에 맞춘 그림이라 키도 JIN 과 같게
-    portrait: { anim: 'idle', frame: 0, x: 46, y: 4, size: 42 },
+    portrait: { anim: 'idle', frame: 0, x: 25, y: 4, size: 42 },
 
     ult: {
       id: 'omenRebirth',
       type: 'cleanse',        // 정화형: 게이지 없이 조건(체력 threshold 이하, 라운드당 1번)이면 어떤 상태에서든 I 로 즉시 발동 (sim.js canUseUlt)
-      name: 'OMEN',           // 발동 외침
+      name: 'M.E.K.K.A.',     // 발동 외침
       fxColor: '#a855f7',
       title: '예정된 귀환',
       desc: '체력이 50% 이하일 때 라운드마다 한 번, 어떤 상태에서든 게임을 해킹합니다. 화면이 지지직거리는 동안 모든 공격에 면역이 되고 최대 체력의 25%가 차오르며, 주변의 적은 밀려납니다.',
@@ -290,7 +290,7 @@ const CHARACTERS = {
   },
 };
 
-// OMEN EXTRA-HIGH: 같은 OMEN 에 스탯만 상향 (vs AI 최상위 숨은 단계 전용)
+// M.E.K.K.A. EXTRA-HIGH: 같은 캐릭터에 스탯만 상향 (vs AI 최상위 숨은 단계 전용)
 CHARACTERS.OMEN_XH = Object.assign({}, CHARACTERS.OMEN, { stats: { attack: 50, hp: 1200 } });
 
 // 선택 화면에 나오는 캐릭터 (hidden 제외). 온라인에서는 이 목록의 순번을 주고받는다

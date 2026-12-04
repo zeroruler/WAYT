@@ -302,6 +302,10 @@ function createRenderer(canvas) {
         if (ult && hasAnim(f, 'ultJump')) return { anim: 'ultJump', idx: 2 + Math.round(((1 - v) / 2) * 7) };
         return { anim: 'jump', idx: 2 + Math.round(((1 - v) / 2) * 6) };
       }
+      case 'glitch': // 해킹(M.E.K.K.A. 궁): 팩의 상태 복원 컷을 해킹 시간에 맞춰 한 번
+        if (!hasAnim(f, 'ult')) break;
+        { const c = CHARACTERS[f.charId];
+          return { anim: 'ult', idx: byDelays(sprites[c.sprite.set].ult.meta.delays, f.sf, c.ult.glitchFrames) }; }
       case 'knockdown':
         return f.y > 0 || f.vy > 0 ? { anim: 'knockdown', idx: Math.min(7, Math.floor(f.sf / 3)) } : { anim: 'knockdown', idx: 8 };
       case 'down': {

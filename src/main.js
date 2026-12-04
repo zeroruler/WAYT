@@ -3,6 +3,7 @@
 //   title → (PvP) pvp → host | join → select → versus → game
 //         → (vs AI) ai(난이도) → select → versus → game
 //         → (연습) select → versus → game
+//         → howto(조작법) · info(캐릭터 설명)
 //   대전(versus·game)에 들어가고 나올 때는 픽셀 페이드(src/transition.js), 배경음악은 src/bgm.js
 // 시뮬레이션은 1/60초 단위 step, 렌더는 브라우저 주사율대로.
 // 온라인은 롤백 넷코드(src/net.js): 상대 입력은 예측해서 바로 진행하고, 틀리면 되감아 다시 계산한다.
@@ -21,6 +22,7 @@
     omenLevel: 3,          // 난이도 메뉴 OMEN 칸에서 고른 단계 (AI_OMEN_LEVELS 중 하나)
     aiUnlock: 0,           // 풀린 OMEN 숨은 단계 수 (0: OMEN 만, 1: + EXTRA, 2: + EXTRA-HIGH)
     infoSel: 0,            // 캐릭터 설명 화면에서 보는 캐릭터 (rosterIds 순서)
+    howtoSel: 0, howto: null, howtoReady: () => false, // 조작법 화면: 고른 항목, 재생 중인 예시, 그림을 다 받았나
     conn: null, slot: 0, code: '', joinCode: '', connecting: false,
     status: '', statusKind: '', toast: null, toastT: 0,
     pick: { me: { cursor: 0, locked: false }, opp: { cursor: 0, locked: false } },
@@ -412,11 +414,12 @@
   };
 
   const menuAct = {
-    title: { count: 4, pick(i) {
+    title: { count: 5, pick(i) {
       click();
       if (i === 0) { app.mode = 'pvp'; go('pvp'); }
       else if (i === 1) { app.mode = 'ai'; go('ai'); app.sel = aiRowOf(app.aiLevel); }
       else if (i === 2) { app.mode = 'practice'; enterSelect(); }
+      else if (i === 3) openHowto();
       else go('info');
     }, back() {} },
     ai: { count: AI_OMEN_ROW + 2, pick(i) { // 쉬움 · 보통 · 어려움 · OMEN(좌우로 단계) · 뒤로
@@ -432,7 +435,38 @@
     if (next !== app.infoSel) sounds.play('cursor');
     app.infoSel = next;
   }
-  function infoBack() { back(); toTitle(); app.sel = 3; }
+  function infoBack() { back(); toTitle(); app.sel = 4; }
+  // 조작법 화면: 항목마다 예시를 처음부터 재생 (소리 없음). 이전 예시의 이펙트는 지운다
+  let howtoAcc = 0;
+  function startDemo(i) {
+    app.howtoSel = i;
+    app.howto = createHowtoDemo(i);
+    howtoAcc = 0;
+    renderer.reset();
+  }
+  function openHowto() {
+    app.howtoReady = renderer.preload(HOWTO_CHARS); // 메뉴에서는 대기 컷만 받아 두므로 나머지 동작을 받는다
+    startDemo(0);
+    go('howto');
+  }
+  function showHowto(i) {
+    const n = HOWTO.length, next = ((i % n) + n) % n;
+    if (next === app.howtoSel) return;
+    sounds.play('cursor');
+    startDemo(next);
+  }
+  function howtoBack() { back(); renderer.reset(); app.howto = null; toTitle(); app.sel = 3; }
+  function runHowto(dt) {
+    if (!app.howtoReady() || transition.active) return;
+    howtoAcc += Math.min(dt, 100); // 탭을 숨겼다 와도 몰아서 감지 않게
+    while (howtoAcc >= STEP_MS) {
+      howtoAcc -= STEP_MS;
+      const loops = app.howto.loops;
+      const events = stepHowtoDemo(app.howto);
+      if (app.howto.loops !== loops) renderer.reset();
+      else renderer.consume(events);
+    }
+  }
   // 코드로 입장 버튼 (초대 링크로 바로 들어올 때는 joinRoom 만)
   function submitJoin() { if (app.joinCode.length === ROOM_CODE_LEN && !app.connecting) click(); joinRoom(); }
   // 메뉴에서 고른 줄 옮기기 (키보드·마우스 올리기)
@@ -488,6 +522,12 @@
         if (a === 'left' || a === 'up') showInfo(app.infoSel - 1);
         else if (a === 'right' || a === 'down') showInfo(app.infoSel + 1);
         else if (a === 'back' && !e.repeat) infoBack();
+        break;
+      case 'howto':
+        if (a === 'up' || a === 'left') showHowto(app.howtoSel - 1);
+        else if (a === 'down' || a === 'right') showHowto(app.howtoSel + 1);
+        else if (a === 'back' && !e.repeat) howtoBack();
+        e.preventDefault();
         break;
       case 'versus':
         break;
@@ -552,6 +592,7 @@
     host: { copyCode: () => copy(app.code, 'code'), copyLink: () => copy(inviteLink(), 'link') },
     join: { submit: submitJoin },
     info: { slot: showInfo, back: infoBack },
+    howto: { item: showHowto, back: howtoBack },
     select: { slot: (i) => { if (i === app.pick.me.cursor) confirmPick(); else if (!app.pick.me.locked) moveCursor(i - app.pick.me.cursor); } },
   };
 
@@ -613,6 +654,7 @@
     ui.begin();
     transition.update(dt);
     if (app.scene === 'game') runSim(dt);
+    else if (app.scene === 'howto') runHowto(dt);
     else if (app.scene === 'versus' && !transition.active) { // VS 연출은 밝아진 뒤에 시작
       const from = app.versus.t;
       app.versus.t += Math.min(dt, 100) / STEP_MS;

@@ -5,7 +5,7 @@
     "build": "node tools/build.js",
     "dev": "node tools/build.js && wrangler dev --port 8787",
     "deploy": "node tools/build.js && wrangler deploy",
-    "test": "node test/sim.test.js && node test/netplay.test.js && node test/bgm.test.js && node test/sfx.test.js && node test/result.test.js && node test/info.test.js"
+    "test": "node test/sim.test.js && node test/netplay.test.js && node test/bgm.test.js && node test/sfx.test.js && node test/result.test.js && node test/info.test.js && node test/howto.test.js"
   },
   "devDependencies": {
     "wrangler": "^4.0.0"

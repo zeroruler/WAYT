@@ -48,9 +48,11 @@ function createRenderer(canvas) {
   if (document.fonts) for (const k of Object.values(FONT_FACE)) document.fonts.load('12px "' + k + '"').catch(() => {});
   // 외곽선: strokeText 대신 8방향으로 o 만큼 밀어 찍어 각진 픽셀 테두리를 만든다
   function pixelText(text, x, y, color, o = 2, outline = 'rgba(0,0,0,0.85)') {
-    ctx.fillStyle = outline;
-    for (let dx = -o; dx <= o; dx += o) for (let dy = -o; dy <= o; dy += o) if (dx || dy) ctx.fillText(text, x + dx, y + dy);
-    ctx.fillText(text, x, y + o * 2); // 아래로 한 칸 더: 두께감 있는 그림자
+    if (o > 0) { // o = 0 은 외곽선 없음 (아래 반복문은 o 만큼씩 나아가므로 0 이면 끝나지 않는다)
+      ctx.fillStyle = outline;
+      for (let dx = -o; dx <= o; dx += o) for (let dy = -o; dy <= o; dy += o) if (dx || dy) ctx.fillText(text, x + dx, y + dy);
+      ctx.fillText(text, x, y + o * 2); // 아래로 한 칸 더: 두께감 있는 그림자
+    }
     ctx.fillStyle = color;
     ctx.fillText(text, x, y);
   }
@@ -2061,11 +2063,22 @@ function createRenderer(canvas) {
       ctx.fillRect(0, 0, W, H);
       ctx.globalAlpha = 1;
     }
+    if (opts.noHud) return; // 조작법 예시 창: 무대 위 동작만
     drawHud(state, opts);
     drawBanner(state, opts);
     drawExecOverlay(state);
     drawHackBanner(state); // OMEN 해킹: 승패 결과처럼 큰 글자 (지지직 효과가 이것까지 찢도록 먼저 그림)
     drawGlitch(state); // OMEN 해킹: HUD 까지 포함한 화면 전체가 지지직
+  }
+
+  // 조작법 예시: 무대의 view 구역 {x, y, w} (게임 좌표, 화면 y) 을 화면의 rect 창에 잘라 확대해 그린다
+  function drawDemo(state, rect, view) {
+    const k = rect.w / view.w;
+    ctx.save();
+    ctx.beginPath(); ctx.rect(rect.x, rect.y, rect.w, rect.h); ctx.clip();
+    ctx.translate(rect.x, rect.y); ctx.scale(k, k); ctx.translate(-view.x, -view.y);
+    draw(state, { noHud: true, me: 0 });
+    ctx.restore();
   }
 
   // 해킹 중 가운데 큰 글자: 'HACKED' 한 단어. 가로로 찢어진 조각이 제각각 밀리고, 색이 갈라지고, 가끔 글자가 깨진다
@@ -2180,7 +2193,7 @@ function createRenderer(canvas) {
 
   // 메뉴 화면(src/ui.js)이 같은 픽셀 스타일로 그리도록 도구를 빌려준다
     const kit = { ctx, W, H, GY, font, pixelText, heavyText, pixelFrame, sprites, spriteImage, drawBackdrop,
-    byDelays, transformCut, untransform: { cuts: UNTRANSFORM_CUTS, frames: UNTRANSFORM_FRAMES } };
+    byDelays, transformCut, drawDemo, untransform: { cuts: UNTRANSFORM_CUTS, frames: UNTRANSFORM_FRAMES } };
 
   return { draw, consume, timeScale, reset, kit, stopVideo: stopExecVideo, execBar, preload, setMuted };
 }

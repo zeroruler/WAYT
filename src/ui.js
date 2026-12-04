@@ -1,5 +1,5 @@
 'use strict';
-// 메뉴 화면 그리기 (시작 → PvP 방 만들기/입장 → 캐릭터 선택 → VS → 대전, 시작 → 캐릭터 설명).
+// 메뉴 화면 그리기 (시작 → PvP 방 만들기/입장 → 캐릭터 선택 → VS → 대전, 시작 → 조작법 · 캐릭터 설명).
 // 화면 흐름과 네트워크는 main.js 가 맡고, 여기는 app 상태를 읽어서 그리기만 한다.
 // 클릭할 수 있는 곳은 그릴 때 hits 에 등록 → main 이 마우스 좌표로 찾는다.
 
@@ -165,16 +165,17 @@ function createUI(kit) {
     ctx.fillRect(0, 646, W, 74);
 
     const bob = Math.round(Math.sin(app.t / 30) * 3);
-    ctx.font = kit.font(150, 'big');
+    ctx.font = kit.font(90, 'big');
     ctx.textAlign = 'center';
-    kit.heavyText('CMBT', W / 2 - 6, 248 + bob, C.gold, C.goldDeep, 12, 9); // 굵기 12: 가로로 겹쳐 찍은 만큼 가운데 맞춤
+    kit.heavyText('WAY CMBT', W / 2 - 4, 208 + bob, C.gold, C.goldDeep, 8, 6); // 굵기 8: 가로로 겹쳐 찍은 만큼 가운데 맞춤
 
     menu([
       { label: 'PvP 대전', sub: '초대 코드로 친구와 1:1 온라인 대전' },
       { label: 'vs AI', sub: '컴퓨터와 1:1 대전 · 난이도 선택' },
       { label: '연습 모드', sub: '가만히 있는 더미로 기술과 콤보 연습' },
+      { label: '조작법', sub: '캐릭터가 보여 주는 키와 기술 예시' },
       { label: '캐릭터 설명', sub: '캐릭터별 스탯 · 기술 데미지 · 궁극기' },
-    ], app.sel, 308, act.pick, act.hover, 460, 66, 14);
+    ], app.sel, 262, act.pick, act.hover, 460, 66, 12);
 
     if (blink(app.t, 60)) footer('W/S · ↑↓ 선택     Enter · J 결정');
     else footer(' ');
@@ -494,6 +495,80 @@ function createUI(kit) {
     footer('A/D · ←→ 캐릭터     Esc 뒤로');
   }
 
+  // ---------- 조작법 (왼쪽 항목 목록, 오른쪽 예시 창 + 키보드 + 누르는 법) ----------
+  const DEMO_RECT = { x: 350, y: 104, w: 890, h: 390 };
+  const DEMO_VIEW = { x: 190, y: 280, w: 900 }; // 예시 창에 담는 무대 구역
+  const KB_ROWS = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm']; // 아랫줄에 Space
+  const KB = { w: 42, h: 36, gap: 5, shift: [0, 14, 38] }; // shift: 실제 키보드처럼 줄마다 어긋나게
+
+  // 키 하나: 이 기술에 쓰는 키는 금색 테두리, 누르는 순간에는 금색으로 채우고 살짝 내려앉음. 안 쓰는 키는 꺼진 모양
+  function drawKey(label, x, y, w, used, on) {
+    if (!used) { // 비활성: 외곽·광택 없이 납작하고 흐리게
+      ctx.fillStyle = '#1a1f2c';
+      ctx.fillRect(x, y, w, KB.h);
+      text(label, x + w / 2, y + 25, 15, '#535a6c', 'center', 'big', 0);
+      return;
+    }
+    const dy = on ? 3 : 0;
+    box(x, y + dy, w, KB.h, on ? C.gold : '#3a2f0a', C.gold, 3);
+    text(label, x + w / 2, y + dy + 25, 15, on ? C.ink : C.gold, 'center', 'big', on ? 0 : 1);
+  }
+
+  function drawKeyboardMap(item, held, x, y) {
+    const step = KB.w + KB.gap;
+    KB_ROWS.forEach((row, r) => {
+      [...row].forEach((k, i) => drawKey(k.toUpperCase(), x + KB.shift[r] + i * step, y + r * (KB.h + KB.gap), KB.w, item.keys.includes(k), held.includes(k)));
+    });
+    drawKey('SPACE', x + KB.shift[2] + step, y + 3 * (KB.h + KB.gap), step * 5 - KB.gap, item.keys.includes('w'), false); // Space 도 점프 키
+  }
+
+  // 누르는 법 한 줄: [X] 는 키캡, 나머지는 글자. cx 가운데 정렬, y = 키캡 윗변
+  const CAP = 46, CAP_PAD = 6;
+  function drawHowLine(line, cx, y, held) {
+    ctx.font = kit.font(30, 'big');
+    const parts = line.split(/(\[[A-Z]\])/).filter(Boolean).map((s) => {
+      const key = /^\[[A-Z]\]$/.test(s) ? s[1] : null;
+      return { s, key, w: key ? CAP + CAP_PAD * 2 : ctx.measureText(s).width };
+    });
+    let x = cx - parts.reduce((a, p) => a + p.w, 0) / 2;
+    for (const p of parts) {
+      if (p.key) { // 누르는 순간 예시·키보드와 함께 켜진다
+        const on = held.includes(p.key.toLowerCase()), dy = on ? 3 : 0, bx = Math.round(x + CAP_PAD);
+        box(bx, y + dy, CAP, CAP, on ? C.gold : C.cream, on ? C.cream : '#b89a5c', 4);
+        text(p.key, bx + CAP / 2, y + dy + 34, 30, C.ink, 'center', 'big', 0);
+      } else text(p.s, x, y + 34, 30, C.cream, 'left', 'big', 3);
+      x += p.w;
+    }
+  }
+
+  function drawHowto(app, act) {
+    backdrop(app.t, 'forest', 0.74);
+    const item = HOWTO[app.howtoSel], demo = app.howto, R = DEMO_RECT;
+
+    ctx.font = kit.font(45, 'big');
+    ctx.textAlign = 'left';
+    kit.heavyText('조작법', 44, 70, C.gold, C.goldDeep, 2, 4);
+    smallButton('Esc  뒤로', W - 224, 34, 180, act.back);
+
+    HOWTO.forEach((h, i) => {
+      const y = R.y + i * 56, on = i === app.howtoSel;
+      box(40, y, 280, 48, on ? '#2a2414' : C.panel, on ? C.gold : C.line, 3);
+      text(h.name, 60, y + 33, 15, on ? C.gold : C.text, 'left', 'big', 2);
+      hit(40, y, 280, 48, () => act.item(i));
+    });
+
+    box(R.x, R.y, R.w, R.h, '#0f1422', C.gold, 4);
+    if (app.howtoReady()) kit.drawDemo(demo.state, { x: R.x + 4, y: R.y + 4, w: R.w - 8, h: R.h - 8 }, DEMO_VIEW);
+    else text('불러오는 중' + '.'.repeat(1 + (Math.floor(app.t / 20) % 3)), R.x + R.w / 2, R.y + R.h / 2, 24, C.cream, 'center', 'big', 2);
+
+    const ky = R.y + R.h + 14;
+    drawKeyboardMap(item, demo.held, R.x + 4, ky);
+    const lines = item.how.split('\n'), tx = R.x + 690; // 키보드 오른쪽에 누르는 법
+    lines.forEach((line, i) => drawHowLine(line, tx, ky + 58 - (lines.length - 1) * 30 + i * 60, demo.held));
+
+    footer('W/S · ↑↓ 항목     Esc 뒤로');
+  }
+
   // 기술별 데미지 칸 한 줄
   function drawDamageRow(rows, x, y, w) {
     const cw = w / rows.length;
@@ -643,7 +718,7 @@ function createUI(kit) {
     frozen: drawFrozen, pixelCover: drawPixelCover,
     hits: () => hits,
     begin() { hits = []; },
-    title: drawTitle, pvp: drawPvpMenu, ai: drawAiMenu, host: drawHost, join: drawJoin, select: drawSelect, info: drawInfo, versus: drawVersus,
+    title: drawTitle, pvp: drawPvpMenu, ai: drawAiMenu, host: drawHost, join: drawJoin, select: drawSelect, info: drawInfo, howto: drawHowto, versus: drawVersus,
     modal: drawModal, netBadge: drawNetBadge,
   };
 }

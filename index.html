@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CMBT</title>
+  <title>WAY CMBT</title>
   <style>
     /* 픽셀 폰트: Galmuri (SIL OFL 1.1, assets/fonts/LICENSE.txt) */
     @font-face { font-family: 'Galmuri11'; src: url('assets/fonts/Galmuri11.woff2') format('woff2'); font-display: block; }
@@ -20,7 +20,7 @@
   <!-- 매번 ?v=시각 을 붙여 브라우저 캐시에 남은 옛 파일을 절대 쓰지 않게 한다 (스프라이트 이미지도 render.js 가 같은 값 사용) -->
   <script>
     window.ASSET_VERSION = String(Date.now());
-    ['src/tuning.js', 'src/characters.js', 'src/maps.js', 'src/sim.js', 'src/input.js', 'src/dummy.js', 'src/ai.js', 'src/net.js', 'src/p2p.js', 'src/bgm.js', 'src/hackaudio.js', 'src/sfx.js', 'src/cues.js', 'src/transition.js',
+    ['src/tuning.js', 'src/characters.js', 'src/maps.js', 'src/sim.js', 'src/input.js', 'src/dummy.js', 'src/ai.js', 'src/howto.js', 'src/net.js', 'src/p2p.js', 'src/bgm.js', 'src/hackaudio.js', 'src/sfx.js', 'src/cues.js', 'src/transition.js',
      'assets/sprites.js', 'assets/sprites-packs.js', 'src/render.js', 'src/ui.js', 'src/main.js']
       .forEach(function (src) { document.write('<script src="' + src + '?v=' + window.ASSET_VERSION + '"><\/script>'); });
   </script>

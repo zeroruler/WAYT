@@ -290,6 +290,18 @@ const CHARACTERS = {
   },
 };
 
+// 허수아비: 연습 모드(더미 모드 1)·조작법에서 맞는 상대. 선택 목록에 안 나옴.
+// 그림은 scarecrow-hit/ (node tools/import-motion-pack.js → assets/dummy). 공격·가드·점프·앉기 그림이 없어 그 동작은 시키지 않는다
+CHARACTERS.DUMMY = {
+  hidden: true,
+  name: 'DUMMY',
+  title: '허수아비',
+  stats: { attack: 40, hp: 1000 },
+  colors: { p1: '#3d8bfd', p2: '#ff3b3b', ult: '#e5484d' },
+  sprite: { set: 'dummy', height: 185, dummy: true }, // dummy: render.js 가 전용 상태 → 컷 표(dummySprite)를 씀
+  ult: { id: 'none', type: 'none', name: '', title: '', desc: '', key: '-' },
+};
+
 // M.E.K.K.A. EXTRA-HIGH: 같은 캐릭터에 스탯만 상향 (vs AI 최상위 숨은 단계 전용)
 CHARACTERS.OMEN_XH = Object.assign({}, CHARACTERS.OMEN, { stats: { attack: 50, hp: 1200 } });
 

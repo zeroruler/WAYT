@@ -42,6 +42,13 @@ test('항목은 설계에 적은 10개', () => {
   assert.strictEqual(G.HOWTO.map((h) => h.id).join(), 'move,jump,crouch,punch,crouchPunch,kick,guard,grab,dash,ult');
 });
 
+test('상대: 때리는 예시(앉기·가드)만 SOO, 나머지는 허수아비', () => {
+  for (const [i, h] of G.HOWTO.entries()) {
+    const want = h.id === 'crouch' || h.id === 'guard' ? 'SOO' : 'DUMMY';
+    assert.strictEqual(G.createHowtoDemo(i).state.fighters[1].charId, want, h.id);
+  }
+});
+
 test('이동: 앞으로 갔다가 뒤로 물러난다', () => {
   const s = run('move');
   assert.ok(Math.max(...s.xs) > 100);
@@ -72,11 +79,11 @@ test('앉아서 펀치', () => {
   assert.strictEqual(s.lost[1], 40);
 });
 
-test('발차기: 앉은 상대에게 CRUSH', () => {
+test('발차기: 서 있는 허수아비를 찬다 (하단 피격, CRUSH 없음)', () => {
   const s = run('kick');
   assert.ok(s.moves.has('kick'));
-  assert.ok(s.events.some((e) => e.type === 'hit' && e.crush));
-  assert.strictEqual(s.lost[1], 84);
+  assert.ok(!s.events.some((e) => e.type === 'hit' && e.crush));
+  assert.strictEqual(s.lost[1], 60);
 });
 
 test('가드: 상대 펀치를 막아 피해가 없다', () => {

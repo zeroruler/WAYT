@@ -1,0 +1,280 @@
+{
+  "facing": "right",
+  "canvas": {
+    "width": 1856,
+    "height": 1408
+  },
+  "groundY": 1336,
+  "notes": "Draw the atlas rectangle at (canvasX, canvasY) for durationMs. For visible:false, skip drawing and keep counting time. Play each clip once. Grab-fall ends in exactly the first pose of blink-get-up. Blink-get-up switches directly from invisible to the standing idle pose at the same anchorX.",
+  "clips": [
+    {
+      "id": "high-hit",
+      "name": "서서 상단 피격",
+      "image": "high-hit.png",
+      "anchorX": 896,
+      "atlas": {
+        "width": 2048,
+        "height": 723
+      },
+      "frames": [
+        {
+          "atlasX": 1379,
+          "atlasY": 0,
+          "width": 459,
+          "height": 702,
+          "canvasX": 617,
+          "canvasY": 637,
+          "durationMs": 90,
+          "visible": true
+        },
+        {
+          "atlasX": 919,
+          "atlasY": 0,
+          "width": 458,
+          "height": 709,
+          "canvasX": 685,
+          "canvasY": 630,
+          "durationMs": 100,
+          "visible": true
+        },
+        {
+          "atlasX": 0,
+          "atlasY": 0,
+          "width": 458,
+          "height": 723,
+          "canvasX": 663,
+          "canvasY": 616,
+          "durationMs": 100,
+          "visible": true
+        },
+        {
+          "atlasX": 460,
+          "atlasY": 0,
+          "width": 457,
+          "height": 723,
+          "canvasX": 669,
+          "canvasY": 616,
+          "durationMs": 130,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "low-hit",
+      "name": "서서 하단 피격",
+      "image": "low-hit.png",
+      "anchorX": 896,
+      "atlas": {
+        "width": 2048,
+        "height": 723
+      },
+      "frames": [
+        {
+          "atlasX": 1378,
+          "atlasY": 0,
+          "width": 458,
+          "height": 673,
+          "canvasX": 628,
+          "canvasY": 666,
+          "durationMs": 100,
+          "visible": true
+        },
+        {
+          "atlasX": 918,
+          "atlasY": 0,
+          "width": 458,
+          "height": 688,
+          "canvasX": 686,
+          "canvasY": 651,
+          "durationMs": 105,
+          "visible": true
+        },
+        {
+          "atlasX": 0,
+          "atlasY": 0,
+          "width": 457,
+          "height": 723,
+          "canvasX": 664,
+          "canvasY": 616,
+          "durationMs": 95,
+          "visible": true
+        },
+        {
+          "atlasX": 459,
+          "atlasY": 0,
+          "width": 457,
+          "height": 723,
+          "canvasX": 669,
+          "canvasY": 616,
+          "durationMs": 130,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "grab-fall",
+      "name": "잡혀 넘어짐",
+      "image": "grab-fall.png",
+      "anchorX": 896,
+      "contactFrame": 7,
+      "atlas": {
+        "width": 2048,
+        "height": 1603
+      },
+      "frames": [
+        {
+          "atlasX": 0,
+          "atlasY": 0,
+          "width": 456,
+          "height": 695,
+          "canvasX": 705,
+          "canvasY": 644,
+          "durationMs": 95,
+          "visible": true
+        },
+        {
+          "atlasX": 458,
+          "atlasY": 0,
+          "width": 446,
+          "height": 688,
+          "canvasX": 596,
+          "canvasY": 651,
+          "durationMs": 80,
+          "visible": true
+        },
+        {
+          "atlasX": 906,
+          "atlasY": 0,
+          "width": 420,
+          "height": 634,
+          "canvasX": 489,
+          "canvasY": 705,
+          "durationMs": 65,
+          "visible": true
+        },
+        {
+          "atlasX": 1328,
+          "atlasY": 0,
+          "width": 593,
+          "height": 469,
+          "canvasX": 308,
+          "canvasY": 870,
+          "durationMs": 65,
+          "visible": true
+        },
+        {
+          "atlasX": 0,
+          "atlasY": 1157,
+          "width": 708,
+          "height": 446,
+          "canvasX": 192,
+          "canvasY": 893,
+          "durationMs": 75,
+          "visible": true
+        },
+        {
+          "atlasX": 0,
+          "atlasY": 697,
+          "width": 713,
+          "height": 458,
+          "canvasX": 187,
+          "canvasY": 881,
+          "durationMs": 85,
+          "visible": true
+        },
+        {
+          "atlasX": 715,
+          "atlasY": 697,
+          "width": 724,
+          "height": 458,
+          "canvasX": 176,
+          "canvasY": 881,
+          "durationMs": 210,
+          "visible": true
+        }
+      ]
+    },
+    {
+      "id": "blink-get-up",
+      "name": "깜빡이며 기상",
+      "image": "blink-get-up.png",
+      "anchorX": 896,
+      "atlas": {
+        "width": 2048,
+        "height": 1183
+      },
+      "frames": [
+        {
+          "atlasX": 459,
+          "atlasY": 0,
+          "width": 724,
+          "height": 458,
+          "canvasX": 176,
+          "canvasY": 881,
+          "durationMs": 145,
+          "visible": true
+        },
+        {
+          "atlasX": 726,
+          "atlasY": 725,
+          "width": 1,
+          "height": 1,
+          "canvasX": 896,
+          "canvasY": 1336,
+          "durationMs": 75,
+          "visible": false
+        },
+        {
+          "atlasX": 1185,
+          "atlasY": 0,
+          "width": 724,
+          "height": 458,
+          "canvasX": 176,
+          "canvasY": 881,
+          "durationMs": 95,
+          "visible": true
+        },
+        {
+          "atlasX": 729,
+          "atlasY": 725,
+          "width": 1,
+          "height": 1,
+          "canvasX": 896,
+          "canvasY": 1336,
+          "durationMs": 75,
+          "visible": false
+        },
+        {
+          "atlasX": 0,
+          "atlasY": 725,
+          "width": 724,
+          "height": 458,
+          "canvasX": 176,
+          "canvasY": 881,
+          "durationMs": 95,
+          "visible": true
+        },
+        {
+          "atlasX": 732,
+          "atlasY": 725,
+          "width": 1,
+          "height": 1,
+          "canvasX": 896,
+          "canvasY": 1336,
+          "durationMs": 75,
+          "visible": false
+        },
+        {
+          "atlasX": 0,
+          "atlasY": 0,
+          "width": 457,
+          "height": 723,
+          "canvasX": 669,
+          "canvasY": 616,
+          "durationMs": 190,
+          "visible": true
+        }
+      ]
+    }
+  ]
+}

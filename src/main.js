@@ -245,7 +245,7 @@
     click();
     me.locked = true;
     if (app.mode === 'practice') {
-      startVersus([id, id], pickMap(), (Math.random() * 2 ** 32) >>> 0);
+      startVersus([id, 'DUMMY'], pickMap(), (Math.random() * 2 ** 32) >>> 0);
       return;
     }
     if (app.mode === 'ai') { // CPU 캐릭터는 랜덤
@@ -322,7 +322,12 @@
     }
     if (app.mode !== 'practice' || app.modal) return;
     const state = g.state;
-    if (/^Digit[1-5]$/.test(code)) setDummyMode(g.dummy, Number(code.slice(5)));
+    if (/^Digit[1-5]$/.test(code)) {
+      setDummyMode(g.dummy, Number(code.slice(5)));
+      // 가만히 서 있기(1)는 허수아비, 동작이 필요한 2~5 는 내 캐릭터 복제 (허수아비는 가드·펀치·점프·앉기 그림이 없음)
+      const want = g.dummy.mode === 1 ? 'DUMMY' : state.fighters[0].charId;
+      if (state.fighters[1].charId !== want) { setFighterChar(state, 1, want); cues.reset(); renderer.reset(); }
+    }
     else if (code === 'KeyR') {
       if (state.phase === 'matchEnd') sounds.play('rematch');
       cues.reset();

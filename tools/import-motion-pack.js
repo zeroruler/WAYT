@@ -139,6 +139,7 @@ function readLayered(packDir) {
 }
 
 const PACKS = {
+  dummy: { dir: 'scarecrow-hit', atlas: true },
   lee: { dir: 'LEE-Guitar-Handoff', layered: true, anims: LEE_ANIMS },
   // DONG: dong/ 폴더 (2026-12-03). 일어서기 시트와 헛잡기 시트는 없다 (잡기 시도 6컷이 대기 자세로 돌아옴)
   get dong() {
@@ -370,7 +371,57 @@ function writeStrip(srcs, out) {
     '-filter_complex', 'hstack=inputs=' + srcs.length, '-frames:v', '1', '-pix_fmt', 'rgba', out]);
 }
 
+// 허수아비 (scarecrow-hit/, 2026-12-04): animations.json 의 아틀라스 조각을 가상 캔버스 위치대로 같은 크기 칸에 놓고 반으로 줄인다.
+// visible:false 컷은 빈 칸. 대기 idle.png (512×768) 는 따로 받은 한 장 — IDLE_AT 은 기상 마지막 컷(서 있는 자세)과 겹치는 위치
+const CROP = { x: 170, y: 608, w: 980, h: 736 }; // 모든 컷이 들어가는 캔버스 구역
+const IDLE_AT = [643, 595];
+const ATLAS_CLIPS = { hitHigh: 'high-hit', hitLow: 'low-hit', fall: 'grab-fall', getup: 'blink-get-up' };
+const IDLE_BOX = [671, 618, 453, 719];
+
+function buildAtlas(set, cfg) {
+  const packDir = path.join(ROOT, cfg.dir);
+  const pack = JSON.parse(fs.readFileSync(path.join(packDir, 'animations.json'), 'utf8'));
+  const outDir = path.join(ROOT, 'assets', set);
+  fs.mkdirSync(outDir, { recursive: true });
+  const fw = CROP.w / 2, fh = CROP.h / 2;
+  const standHeight = IDLE_BOX[3] / 2, ax = (pack.clips[0].anchorX - CROP.x) / 2, ay = (pack.groundY - CROP.y) / 2;
+  const meta = {};
+  const write = (name, source, list) => { // list: [{ sx, sy, w, h, cx, cy, ms, visible }]
+    const img = readPng(path.join(packDir, source));
+    const sheet = Buffer.alloc(fw * list.length * fh * 4), boxes = [];
+    list.forEach((f, i) => {
+      const cell = Buffer.alloc(CROP.w * CROP.h * 4);
+      if (f.visible) for (let y = 0; y < f.h; y++) {
+        const ty = f.cy - CROP.y + y, p = ((f.sy + y) * img.w + f.sx) * 4;
+        if (ty >= 0 && ty < CROP.h) img.raw.copy(cell, (ty * CROP.w + f.cx - CROP.x) * 4, p, p + f.w * 4); // 구역 밖의 줄은 투명 여백 (idle.png)
+      }
+      const half = Buffer.alloc(fw * fh * 4); // 2×2 평균 (투명한 점의 색은 섞이지 않게 알파로 가중)
+      for (let y = 0; y < fh; y++) for (let x = 0; x < fw; x++) {
+        const ps = [0, 4, CROP.w * 4, CROP.w * 4 + 4].map((d) => (y * 2 * CROP.w + x * 2) * 4 + d);
+        const a = ps.reduce((s, p) => s + cell[p + 3], 0), q = (y * fw + x) * 4;
+        if (!a) continue;
+        for (let c = 0; c < 3; c++) half[q + c] = Math.round(ps.reduce((s, p) => s + cell[p + c] * cell[p + 3], 0) / a);
+        half[q + 3] = Math.round(a / 4);
+      }
+      const bb = bbox(half, fw, fh);
+      boxes.push(bb ? [bb.x, bb.y, bb.w, bb.h] : [Math.round(ax), Math.round(ay), 1, 1]);
+      for (let y = 0; y < fh; y++) half.copy(sheet, (y * fw * list.length + i * fw) * 4, y * fw * 4, (y + 1) * fw * 4);
+    });
+    fs.writeFileSync(path.join(outDir, name + '.png'), encodePng(sheet, fw * list.length, fh));
+    meta[name] = { src: 'assets/' + set + '/' + name + '.png', frames: list.length, fw, fh, delays: list.map((f) => f.ms), standHeight, anchor: 'fixed', ax, ay, boxes };
+    console.log(name.padEnd(18), list.length + 'f', fw + 'x' + fh);
+  };
+
+  write('idle', 'idle.png', [{ sx: 0, sy: 0, w: 512, h: 768, cx: IDLE_AT[0], cy: IDLE_AT[1], ms: 120, visible: true }]);
+  for (const [name, id] of Object.entries(ATLAS_CLIPS)) {
+    const clip = pack.clips.find((c) => c.id === id);
+    write(name, clip.image, clip.frames.map((f) => ({ sx: f.atlasX, sy: f.atlasY, w: f.width, h: f.height, cx: f.canvasX, cy: f.canvasY, ms: f.durationMs, visible: f.visible })));
+  }
+  return meta;
+}
+
 function buildPack(set, cfg) {
+  if (cfg.atlas) return buildAtlas(set, cfg);
   const packDir = path.join(ROOT, cfg.dir);
   const A = readPack(packDir, cfg);
   const outDir = path.join(ROOT, 'assets', set);

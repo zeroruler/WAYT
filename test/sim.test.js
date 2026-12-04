@@ -11,7 +11,7 @@ function load() {
     const file = path.join(__dirname, '..', 'src', f + '.js');
     vm.runInContext(fs.readFileSync(file, 'utf8'), ctx, { filename: file });
   }
-  return vm.runInContext('({ TUNING, CHARACTERS, createState, step, setMode, resetRound, createDummy, dummyInput, createAI, aiInput, createAIMemory, aiPredict, aiCounter, AI_LEVELS, getHurtbox, bodyScale, getMove, toggleUltLock, rosterIds })', ctx);
+  return vm.runInContext('({ TUNING, CHARACTERS, createState, step, setMode, resetRound, createDummy, dummyInput, createAI, aiInput, createAIMemory, aiPredict, aiCounter, AI_LEVELS, getHurtbox, bodyScale, getMove, toggleUltLock, rosterIds, setFighterChar })', ctx);
 }
 
 const G = load();
@@ -1178,6 +1178,20 @@ test('LEE: 연습 모드 궁 고정은 해당 없음, 다른 캐릭터에는 줄
   assert.strictEqual(P2(st).strings, 0);
   run(st, 30, tap);
   assert.strictEqual(P1(st).strings, 5);
+});
+
+test('허수아비(DUMMY)는 숨김 캐릭터라 선택 목록에 없고, 궁이 없다', () => {
+  assert.ok(!G.rosterIds().includes('DUMMY'));
+  assert.strictEqual(G.CHARACTERS.DUMMY.ult.type, 'none');
+});
+
+test('setFighterChar: 위치·방향은 두고 캐릭터만 새로 바꾸며 궁 고정은 풀린다', () => {
+  const st = G.createState({ mode: 'practice', p1: 'KWON', p2: 'DUMMY' });
+  const d = st.fighters[1];
+  d.x = 300; d.facing = 1; st.ultLock[1] = true;
+  G.setFighterChar(st, 1, 'KWON');
+  const n = st.fighters[1];
+  assert.deepStrictEqual([n.charId, n.x, n.facing, n.hp, n.maxHp, n.st, st.ultLock[1]], ['KWON', 300, 1, 1200, 1200, 'idle', false]);
 });
 
 let failed = 0;

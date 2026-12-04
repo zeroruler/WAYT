@@ -238,11 +238,40 @@ function createRenderer(canvas) {
     return byDelays(d, ((frame * 1000) / 60) % total, total);
   }
 
+  // 허수아비 (CHARACTERS.DUMMY): 대기 · 상단/하단 피격 · 넘어짐 · 깜빡이며 기상만 있다.
+  // 팩의 재생 시간 비율을 지키되 길이는 게임의 경직·다운 시간에 맞춘다 (판정 시간은 바꾸지 않음)
+  const DUMMY_FALL = 16, DUMMY_GETUP = 34; // 프레임: 맞아서 날아가는 동안 쓰러지기, 다운 끝의 기상
+  function dummySprite(state, f) {
+    const set = sprites[CHARACTERS[f.charId].sprite.set];
+    const cut = (anim, t, total) => ({ anim, idx: byDelays(set[anim].meta.delays, Math.max(0, Math.min(t, total - 1)), total) });
+    const lying = () => ({ anim: 'fall', idx: set.fall.meta.frames - 1 });
+    switch (f.st) {
+      case 'hitstun': return cut(f.hitLow || f.crouchHit ? 'hitLow' : 'hitHigh', f.sf, f.sf + f.stun);
+      case 'knockdown': return cut('fall', f.sf, DUMMY_FALL);
+      case 'down': {
+        const start = TUNING.downTime - DUMMY_GETUP;
+        if ((state.mode === 'match' && f.hp <= 0) || f.sf < start) return lying();
+        return cut('getup', f.sf - start, DUMMY_GETUP);
+      }
+      case 'thrown': { // 던져지는 동안 넘어지며 착지할 자리(던진 사람 뒤)로 넘어간다 — 다운으로 바뀔 때 순간이동처럼 보이지 않게
+        const opp = state.fighters[1 - f.index];
+        if (opp.st !== 'throw') return lying();
+        const T = TUNING.throw, S = TUNING.stage, half = TUNING.body.width / 2;
+        const p = Math.min(1, opp.sf / T.duration), q = Math.max(0, (p - 0.25) / 0.75);
+        const land = Math.max(S.left + half, Math.min(S.right - half, opp.x + opp.throwDir * T.landDistance));
+        return Object.assign(cut('fall', opp.sf, T.duration),
+          { host: Object.assign({}, f, { x: f.x + (land - f.x) * q, y: Math.sin(Math.PI * q) * 70, facing: -opp.throwDir }) });
+      }
+      default: return { anim: 'idle', idx: 0, rot: Math.sin(state.frame * 0.045) * 0.025 }; // 말뚝 끝을 축으로 살짝 흔들림
+    }
+  }
+
   // 현재 상태 → { anim, idx, rot, overlay } (null 이면 그리지 않음)
   function spriteFor(state, f) {
     const opp = state.fighters[1 - f.index];
     const ult = f.ultTimer > 0;
     if (untransform[f.index] && f.st !== 'idle') untransform[f.index] = null; // 풀리는 도중 다른 행동을 하면 풀림 모션은 버린다 (나중에 다시 나오지 않게)
+    if (CHARACTERS[f.charId].sprite.dummy) return dummySprite(state, f);
     switch (f.st) {
       case 'ultStart':
         if (hasAnim(f, 'ultCall')) { // 스킬형 궁 시작 모션 (SOO 파도 부르기): 컷 길이 비율대로 궁 시작 시간에 맞춤

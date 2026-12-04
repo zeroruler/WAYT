@@ -45,6 +45,13 @@ function resetFighter(f, x, facing) {
   Object.assign(f, fresh, { x, facing });
 }
 
+// 연습 모드: 더미의 캐릭터를 그 자리에서 바꾼다 (허수아비 ↔ 동작이 필요한 더미 모드의 캐릭터)
+function setFighterChar(state, index, charId) {
+  const { x, facing } = state.fighters[index];
+  state.fighters[index] = Object.assign(createFighter(index, charId), { x, facing });
+  state.ultLock[index] = false;
+}
+
 function resetRound(state) {
   const s = TUNING.stage, mid = s.width / 2;
   resetFighter(state.fighters[0], mid - s.startGap / 2, 1);

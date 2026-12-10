@@ -91,7 +91,7 @@ function aiClassify(ai, opp, me, frame) {
     else if (opp.st === 'dash') a = opp.dashDir > 0 ? 'dashIn' : 'dashBack';
     else if (opp.st === 'guard' && prev !== 'blockstun') a = 'guard';
     else if (opp.st === 'crouch') a = 'crouch';
-    else if (opp.st === 'ultStart') a = 'special';
+    else if (opp.st === 'ultStart' || opp.st === 'dagger') a = 'special';
   }
   if (opp.st === 'walk') { if (++o.walkT === 8) a = toward(opp.vx) ? 'walkIn' : 'walkBack'; }
   else o.walkT = 0;
@@ -346,6 +346,10 @@ function aiThink(ai, state, me, opp, seen) {
   }
 
   // ---- 반응 (보이는 상대 기준) ----
+  if (seen.st === 'dagger') { // YOO 단검: 한 번 판단해서, 막기로 했으면 날아오는 동안 가드를 쥔다
+    if (ai.daggerSeen !== seen.moveStart) { ai.daggerSeen = seen.moveStart; ai.daggerGuard = aiChance(ai, L.block); }
+    if (ai.daggerGuard && opp.st === 'dagger') { ai.plan = null; ai.next = null; return 'k'; }
+  }
   if (!ai.plan || ai.plan.kind === 'move') {
     const strike = aiStrike(opp, seen);
     const key = seen.moveStart + ':' + seen.move;
@@ -421,7 +425,8 @@ function aiDecide(ai, state, me, opp, seen, c) {
   // 궁: 처형(GYU) 이 되면 무조건, 기술형은 닿는 거리에서, 그 밖은 아무 때나
   if (canUseUlt(me) && !ultCfg.escape && ultCfg.type !== 'cleanse' && aiChance(ai, L.ult)) {
     // 줄 갈기(LEE)는 무적이 없어서 떨어져 있거나 상대가 누웠을 때만
-    const inRange = ultCfg.type === 'move' ? dist < 170 : ultCfg.type === 'restring' ? dist > 220 || seen.st === 'down' : true;
+    const inRange = ultCfg.type === 'move' ? dist < 170 : ultCfg.type === 'restring' ? dist > 220 || seen.st === 'down'
+      : ultCfg.type === 'dagger' ? seen.st !== 'down' && seen.st !== 'knockdown' : true;
     if (inRange) { aiSetPlan(ai, 'ult'); return; }
   }
   if (ultCfg.escape && canUseUlt(me) && typeof canExecute === 'function' && canExecute(me, opp) && aiChance(ai, L.ult)) {

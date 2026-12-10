@@ -5,7 +5,7 @@
 
 const BUTTONS = ['left', 'right', 'jump', 'crouch', 'attack', 'guard', 'skill', 'ult', 'dash'];
 const NEUTRAL_STATES = ['idle', 'walk', 'crouch', 'guard'];
-const UNHITTABLE_STATES = ['knockdown', 'down', 'throw', 'thrown', 'glitch'];
+const UNHITTABLE_STATES = ['knockdown', 'down', 'throw', 'thrown', 'glitch', 'dagger'];
 
 function neutralInput() {
   const o = {};
@@ -153,7 +153,7 @@ function moveDamage(f, m) {
 function ultActive(f) { return f.ultTimer > 0; }
 // 스킬형 궁 (ult.type 'skill'): 버프 시간(ultTimer) 없이 궁 시작 모션 중 한 번 발동 (SOO 파도)
 // 기술형 궁 (ult.type 'move'): 궁 시작 모션 없이 ult.move 를 일반 공격처럼 바로 씀 (YO 전격). 가드·피격 규칙도 일반 공격과 같다
-function isSkillUlt(f) { const t = charOf(f).ult.type; return t === 'skill' || t === 'move'; }
+function isSkillUlt(f) { const t = charOf(f).ult.type; return t === 'skill' || t === 'move' || t === 'dagger'; }
 // 궁 없음 (ult.type 'none', KWON): 게이지가 차지 않고 궁을 쓸 수 없다. 대신 기본 스탯이 높다
 function hasNoUlt(f) { return charOf(f).ult.type === 'none'; }
 // 정화형 궁 (ult.type 'cleanse', OMEN): 게이지가 없다. 체력 threshold 이하에서 라운드당 한 번
@@ -213,7 +213,7 @@ function updateSeals(state) {
   for (const a of state.fighters) {
     if (!a.sealFuse) continue;
     const d = state.fighters[1 - a.index];
-    if (a.sealFuse === 1 && [a.st, d.st].some((s) => s === 'throw' || s === 'thrown' || s === 'glitch')) {
+    if (a.sealFuse === 1 && [a.st, d.st].some((s) => s === 'throw' || s === 'thrown' || s === 'glitch' || s === 'dagger')) {
       a.ultTimer = Math.max(a.ultTimer, 2);
       continue;
     }
@@ -423,6 +423,10 @@ function updateFighter(state, f, opp, inp) {
       if (f.sf >= ultStartFrames(f)) toNeutral(f, inp);
       break;
     case 'throw': doThrow(state, f, opp, inp); break;
+    case 'daggerEnd':
+      if (f.sf >= charOf(f).ult.dagger.recovery) toNeutral(f, inp);
+      break;
+    // 'dagger': updateDaggers 가 처리
     // 'knockdown', 'thrown': 물리/상대가 처리
   }
 }
@@ -477,7 +481,7 @@ function omenCleanse(state, f, opp) {
   f.move = null; f.st = 'glitch'; f.sf = 0;
   faceOpponent(f, opp);
   f.invuln = u.glitchFrames + 1;
-  if (Math.abs(opp.x - f.x) < u.pushRange && opp.st !== 'throw' && !state.execution) {
+  if (Math.abs(opp.x - f.x) < u.pushRange && opp.st !== 'throw' && opp.st !== 'dagger' && !state.execution) {
     const dir = Math.sign(opp.x - f.x) || f.facing;
     opp.push = dir * u.pushback;
     if (opp.st === 'attack' || opp.st === 'airAttack' || opp.st === 'dash') toNeutral(opp, opp.prev); // 하던 공격이 끊긴다 (공중이면 점프 상태로)
@@ -505,7 +509,7 @@ function doGlitch(state, f, inp) {
 // 처형 모션 → 영상 → 게임으로 돌아옴 → 붉게 터짐 → 증발 → 끝나면 상대 KO. 연출은 render.js 가 state.execution.t 로 그린다
 function canExecute(f, opp) {
   const E = charOf(f).ult.execute;
-  return !!E && opp.hp > 0 && opp.hp <= opp.maxHp * E.threshold && opp.st !== 'glitch'; // 해킹 중(면역)인 OMEN 은 처형 못 함
+  return !!E && opp.hp > 0 && opp.hp <= opp.maxHp * E.threshold && opp.st !== 'glitch' && opp.st !== 'dagger'; // 해킹 중(면역)인 OMEN·단검인 YOO 는 처형 못 함
 }
 
 function executionTimes(E) { // 구간 경계 (프레임): dark 영상 시작, lit 게임으로 돌아옴, impact 붉게 터짐, end 끝
@@ -574,6 +578,7 @@ function doNeutral(state, f, opp, inp) {
 
   if (fresh(f, 'ult', now) && canUseUlt(f)) {
     if (c.ult.type === 'restring') startRestring(state, f);
+    else if (c.ult.type === 'dagger') startDagger(state, f);
     else startUlt(state, f, opp);
     return;
   }
@@ -777,7 +782,7 @@ function land(state, f) {
 function separate(a, b) {
   const B = TUNING.body;
   const skip = ['throw', 'thrown', 'knockdown'];
-  if (skip.includes(a.st) || skip.includes(b.st)) return;
+  if (skip.includes(a.st) || skip.includes(b.st) || a.st === 'dagger' || b.st === 'dagger') return; // 단검은 몸을 뚫고 지나간다
   if (!(a.y < b.y + B.pushHeight && b.y < a.y + B.pushHeight)) return;
   const minD = halfWidth(a) + halfWidth(b);
   const dx = b.x - a.x;
@@ -1012,6 +1017,63 @@ function updateShots(state) {
   });
 }
 
+// ---------- 단검 돌진 (YOO 궁) ----------
+// 몸이 단검이 되어(st 'dagger', UNHITTABLE_STATES 라 완전 무적) windup 뒤 바라보던 쪽으로 날아간다.
+// 상대를 지나치는 순간 판정하고, 맞든 막히든 빗나가든 상대의 바로 뒤에 나타난다 (st 'daggerEnd', 빈틈).
+
+function startDagger(state, f) {
+  consume(f, 'ult');
+  f.gauge = 0;
+  f.st = 'dagger'; f.sf = 0; f.vx = 0; f.push = 0; f.move = null; f.moveStart = state.frame;
+  emit(state, 'ult', { who: f.index, x: f.x, y: 200, text: charOf(f).ult.name, small: true });
+  emit(state, 'daggerStart', { who: f.index, x: f.x, y: charOf(f).ult.dagger.y });
+}
+
+function updateDaggers(state) {
+  for (const f of state.fighters) {
+    if (f.st !== 'dagger') continue;
+    const D = charOf(f).ult.dagger, d = state.fighters[1 - f.index], dir = f.facing;
+    if (f.sf < D.windup) continue;
+    const from = f.x, to = f.x + dir * D.speed;
+    if ((to - d.x) * dir < 0) { f.x = to; continue; }
+    daggerPierce(state, f, d, D, from, dir);
+  }
+}
+
+function daggerPierce(state, f, d, D, from, dir) {
+  const y = f.y + D.y;
+  const path = { x: Math.min(from, d.x), y: y - D.hitHeight / 2, w: Math.abs(d.x - from), h: D.hitHeight };
+  const hit = vulnerable(d) && overlaps(path, getHurtbox(d));
+  const blocked = hit && canBlock(d, { x: d.x - dir, facing: dir }); // 날아온 쪽을 보고 있어야 막는다
+
+  // 상대 바로 뒤에 나타남. 벽에 붙어 자리가 없으면 상대를 앞으로 밀고 들어간다
+  const minD = halfWidth(f) + halfWidth(d);
+  f.x = d.x + dir * (minD + D.gap);
+  clampToStage(f);
+  if ((f.x - d.x) * dir < minD) { d.x = f.x - dir * minD; clampToStage(d); }
+  f.st = 'daggerEnd'; f.sf = 0; f.facing = -dir;
+  emit(state, 'daggerStrike', { who: f.index, x: d.x, y, dir });
+
+  if (!hit) return;
+  if (blocked) {
+    d.st = 'blockstun'; d.sf = 0; d.stun = D.blockstun; d.vx = 0; d.push = 0;
+    passiveHook(d, 'onBlock');
+    addGauge(d, TUNING.ultGauge.onBlock);
+    state.hitstop = Math.max(state.hitstop, TUNING.hitstop.block);
+    emit(state, 'block', { who: f.index, x: d.x, y, dir, category: 'dagger' });
+    return;
+  }
+  const dmg = Math.round(statOf(f.charId, 'attack') * D.power * defenseMul(d));
+  d.hp -= dmg;
+  passiveHook(d, 'onHit');
+  d.comboTaken++;
+  const armored = hasArmor(d);
+  if (armored) emit(state, 'armor', { who: d.index, x: d.x, y, dmg });
+  else { knockDown(d, dir); d.vx = 0; d.push = 0; } // 그 자리에서 쓰러짐 (YOO 가 바로 뒤에 남게)
+  state.hitstop = Math.max(state.hitstop, TUNING.hitstop.crush);
+  emit(state, 'hit', { who: f.index, x: d.x, y, dmg, crush: null, category: 'dagger', combo: d.comboTaken, dir, heavy: true, knockdown: !armored });
+}
+
 // ---------- 라운드 ----------
 
 function checkKO(state) {
@@ -1104,6 +1166,7 @@ function step(state, inP1, inP2) {
   physics(state, b);
   separate(a, b);
   resolveHits(state, a, b);
+  updateDaggers(state);
   updateWaves(state);
   updateShots(state);
   updateSeals(state);

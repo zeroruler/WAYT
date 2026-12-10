@@ -41,7 +41,7 @@ function run(st, frames, script) {
 const tests = [];
 const test = (name, fn) => tests.push({ name, fn });
 test('숨긴 캐릭터(YO)는 선택 목록에 없고, 정의는 남아 있다', () => {
-  assert.deepStrictEqual([...G.rosterIds()], ['JIN', 'SOO', 'KWON', 'GYU', 'DONG', 'LEE']);
+  assert.deepStrictEqual([...G.rosterIds()], ['JIN', 'SOO', 'KWON', 'GYU', 'DONG', 'LEE', 'YOO']);
   assert.ok(G.CHARACTERS.YO);
 });
 const P1 = (st) => st.fighters[0], P2 = (st) => st.fighters[1];
@@ -1192,6 +1192,63 @@ test('setFighterChar: 위치·방향은 두고 캐릭터만 새로 바꾸며 궁
   G.setFighterChar(st, 1, 'KWON');
   const n = st.fighters[1];
   assert.deepStrictEqual([n.charId, n.x, n.facing, n.hp, n.maxHp, n.st, st.ultLock[1]], ['KWON', 300, 1, 1200, 1200, 'idle', false]);
+});
+
+// ---------- YOO 궁: 단검 돌진 ----------
+function yooUlt(p2 = 'JIN', gap = 300) {
+  const st = G.createState({ mode: 'practice', p1: 'YOO', p2 });
+  P1(st).x = 400; P2(st).x = 400 + gap;
+  P1(st).gauge = G.TUNING.ultGauge.max;
+  return st;
+}
+const daggerDmg = () => G.CHARACTERS.YOO.stats.attack * G.CHARACTERS.YOO.ult.dagger.power;
+
+test('YOO: 게이지가 JIN 의 약 70% 만 맞혀도 가득 참', () => {
+  const st = yooUlt('JIN', 90);
+  P1(st).gauge = 0;
+  run(st, 30, (t) => [t === 0 ? 'j' : '', '']);
+  assert.ok(Math.abs(P1(st).gauge - G.TUNING.ultGauge.onHit / 0.7) < 0.1);
+});
+
+test('YOO 궁: 상대를 뚫고 바로 뒤로 이동, 피해 + 다운, 게이지 0', () => {
+  const st = yooUlt();
+  run(st, 80, (t) => [t === 0 ? 'i' : '', '']);
+  assert.strictEqual(P2(st).hp, 1000 - daggerDmg());
+  assert.ok(P1(st).x > P2(st).x && P1(st).x - P2(st).x < 90, `뒤 ${P1(st).x - P2(st).x}`);
+  assert.strictEqual(P1(st).facing, -1);
+  assert.strictEqual(P1(st).gauge, 0);
+});
+
+test('YOO 궁: 단검인 동안 완전 무적, 돌아온 뒤에는 아니다', () => {
+  const st = yooUlt('JIN', 60); // 상대 코앞에서 같은 순간 펀치
+  run(st, 10, (t) => [t === 0 ? 'i' : '', t === 0 ? 'j' : '']);
+  assert.strictEqual(P1(st).hp, 1000);
+  for (let i = 0; i < 80 && P1(st).st !== 'daggerEnd'; i++) run(st, 1, () => ['', '']);
+  assert.strictEqual(P1(st).st, 'daggerEnd');
+  assert.strictEqual(P1(st).invuln, 0);
+});
+
+test('YOO 궁: 가드하면 피해 없이 뒤로 지나가고, 막은 쪽이 먼저 움직인다', () => {
+  const st = yooUlt();
+  run(st, 40, (t) => [t === 0 ? 'i' : '', 'k']);
+  assert.strictEqual(P2(st).hp, 1000);
+  assert.ok(P1(st).x > P2(st).x);
+  assert.strictEqual(P1(st).st, 'daggerEnd');
+  assert.notStrictEqual(P2(st).st, 'blockstun');
+});
+
+test('YOO 궁: 벽에 붙은 상대도 뒤(벽 쪽)로 파고든다', () => {
+  const st = yooUlt();
+  P2(st).x = G.TUNING.stage.right - 30; P1(st).x = 700;
+  run(st, 80, (t) => [t === 0 ? 'i' : '', '']);
+  assert.ok(P1(st).x > P2(st).x, `${P1(st).x} > ${P2(st).x}`);
+});
+
+test('YOO 궁: DONG 인장 폭발은 단검인 동안 터지지 않는다', () => {
+  const st = yooUlt('DONG');
+  P2(st).sealFuse = 1; P2(st).sealDmg = 100; P2(st).ultTimer = 100;
+  run(st, 5, (t) => [t === 0 ? 'i' : '', '']);
+  assert.strictEqual(P1(st).hp, 1000);
 });
 
 let failed = 0;

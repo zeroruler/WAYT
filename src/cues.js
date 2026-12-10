@@ -45,6 +45,7 @@ function createCues(sound) {
         case 'restring': sound.play('meter_full'); break; // LEE 줄 갈기 완료
         case 'escape': sound.play('gyu_escape'); break;
         case 'shot': sound.play('gyu_shot'); break;
+        case 'daggerStart': case 'daggerStrike': sound.play('dash_f'); break; // YOO 단검: 변할 때·뚫고 지나갈 때
         case 'waveCall': sound.play('soo_slam'); break;
         case 'heal': if (CHARACTERS[f.charId].ult.type !== 'cleanse') sound.play('yo_heal'); break; // OMEN 해킹 회복은 해킹 소리(src/hackaudio.js)만
         case 'execute': sound.play('gyu_execution'); break;

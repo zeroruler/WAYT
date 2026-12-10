@@ -295,6 +295,14 @@ function createRenderer(canvas) {
         if (!s) return { anim: 'idle', idx: 0 };
         return { anim: 'execute', idx: byDelays(s.meta.delays, Math.min(f.sf, E.motion - 1), E.motion) };
       }
+      case 'dagger': { // YOO 궁: 모으는 동안 웅크렸다 변신, 날아갈 때는 단검
+        const D = CHARACTERS[f.charId].ult.dagger;
+        return f.sf < D.windup ? { anim: 'daggerStart', idx: f.sf < D.windup / 2 ? 0 : 1 } : { anim: 'daggerFly', idx: 0 };
+      }
+      case 'daggerEnd': { // 단검에서 사람으로: 컷 길이 비율대로 빈틈 시간에 맞춤
+        const cs = CHARACTERS[f.charId], s = sprites[cs.sprite.set] && sprites[cs.sprite.set].daggerEnd;
+        return s ? { anim: 'daggerEnd', idx: byDelays(s.meta.delays, f.sf, cs.ult.dagger.recovery) } : { anim: 'idle', idx: 0 };
+      }
       case 'idle':
         return untransformSel(state, f) || { anim: 'idle', idx: loopIdx(f, 'idle', state.frame, 7) };
       case 'walk': {
@@ -895,6 +903,7 @@ function createRenderer(canvas) {
           if (lastState) startCutin(lastState.fighters[e.who]);
           break;
         }
+        case 'daggerStrike': streaks(x, y, dir, '#ff3b4d', 14, 18); streaks(x, y, dir, '#ffffff', 8, 22); break; // 뚫고 지나간 자국
         case 'snap': { // LEE 줄 끊김: 머리 위 그 칸에서 튄다
           const f = lastState && lastState.fighters[e.who];
           if (!f) break;

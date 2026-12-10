@@ -324,7 +324,7 @@ function createUI(kit) {
       add(Math.round(w.power * 100) + '%', N); add(' 피해를 입습니다.');
       return out;
     }
-    if (u.seal || u.strings) return out; // DONG·LEE: desc 가 설명 전문
+    if (u.seal || u.strings || u.dagger) return out; // DONG·LEE·YOO: desc 가 설명 전문
     add(u.duration / 60 + '초', N); add('동안 ');
     // 예: 15초동안 공격력이 50% 증가하고 받는 피해가 30% 감소합니다. 몸집이 10% 커지며 공격 사거리가 15% 늘어납니다.
     if (u.damageMul) { add('공격력이 '); add(pct(u.damageMul), N); add(u.damageTakenMul ? ' 증가하고 ' : ' 증가합니다.'); }

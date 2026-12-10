@@ -260,6 +260,37 @@ const CHARACTERS = {
     },
   },
 
+  // YOO: 기본 동작은 YOO/ 모션 팩 (node tools/import-motion-pack.js → assets/yoo) (2026-12-05)
+  // 궁은 단검 돌진: 몸이 단검이 되어 상대를 뚫고 바로 뒤로 이동 (sim.js startDagger·updateDaggers, 그림은 YOO/hound-dagger.gif)
+  YOO: {
+    name: 'YOO',
+    title: '파이터',
+    stats: { attack: 40, hp: 1000 }, // JIN 과 같은 무난한 스탯
+    colors: { p1: '#3d8bfd', p2: '#ff3b3b', ult: '#e5484d' },
+    sprite: { set: 'yoo', height: 185 },
+    portrait: { anim: 'idle', frame: 0, x: 45, y: 3, size: 40 },
+
+    ult: {
+      id: 'houndFang',
+      type: 'dagger',         // 단검 돌진: ultTimer 없음. 단검인 동안(모으기 + 비행) 완전 무적, 돌아온 뒤 빈틈은 맞을 수 있음
+      name: 'HOUND FANG',
+      title: 'HOUND FANG',
+      desc: 'YOO가 단검이 되어 상대를 향해 빠르게 날아갑니다.', // 선택 화면 설명 전문
+      key: 'I',
+      fxColor: '#ff3b4d',
+      gaugeMul: 1.43,         // 필요한 타격 수가 JIN 의 약 70% (맞힘 14.3 / 막음 21.5 / 막힘 7.2)
+      dagger: {
+        windup: 10,           // 단검으로 변해 겨누는 시간 (프레임)
+        speed: 55,            // px/프레임
+        y: 88, hitHeight: 30,  // 날아가는 높이(발 기준)와 판정 두께
+        gap: 10,              // 상대 몸 뒤로 더 띄우는 거리
+        recovery: 24,         // 돌아온 뒤 빈틈
+        power: 3.5,           // 데미지 = 공격력 × 3.5 (40 → 140), 맞으면 그 자리에서 다운
+        blockstun: 12,        // 가드 가능. recovery 보다 짧아서 막으면 반격할 수 있다
+      },
+    },
+  },
+
   // M.E.K.K.A. (내부 id 는 OMEN 그대로: 저장된 AI 기억·해금, 테스트가 이 id 를 씀): vs AI 최상위 보스 전용 (hidden: 선택 화면·랜덤에 안 나옴).
   // 외형은 'M.E.K.K.A./' 모션 팩 (node tools/import-motion-pack.js → assets/omen, assets/sprites-packs.js) (2026-12-03)
   // 궁은 순간 발동 (해킹 동안 팩의 'ult' 6컷을 재생): 체력 50% 이하에서 라운드당 한 번, 어떤 상태에서든 즉시 풀려나며 회복 + 주변 밀쳐내기 + 잠깐 무적 (sim.js omenCleanse)

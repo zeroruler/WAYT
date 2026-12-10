@@ -175,7 +175,50 @@ const PACKS = {
   get omen() {
     return { dir: 'M.E.K.K.A.', manifest: MEKKA_MANIFEST, prefix: 'MORU-', anims: Object.assign({}, STANDARD_ANIMS, { ult: { from: 'ultimate' } }) };
   },
+  // YOO: 'YOO/' 폴더 (2026-12-05). hound-<이름>-sheet.png (가로 스트립, json 없음) + 같은 이름 GIF (컷 시간만 읽음). 일어서기 시트 없음
+  get yoo() {
+    const anims = Object.assign({}, STANDARD_ANIMS);
+    delete anims.standUp;
+    Object.assign(anims, { daggerStart: { from: 'dagger-start' }, daggerFly: { from: 'dagger-fly' }, daggerEnd: { from: 'dagger-end' } });
+    return { dir: 'YOO', manifest: yooManifest(), prefix: 'hound-', anims };
+  },
 };
+
+// YOO 팩: 셀 크기는 JIN 기준표와 같지만 시트마다 몸 위치가 달라서, 기준점은 대기 자세 컷의 bbox 에서 잰 값 (대기 bbox 왼쪽 + 50 = 몸 중심).
+// 컷 시간은 같은 이름 GIF 의 delay. 3타 콤보는 한 장(9컷: 대기·준비·잽·가드 / 스트레이트 / 숙임·어퍼·회수·대기)을 나눔
+// [게임이 찾는 이름]: [파일, 셀, 기준점, 접촉 컷(1부터), slice]
+// idle 은 2026-12-05 교체: hound-idle-new.gif (2배 크기) → 반으로 줄인 hound-idle-new-sheet.png. 머리는 옛 대기와 같은 자리, 뒷발이 앞으로 들어옴
+const YOO_CLIPS = {
+  idle: ['idle-new', [120, 168], [62, 164]], 'walk-forward': ['walk-forward', [120, 168], [60, 164]], 'walk-backward': ['walk-backward', [120, 168], [60, 164]],
+  crouch: ['crouch', [120, 168], [60, 164]], 'guard-up': ['guard-up', [120, 168], [60, 164]], 'guard-down': ['guard-down', [120, 168], [60, 164]],
+  'crouch-walk-forward': ['crouch-walk-forward', [120, 168], [60, 164]], 'crouch-walk-backward': ['crouch-walk-backward', [120, 168], [60, 164]],
+  jump: ['jump', [120, 256], [60, 252]],
+  'single-1': ['combo-3-hit', [208, 168], [98, 164], 3, [0, 4]],
+  'single-2': ['combo-3-hit', [208, 168], [98, 164], 2, [3, 3]],
+  'single-3': ['combo-3-hit', [208, 168], [98, 164], 2, [5, 4]],
+  'calf-kick': ['kick-ground', [208, 168], [92, 164], 4],
+  'crouch-jab': ['crouch-jab', [208, 168], [104, 164], 3],
+  'air-kick-v3': ['kick-air', [208, 256], [99, 252], 3], // 점프 정점 컷과 같은 그림 위치(+39)
+  'grab-attempt': ['grab-attempt', [208, 168], [79, 164], 3], 'grab-whiff': ['grab-whiff', [208, 168], [79, 164]],
+  'grab-success-thrower': ['throw-back-thrower', [480, 224], [231, 216]], // 마지막 컷(서 있는 자세) 기준
+  'grab-success-receiver': ['throw-back-receiver', [480, 224], [231, 216]],
+  'standing-hit': ['standing-hit', [208, 168], [79, 164]], 'low-hit': ['low-hit', [208, 168], [79, 164]], 'crouch-hit': ['crouch-hit', [208, 168], [79, 164]],
+  'dash-forward': ['dash-forward', [208, 192], [106, 188]], 'dash-backward': ['dash-backward', [208, 192], [106, 188]],
+  'air-knockdown': ['air-knockdown', [384, 256], [164, 252]], 'knockdown-get-up': ['knockdown-get-up', [384, 256], [164, 252]], // 기상 마지막 컷 기준, 누운 컷이 두 시트에서 같음
+  // 궁: hound-dagger.gif (2배 크기, 12컷: 대기·웅크림·변신 | 단검 비행 4 | 다시 사람 5) → 반으로 줄인 sheet. 8~12컷은 상대를 돌아본 그림이라
+  // 좌우를 뒤집어 둠 (게임이 도착하면 facing 을 뒤집으므로 화면에는 GIF 그대로). 비행 컷의 x 기준점은 단검 가운데
+  'dagger-start': ['dagger', [384, 192], [86, 188], 0, [1, 2]],
+  'dagger-fly': ['dagger', [384, 192], [100, 188], 0, [3, 1]],
+  'dagger-end': ['dagger', [384, 192], [127, 188], 0, [7, 5]],
+};
+function yooManifest() {
+  const M = {};
+  for (const [name, [file, cell, pivot, contact, slice]] of Object.entries(YOO_CLIPS)) {
+    const ms = probe(path.join(ROOT, 'YOO', 'hound-' + file + '.gif')).delays;
+    M[name] = { file: file + '-sheet', cell, pivot, ms, contact, slice };
+  }
+  return M;
+}
 
 // DONG 팩: json 없이 PNG + 기준표 txt (dong/). 셀 크기·컷 시간은 기준표 값을 그대로 적고, 그림 영역은 잰다.
 // 208 폭 셀은 대기 자세의 몸 중심이 x=104, 던지기 캔버스는 마지막 컷(서 있는 자세) 중심이 x=227.

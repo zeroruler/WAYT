@@ -701,12 +701,13 @@ function yoSetup(dist = 200) {
 const YO_ULT = G.CHARACTERS.YO.ult, BOLT = YO_ULT.move;
 const boltDmg = Math.round(G.CHARACTERS.YO.stats.attack * BOLT.power);
 
-test('YO: 공격력 34·체력 1000, 맞히면 궁 게이지 3배', () => {
+test('YO: 공격력 34·체력 1000, 궁에 필요한 게이지 33', () => {
   const st = yoSetup(90);
   run(st, 30, (t) => [t === 0 ? 'j' : '', '']);
   assert.strictEqual(P1(st).maxHp, 1000);
   assert.strictEqual(P2(st).hp, 1000 - 34);
-  assert.strictEqual(P1(st).gauge, G.TUNING.ultGauge.onHit * 3);
+  assert.strictEqual(P1(st).gauge, G.TUNING.ultGauge.onHit);
+  assert.strictEqual(G.CHARACTERS.YO.ult.gauge, 33);
   assert.strictEqual(P2(st).gauge, 0, '상대(JIN) 게이지 규칙은 그대로');
 });
 
@@ -739,7 +740,7 @@ test('YO 궁: 가드하면 피해·회복 없음', () => {
 
 test('YO 궁: 게이지가 덜 찼으면 안 나감', () => {
   const st = yoSetup(200);
-  P1(st).gauge = 90;
+  P1(st).gauge = 30;
   run(st, 40, (t) => [t === 0 ? 'i' : '', '']);
   assert.strictEqual(P2(st).hp, 1000);
 });
@@ -788,12 +789,13 @@ function gyuSetup(dist = 300, opp = 'JIN') {
   return st;
 }
 
-test('GYU: 공격력 40·체력 850, 맞히면 궁 게이지 4배', () => {
+test('GYU: 공격력 40·체력 850, 궁에 필요한 게이지 25', () => {
   const st = gyuSetup(90);
   run(st, 30, (t) => [t === 0 ? 'j' : '', '']);
   assert.strictEqual(P1(st).maxHp, 850);
   assert.strictEqual(P2(st).hp, 1000 - 40);
-  assert.strictEqual(P1(st).gauge, G.TUNING.ultGauge.onHit * 4);
+  assert.strictEqual(P1(st).gauge, G.TUNING.ultGauge.onHit);
+  assert.strictEqual(G.CHARACTERS.GYU.ult.gauge, 25);
 });
 
 test('GYU 궁: 서서 쓰면 뒤로 약 142 구르고 총알이 상대를 맞힘 (40 × 1.5)', () => {
@@ -869,7 +871,7 @@ test('GYU 궁: 넉백(공중 다운)·누운 상태·잡혀 던져지는 중에�
 
 test('GYU 궁: 게이지가 덜 찼으면 경직 중에 눌러도 안 나감', () => {
   const st = gyuSetup(90);
-  P1(st).gauge = 90;
+  P1(st).gauge = 20;
   P1(st).st = 'hitstun'; P1(st).stun = 20;
   run(st, 1, () => ['i', '']);
   assert.strictEqual(P1(st).st, 'hitstun');
@@ -1050,11 +1052,12 @@ test('DONG: 10초 안에 3개를 못 채우면 인장은 사라짐', () => {
   assert.strictEqual(P1(st).sealDmg, 0);
 });
 
-test('DONG: 게이지 1.5배 (맞힘 15), 라운드가 바뀌면 인장 0', () => {
+test('DONG: 궁에 필요한 게이지 70, 라운드가 바뀌면 인장 0', () => {
   const st = G.createState({ mode: 'practice', p1: 'DONG', p2: 'JIN' });
   st.fighters[0].x = 600; st.fighters[1].x = 690;
   run(st, 30, jab);
-  assert.strictEqual(P1(st).gauge, 15);
+  assert.strictEqual(P1(st).gauge, 10);
+  assert.strictEqual(G.CHARACTERS.DONG.ult.gauge, 70);
   P1(st).seals = 2;
   G.resetRound(st);
   assert.strictEqual(P1(st).seals, 0);
@@ -1111,13 +1114,14 @@ test('LEE: 잡기는 줄을 안 쓰고 항상 129', () => {
   assert.strictEqual(P1(st).strings, 6);
 });
 
-test('LEE: 게이지 1.7배 (맞힘 17, 막힘 8.5)', () => {
+test('LEE: 궁에 필요한 게이지 60, 차는 양은 공통 (맞힘 10, 막힘 5)', () => {
   const a = leeSetup();
   run(a, 30, tap);
-  assert.strictEqual(P1(a).gauge, 17);
+  assert.strictEqual(P1(a).gauge, 10);
+  assert.strictEqual(G.CHARACTERS.LEE.ult.gauge, 60);
   const b = leeSetup();
   run(b, 30, (t) => [t === 0 ? 'j' : '', 'k']);
-  assert.strictEqual(P1(b).gauge, 8.5);
+  assert.strictEqual(P1(b).gauge, 5);
 });
 
 test('LEE: 리치는 110/110/115/105/125/145, 다른 캐릭터는 그대로', () => {
@@ -1128,7 +1132,7 @@ test('LEE: 리치는 110/110/115/105/125/145, 다른 캐릭터는 그대로', ()
 });
 
 test('LEE: 줄 갈기는 0줄 + 게이지 가득에서만', () => {
-  for (const [strings, gauge] of [[1, 100], [0, 99]]) {
+  for (const [strings, gauge] of [[1, 60], [0, 59]]) {
     const st = leeSetup(300);
     P1(st).strings = strings; P1(st).gauge = gauge;
     run(st, 5, (t) => [t === 0 ? 'i' : '', '']);
@@ -1201,13 +1205,15 @@ function yooUlt(p2 = 'JIN', gap = 300) {
   P1(st).gauge = G.TUNING.ultGauge.max;
   return st;
 }
-const daggerDmg = () => G.CHARACTERS.YOO.stats.attack * G.CHARACTERS.YOO.ult.dagger.power;
+const daggerDmg = () => Math.round(G.CHARACTERS.YOO.stats.attack * G.CHARACTERS.YOO.ult.dagger.power);
 
-test('YOO: 게이지가 JIN 의 약 70% 만 맞혀도 가득 참', () => {
+test('YOO: 게이지 70 — 7번 맞히면 가득 (JIN 은 10번)', () => {
   const st = yooUlt('JIN', 90);
-  P1(st).gauge = 0;
+  P1(st).gauge = 60;
   run(st, 30, (t) => [t === 0 ? 'j' : '', '']);
-  assert.ok(Math.abs(P1(st).gauge - G.TUNING.ultGauge.onHit / 0.7) < 0.1);
+  assert.strictEqual(P1(st).gauge, 70);
+  run(st, 60, (t) => [t === 30 ? 'j' : '', '']);
+  assert.strictEqual(P1(st).gauge, 70, '필요량 이상은 안 참');
 });
 
 test('YOO 궁: 상대를 뚫고 바로 뒤로 이동, 피해 + 다운, 게이지 0', () => {
@@ -1222,7 +1228,7 @@ test('YOO 궁: 상대를 뚫고 바로 뒤로 이동, 피해 + 다운, 게이지
 test('YOO 궁: 단검인 동안 완전 무적, 돌아온 뒤에는 아니다', () => {
   const st = yooUlt('JIN', 60); // 상대 코앞에서 같은 순간 펀치
   run(st, 10, (t) => [t === 0 ? 'i' : '', t === 0 ? 'j' : '']);
-  assert.strictEqual(P1(st).hp, 1000);
+  assert.strictEqual(P1(st).hp, P1(st).maxHp);
   for (let i = 0; i < 80 && P1(st).st !== 'daggerEnd'; i++) run(st, 1, () => ['', '']);
   assert.strictEqual(P1(st).st, 'daggerEnd');
   assert.strictEqual(P1(st).invuln, 0);
@@ -1248,7 +1254,7 @@ test('YOO 궁: DONG 인장 폭발은 단검인 동안 터지지 않는다', () =
   const st = yooUlt('DONG');
   P2(st).sealFuse = 1; P2(st).sealDmg = 100; P2(st).ultTimer = 100;
   run(st, 5, (t) => [t === 0 ? 'i' : '', '']);
-  assert.strictEqual(P1(st).hp, 1000);
+  assert.strictEqual(P1(st).hp, P1(st).maxHp);
 });
 
 let failed = 0;

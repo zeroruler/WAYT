@@ -314,7 +314,7 @@ function createUI(kit) {
     if (u.type === 'move' && u.move) { // 기술형 (YO 전격)
       const m = u.move;
       add('공격력의 '); add(Math.round(m.power * 100) + '%', N); add(' 피해를 주고, 맞히면 체력을 ');
-      add(String(m.heal), N); add(' 회복합니다. 궁 게이지가 '); add(u.gaugeMul + '배', N); add(' 빨리 찹니다.');
+      add(String(m.heal), N); add(' 회복합니다.');
       return out;
     }
     if (u.type === 'skill' && u.shot) return out; // GYU: desc 가 설명 전문 (2026-11-29)
@@ -627,7 +627,7 @@ function createUI(kit) {
     text(noUlt ? '궁극기 없음' : '궁극기', x + ic + 16, ly + 16, 15, noUlt ? C.dim : C.ult, 'left', 'big', 1);
     ctx.font = kit.font(45, 'big'); ctx.textAlign = 'left';
     kit.heavyText(u.title || u.name, x + ic + 16, ly + 70, '#ffffff', noUlt ? '#555b6e' : C.ult, 2, 3);
-    if (!noUlt) text('게이지 ' + TUNING.ultGauge.max + ' 소모', x + w, ly + 22, 12, C.dim, 'right', 'body', 1);
+    if (!noUlt) text('게이지 ' + (u.gauge || TUNING.ultGauge.max) + ' 소모', x + w, ly + 22, 12, C.dim, 'right', 'body', 1);
     richText(ultSentences(ch), x, ly + ic + 30, w, 15, 28);
   }
 

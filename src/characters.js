@@ -1,6 +1,6 @@
 'use strict';
 // 캐릭터 정의. 기본 기술은 모두 동일(TUNING.moves), 개성은 skill(선택) / ult / passive(선택) 에만.
-// 궁 게이지 채우는 방식은 모든 캐릭터 공통 (TUNING.ultGauge, sim.js) — 캐릭터마다 바꾸지 않는다.
+// 궁 게이지가 차는 양은 모든 캐릭터 공통 (TUNING.ultGauge, sim.js). 캐릭터마다 다른 것은 필요한 양 ult.gauge (없으면 100)
 // JIN 은 스킬·패시브 없음 (2026-11-28 숄더 태클·펌핑 제거). 궁 I, 대시 L.
 // 훅(모두 선택):
 //   passive.onHit(f), passive.onBlock(f), passive.damageTakenMul(f), passive.scale(f)
@@ -100,7 +100,7 @@ const CHARACTERS = {
       desc: '앞으로 전격을 쏩니다. 맞히면 체력을 회복합니다.',
       key: 'I',
       fxColor: '#b98cff',     // 전격·외침 색
-      gaugeMul: 3,            // 궁 게이지가 3배로 참 (맞힘 30 / 막음 45 / 막힘 15)
+      gauge: 33,              // 궁에 필요한 게이지 (4번 맞히면 가득)
       // 전격: 길게 뻗는 중단. 가드 가능, 앉아도 맞음. 맞히면 공격자 체력 +heal (막히면 회복 없음)
       move: {
         name: '전격', category: 'bolt', power: 1.25, startup: 10, active: 5, recovery: 16,
@@ -158,7 +158,7 @@ const CHARACTERS = {
       title: 'GYUVERICK',
       desc: 'GYU가 뒤로 굴러 거리를 벌리고 총을 쏴 공격력의 150%에 해당하는 피해를 입힙니다. 적의 체력이 10% 이하라면 처형합니다', // 선택 화면 설명 전문 (ui.js 는 수치 문장을 덧붙이지 않음)
       key: 'I',
-      gaugeMul: 4,            // 궁 게이지 4배 (맞힘 40 / 막음 60 / 막힘 20). YO(3배)보다도 빠름
+      gauge: 25,              // 궁에 필요한 게이지 (3번 맞히면 가득). YO(33)보다도 적음
       // 모션: assets/gyu/src/ultCall.gif 에서 서서 준비하는 첫 컷(240ms)을 빼고 10컷 1.16초 → 60프레임. 누르자마자 구르기 시작 (2026-11-29)
       startFrames: 60,
       releaseFrame: 39,       // 발사 컷 시작 = 740/1160 × 60 → 이 프레임에 총알이 나감. 그때까지 무적, 그 뒤 마무리 동작은 맞을 수 있음
@@ -214,7 +214,7 @@ const CHARACTERS = {
       desc: '다음 10초 동안 공격을 맞힐 때마다 인장이 쌓입니다. 3개가 되면 폭발해 인장을 쌓으며 입힌 피해를 한 번 더 입힙니다.', // 선택 화면 설명 전문 (ui.js 는 수치 문장을 덧붙이지 않음)
       key: 'I',
       duration: 600,          // 10초
-      gaugeMul: 1.5,          // 맞힘 15 / 막음 22.5 / 막힘 7.5
+      gauge: 70,              // 궁에 필요한 게이지
       fxColor: '#e8c568',
       noTint: true,           // 궁을 써도 몸 색이 바뀌지 않음 (없으면 빨강)
       noShout: true,          // 발동할 때 외침 글자를 띄우지 않음
@@ -250,7 +250,7 @@ const CHARACTERS = {
       title: 'RESTRING',
       desc: 'LEE의 기본 공격은 기타 줄 갯수에 따라 공격력이 변합니다(150~90%). 궁극기를 사용하면 줄을 리필합니다.', // 선택 화면 설명 전문
       key: 'I',
-      gaugeMul: 1.7,          // 맞힘 17 / 막음 25.5 / 막힘 8.5 → 6번 맞히면 줄이 다 끊길 때 가득
+      gauge: 60,              // 궁에 필요한 게이지. 6번 맞히면 줄이 다 끊길 때 가득
       frames: 56,             // guitar-restring 0.94초
       restoreAt: 27,          // 5번째 컷에 들어가는 프레임: 줄 회복, 게이지 0
       fxColor: '#ff5a3c',
@@ -265,27 +265,27 @@ const CHARACTERS = {
   YOO: {
     name: 'YOO',
     title: '파이터',
-    stats: { attack: 40, hp: 1000 }, // JIN 과 같은 무난한 스탯
+    stats: { attack: 45, hp: 1050 }, // 40/1000 → 45/1050 (AI 대전에서 약해서, 평균 승률 약 50%)
     colors: { p1: '#3d8bfd', p2: '#ff3b3b', ult: '#e5484d' },
     sprite: { set: 'yoo', height: 185 },
     portrait: { anim: 'idle', frame: 0, x: 45, y: 3, size: 40 },
 
     ult: {
-      id: 'houndFang',
+      id: 'yoofiri',
       type: 'dagger',         // 단검 돌진: ultTimer 없음. 단검인 동안(모으기 + 비행) 완전 무적, 돌아온 뒤 빈틈은 맞을 수 있음
-      name: 'HOUND FANG',
-      title: 'HOUND FANG',
-      desc: 'YOO가 단검이 되어 상대를 향해 빠르게 날아갑니다.', // 선택 화면 설명 전문
+      name: 'YOOFIRI',
+      title: 'YOOFIRI',
+      desc: 'YOO가 단검이 되어 적을 빠르게 관통합니다.', // 선택 화면 설명 전문
       key: 'I',
       fxColor: '#ff3b4d',
-      gaugeMul: 1.43,         // 필요한 타격 수가 JIN 의 약 70% (맞힘 14.3 / 막음 21.5 / 막힘 7.2)
+      gauge: 70,              // 궁에 필요한 게이지 (JIN 의 70%)
       dagger: {
         windup: 10,           // 단검으로 변해 겨누는 시간 (프레임)
         speed: 55,            // px/프레임
         y: 88, hitHeight: 30,  // 날아가는 높이(발 기준)와 판정 두께
         gap: 10,              // 상대 몸 뒤로 더 띄우는 거리
         recovery: 24,         // 돌아온 뒤 빈틈
-        power: 3.5,           // 데미지 = 공격력 × 3.5 (40 → 140), 맞으면 그 자리에서 다운
+        power: 3.5,           // 데미지 = 공격력 × 3.5 (45 → 158), 맞으면 그 자리에서 다운
         blockstun: 12,        // 가드 가능. recovery 보다 짧아서 막으면 반격할 수 있다
       },
     },
@@ -320,6 +320,9 @@ const CHARACTERS = {
     },
   },
 };
+
+// 이 캐릭터가 궁을 쓰는 데 필요한 게이지
+const gaugeMax = (charId) => CHARACTERS[charId].ult.gauge || TUNING.ultGauge.max;
 
 // 허수아비: 연습 모드(더미 모드 1)·조작법에서 맞는 상대. 선택 목록에 안 나옴.
 // 그림은 scarecrow-hit/ (node tools/import-motion-pack.js → assets/dummy). 공격·가드·점프·앉기 그림이 없어 그 동작은 시키지 않는다

@@ -42,7 +42,7 @@ function howtoState(item) {
   const mid = TUNING.stage.width / 2;
   state.fighters[0].x = mid - item.gap / 2;
   state.fighters[1].x = mid + item.gap / 2;
-  if (item.gauge) state.fighters[0].gauge = TUNING.ultGauge.max;
+  if (item.gauge) state.fighters[0].gauge = gaugeMax(state.fighters[0].charId);
   return state;
 }
 

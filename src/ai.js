@@ -374,6 +374,11 @@ function aiThink(ai, state, me, opp, seen) {
     // 대공: 상대가 머리 위 사거리로 떨어질 때 펀치 (공중 피격은 다운)
     if (ai.plan && ai.plan.name === 'antiAirWait' && dist < 105 && seen.y > 15) aiSetPlan(ai, 'antiAir');
     if (ai.plan && ai.plan.name === 'meetWait' && dist < 95 && seen.y === 0) aiSetPlan(ai, 'punch', L.combo);
+    // YOO 단검: 상대가 기술을 내밀어 가드할 수 없는 틈에 바로 꽂는다
+    if (charOf(me).ult.type === 'dagger' && canUseUlt(me) && seen.st === 'attack' && ai.lastDagger !== seen.moveStart) {
+      ai.lastDagger = seen.moveStart;
+      if (aiChance(ai, L.ult * L.punish)) aiSetPlan(ai, 'ult');
+    }
     // 딜레이 캐치: 헛친 기술의 빈틈
     const pkey = seen.moveStart + ':' + seen.move;
     if (aiWhiffing(opp, seen) && dist < 115 && ai.lastPunish !== pkey) {
@@ -418,6 +423,12 @@ function aiRunPlan(ai, c) {
   return s;
 }
 
+// 단검을 그냥 던지면 막히고 반격당하므로, 상대가 가드할 수 없는 상태를 노린다 (가끔은 기습으로)
+function daggerOpening(ai, seen) {
+  if (seen.st === 'down' || seen.st === 'knockdown') return false; // 누운 상대는 안 맞음
+  return ['attack', 'airAttack', 'dash', 'jump'].includes(seen.st) || aiChance(ai, 0.12);
+}
+
 function aiDecide(ai, state, me, opp, seen, c) {
   const L = ai.lv, dist = c.dist;
   const ultCfg = charOf(me).ult;
@@ -426,7 +437,7 @@ function aiDecide(ai, state, me, opp, seen, c) {
   if (canUseUlt(me) && !ultCfg.escape && ultCfg.type !== 'cleanse' && aiChance(ai, L.ult)) {
     // 줄 갈기(LEE)는 무적이 없어서 떨어져 있거나 상대가 누웠을 때만
     const inRange = ultCfg.type === 'move' ? dist < 170 : ultCfg.type === 'restring' ? dist > 220 || seen.st === 'down'
-      : ultCfg.type === 'dagger' ? seen.st !== 'down' && seen.st !== 'knockdown' : true;
+      : ultCfg.type === 'dagger' ? daggerOpening(ai, seen) : true;
     if (inRange) { aiSetPlan(ai, 'ult'); return; }
   }
   if (ultCfg.escape && canUseUlt(me) && typeof canExecute === 'function' && canExecute(me, opp) && aiChance(ai, L.ult)) {

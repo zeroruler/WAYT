@@ -102,7 +102,7 @@ function toggleUltLock(state, index) {
   if (hasNoUlt(f) || isCleanseUlt(f) || charOf(f).ult.type === 'restring') return; // 궁 없는 캐릭터·정화형·줄 갈기는 고정할 궁이 없다
   state.ultLock[index] = !state.ultLock[index];
   if (isSkillUlt(f)) { // 스킬형 궁: 고정하면 게이지가 계속 가득 (updateFighter)
-    if (state.ultLock[index]) f.gauge = TUNING.ultGauge.max;
+    if (state.ultLock[index]) f.gauge = gaugeMax(f.charId);
     return;
   }
   if (state.ultLock[index]) {
@@ -186,14 +186,14 @@ function canUseUlt(f) {
   if (u.type === 'none') return false;
   if (u.type === 'cleanse') return !f.ultUsed && f.hp > 0 && f.hp <= f.maxHp * u.threshold;
   if (u.type === 'restring' && f.strings > 0) return false; // 줄이 다 끊겨야 갈 수 있다
-  return !ultActive(f) && f.gauge >= TUNING.ultGauge.max && (!u.canUse || u.canUse(f));
+  return !ultActive(f) && f.gauge >= gaugeMax(f.charId) && (!u.canUse || u.canUse(f));
 }
 
-// 궁 게이지. 차는 규칙(맞힘/막음/막힘)은 모든 캐릭터 공통이고, 양만 캐릭터별 배율 ult.gaugeMul (YO 처럼 궁을 자주 쓰는 캐릭터).
+// 궁 게이지. 차는 규칙과 양(맞힘/막음/막힘)은 모든 캐릭터 공통이고, 필요한 양만 캐릭터별 (gaugeMax).
 // 궁이 켜져 있는 동안은 차지 않는다
 function addGauge(f, amount) {
   if (ultActive(f) || hasNoUlt(f) || isCleanseUlt(f)) return;
-  f.gauge = Math.min(TUNING.ultGauge.max, f.gauge + amount * (charOf(f).ult.gaugeMul || 1));
+  f.gauge = Math.min(gaugeMax(f.charId), f.gauge + amount);
 }
 
 // 인장 (ult.seal, DONG): 궁 중에 맞힐 때마다 +1 (막히면 부르지 않음). count 개가 되면 fuse 프레임 뒤에 터진다 —
@@ -375,7 +375,7 @@ function updateFighter(state, f, opp, inp) {
   if (f.skillCd > 0) f.skillCd--;
   if (f.dashCd > 0) f.dashCd--;
   if (state.mode === 'practice' && state.ultLock[f.index]) { // 궁 고정: 줄지 않음 (R 리셋 뒤에도 유지)
-    if (isSkillUlt(f)) f.gauge = TUNING.ultGauge.max; else f.ultTimer = charOf(f).ult.duration;
+    if (isSkillUlt(f)) f.gauge = gaugeMax(f.charId); else f.ultTimer = charOf(f).ult.duration;
   }
   else if (f.ultTimer > 0) {
     f.ultTimer--;

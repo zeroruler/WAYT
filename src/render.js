@@ -1884,7 +1884,7 @@ function createRenderer(canvas) {
         else pixelText(c.ult.name + ' · 체력 ' + Math.round(c.ult.threshold * 100) + '% 이하', tx, pipY + 13, COLORS.dim, 2);
       } else {
       const ultOn = f.ultTimer > 0;
-      const gRatio = ultOn ? f.ultTimer / c.ult.duration : f.gauge / TUNING.ultGauge.max;
+      const gRatio = ultOn ? f.ultTimer / c.ult.duration : f.gauge / gaugeMax(f.charId);
       const full = !ultOn && canUseUlt(f);
       pixelFrame(gx, pipY, gW, gH, 2);
       ctx.fillStyle = ultOn ? COLORS.ult : full ? ((state.frame >> 3) % 2 ? COLORS.ult : '#ffd0a0') : COLORS.gauge;
@@ -2021,7 +2021,7 @@ function createRenderer(canvas) {
         'stun ' + f.stun + '  invuln ' + f.invuln + '  hitstop ' + state.hitstop,
         'pos ' + f.x.toFixed(1) + ', ' + f.y.toFixed(1) + '  face ' + (f.facing > 0 ? '→' : '←'),
         'input  ' + keys,
-        'gauge ' + f.gauge + '/' + TUNING.ultGauge.max + '  scale ' + bodyScale(f).toFixed(2) + '  dmgTaken ×' + defenseMul(f).toFixed(2),
+        'gauge ' + f.gauge + '/' + gaugeMax(f.charId) + '  scale ' + bodyScale(f).toFixed(2) + '  dmgTaken ×' + defenseMul(f).toFixed(2),
         'ult ' + (f.ultTimer > 0 ? 'ON ' + f.ultTimer : canUseUlt(f) ? 'READY' : 'no'),
         'combo taken ' + f.comboTaken + '  dashCd ' + f.dashCd,
       ];

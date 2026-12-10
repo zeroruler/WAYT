@@ -86,7 +86,7 @@ function createCues(sound) {
     }
 
     if (f.index === me && p.dashCd === 1 && f.dashCd === 0) sound.play('dash_reset');
-    const max = TUNING.ultGauge.max;
+    const max = gaugeMax(f.charId);
     if (p.gauge < max && f.gauge >= max && !hasNoUlt(f)) sound.play('meter_full');
   }
 
